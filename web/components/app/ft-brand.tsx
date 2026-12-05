@@ -27,7 +27,7 @@ export function AppHeader({ title, children }: { title: string; children?: React
   return (
     <header className="sticky top-0 z-20 border-b bg-background">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
-        <Link href="/" aria-label="Hindsight home" className="flex min-w-0">
+        <Link href="/bridges" aria-label="Bridges" className="flex min-w-0">
           <Wordmark />
         </Link>
         <span aria-hidden="true" className="h-4 w-px bg-border" />

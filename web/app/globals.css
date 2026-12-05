@@ -75,11 +75,19 @@
   --color-signal-tint: var(--signal-tint);
   --color-map-muted: var(--map-muted);
   --shadow-float: var(--shadow-float);
+
+  --text-2xs: 0.625rem;
+  --text-caption: 0.6875rem;
+  --text-body: 0.8125rem;
+  --text-callout: 0.9375rem;
+  --text-headline: 1.0625rem;
+  --color-ai-mark-foreground: var(--ai-mark-foreground);
 }
 
 :root {
   --ai-gradient: linear-gradient(100deg, #e4e4e7 0%, #18181b 100%);
   --ai-mark: #18181b;
+  --ai-mark-foreground: #ffffff;
 
   --background: #ffffff;
   --canvas: #f6f6f6;
@@ -141,6 +149,7 @@
 
 .dark {
   --ai-mark: #3f3f46;
+  --ai-mark-foreground: #fafafa;
   --ai-gradient: linear-gradient(100deg, #27272a 0%, #d4d4d8 100%);
 
   --background: #0b0b0c;

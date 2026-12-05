@@ -14,7 +14,7 @@ Read before any UI work. Live reference: `/design`.
 ## Look
 
 7. Apple-native: calm, sleek, minimal.
-8. Light by default. Dark must work too.
+8. Light only. No dark mode.
 9. Glass only on panels floating over the map. Flat inside.
 10. No boxy card grids, no card in a card, no big blurry sidebars.
 11. Whitespace before borders. Borders before shadows.

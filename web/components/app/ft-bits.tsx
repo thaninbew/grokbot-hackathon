@@ -68,7 +68,7 @@ export function SourceLink({ source, className }: { source: SourceRef; className
     <span className={cn("inline-flex max-w-full min-w-0 items-center gap-1 text-xs text-muted-foreground", className)}>
       {href?.startsWith("http") ? <LinkIcon className="size-3" aria-hidden="true" /> : <FileTextIcon className="size-3" aria-hidden="true" />}
       <span className="min-w-0 truncate underline-offset-2 hover:underline">{text}</span>
-      <span className="shrink-0 rounded bg-muted px-1 text-[0.625rem]">{LABEL_TEXT[source.label]}</span>
+      <span className="shrink-0 rounded bg-muted px-1 text-2xs">{LABEL_TEXT[source.label]}</span>
     </span>
   )
   return (

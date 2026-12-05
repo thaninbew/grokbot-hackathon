@@ -3,6 +3,7 @@
 import { TriangleAlertIcon } from "lucide-react"
 
 import { SourceLink } from "@/components/app/ft-bits"
+import { Logo } from "@/components/app/ft-brand"
 import { Badge } from "@/components/ui/badge"
 import { monthYear, type HindsightCard, type PlainStat, type TimelineEvent } from "@/lib/ft"
 import { cn } from "@/lib/utils"
@@ -39,12 +40,10 @@ export function FtHindsight({ card, summary, stats, className }: { card: Hindsig
 
   return (
     <div className={cn("animate-in fade-in-0 slide-in-from-bottom-3 duration-300 motion-reduce:animate-none", className)}>
-      <section aria-label="Hindsight" className="flex flex-col gap-6 rounded-3xl border bg-card p-6 shadow-[0_10px_24px_-10px_color-mix(in_oklab,var(--signal)_45%,transparent)] md:p-7">
+      <section aria-label="Hindsight" className="flex flex-col gap-6 rounded-2xl border bg-card p-6 md:p-7">
         <header className="flex items-center justify-between gap-3">
-          <h2
-            className="bg-clip-text text-[0.9375rem] font-semibold tracking-tight text-transparent"
-            style={{ backgroundImage: "linear-gradient(90deg, var(--foreground) 0%, var(--foreground) 50%, color-mix(in oklab, var(--signal) 45%, var(--foreground)) 100%)" }}
-          >
+          <h2 className="flex items-center gap-2 text-callout font-semibold tracking-tight">
+            <Logo size={20} />
             Hindsight
           </h2>
           {card.act_today ? (
@@ -55,7 +54,7 @@ export function FtHindsight({ card, summary, stats, className }: { card: Hindsig
           ) : null}
         </header>
 
-        <div className="flex flex-col gap-2 text-[1.0625rem] leading-relaxed text-pretty">
+        <div className="flex flex-col gap-2 text-headline leading-relaxed text-pretty">
           {summary.map((s) => (
             <p key={s}>{s}</p>
           ))}
@@ -91,7 +90,7 @@ export function FtHindsight({ card, summary, stats, className }: { card: Hindsig
 
         {words ? (
           <figure className={cn("flex flex-col gap-1.5 border-l-2 pl-4", card.act_today ? "border-critical" : "border-border")}>
-            {card.headline ? <p className="text-[0.9375rem] font-medium">{card.headline}</p> : null}
+            {card.headline ? <p className="text-callout font-medium">{card.headline}</p> : null}
             <blockquote className="text-sm text-muted-foreground italic">Inspector wrote: “{words}”</blockquote>
             {card.urgent?.source ? <SourceLink source={card.urgent.source} /> : null}
           </figure>

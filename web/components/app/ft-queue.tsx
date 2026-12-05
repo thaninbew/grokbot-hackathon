@@ -27,7 +27,7 @@ function Figure({ n, label, className }: { n: React.ReactNode; label: string; cl
   return (
     <div className="flex flex-col">
       <span className={cn("text-2xl font-bold tracking-tight tabular-nums", className)}>{n}</span>
-      <span className="text-[0.6875rem] leading-tight text-muted-foreground">{label}</span>
+      <span className="text-caption leading-tight text-muted-foreground">{label}</span>
     </div>
   )
 }
@@ -93,7 +93,7 @@ export function FtQueue({
             <Figure n={`${summary.poor_bridges_unfunded}/${summary.poor_bridges_total}`} label="poor bridges, not in state plan" />
           </div>
           {((summary.extra?.nbi_watchlist ?? []) as unknown[]).length ? (
-            <p className="-mt-1 px-1 text-[0.6875rem] text-muted-foreground">
+            <p className="-mt-1 px-1 text-caption text-muted-foreground">
               Plus {(summary.extra?.nbi_watchlist as unknown[]).length} bridges with no report here whose public NBI record says closed,
               shored, posted or rated 3 or lower. Ask the chat about them.
             </p>
@@ -184,7 +184,7 @@ export function FtQueue({
                   >
                     <Thumb v={v} className="h-11 w-16" />
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="truncate text-[0.8125rem] font-semibold">{nameOf(v)}</span>
+                      <span className="truncate text-body font-semibold">{nameOf(v)}</span>
                       <span className="line-clamp-1 text-xs text-muted-foreground">
                         {v.bridge.town} · {plainOf(v)?.headline}
                       </span>

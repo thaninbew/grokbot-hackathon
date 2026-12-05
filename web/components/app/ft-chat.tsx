@@ -22,7 +22,7 @@ function linkify(text: string, onBridge: (bdept: string) => void, known: Set<str
     if (i > last) out.push(bold(text.slice(last, i), out.length))
     out.push(
       known.has(m[1]) ? (
-        <Button key={`b${i}`} variant="link" className="h-auto p-0 font-mono text-[0.8125rem]" onClick={() => onBridge(m[1])}>
+        <Button key={`b${i}`} variant="link" className="h-auto p-0 font-mono text-body" onClick={() => onBridge(m[1])}>
           {m[1]}
         </Button>
       ) : (
@@ -160,7 +160,7 @@ export function FtChat({
     return (
       <Button
         onClick={() => onOpenChange(true)}
-        className="h-11 gap-2 rounded-full bg-foreground px-5 text-[0.9375rem] font-medium text-background shadow-xl ring-4 ring-background/80 hover:bg-foreground/85"
+        className="h-11 gap-2 rounded-full bg-foreground px-5 text-callout font-medium text-background shadow-float ring-4 ring-background/80 hover:bg-foreground/85"
       >
         <MessageCircleIcon className="size-4" aria-hidden="true" /> Ask Hindsight
       </Button>
@@ -168,12 +168,12 @@ export function FtChat({
   }
 
   return (
-    <section aria-label="Ask Hindsight" className="flex border bg-background h-[min(34rem,calc(100svh-6rem))] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl shadow-xl">
+    <section aria-label="Ask Hindsight" className="flex border bg-background h-[min(34rem,calc(100svh-6rem))] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl shadow-float">
       <header className="flex items-center gap-2 border-b px-3 py-2.5">
         <AIMark />
         <div className="flex min-w-0 flex-col leading-tight">
           <span className="text-sm font-semibold">Ask Hindsight</span>
-          <span className="truncate text-[0.6875rem] text-muted-foreground">
+          <span className="truncate text-caption text-muted-foreground">
             {selected ? `Looking at ${nameOf(selected)}` : "Ask about any bridge"}
           </span>
         </div>
@@ -205,7 +205,7 @@ export function FtChat({
               <li key={i} className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}>
                 <div
                   className={cn(
-                    "max-w-[90%] rounded-2xl px-3 py-2 text-[0.8125rem] leading-relaxed",
+                    "max-w-[90%] rounded-2xl px-3 py-2 text-body leading-relaxed",
                     m.role === "user" ? "bg-foreground text-background" : "bg-background/80"
                   )}
                 >
@@ -214,7 +214,7 @@ export function FtChat({
                       <>
                         <Answer text={m.content} known={known} onBridge={(b) => byBdept[b] && onSelect(byBdept[b])} />
                         {m.filter ? (
-                          <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-foreground/[0.05] px-2 py-1.5 text-[0.6875rem] text-muted-foreground">
+                          <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-foreground/[0.05] px-2 py-1.5 text-caption text-muted-foreground">
                             <FilterIcon className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
                             <span className="min-w-0 flex-1">
                               Showing {m.filter.count} bridges in the list: <span className="font-mono text-foreground">{m.filter.sql}</span>
@@ -222,7 +222,7 @@ export function FtChat({
                               {m.filter.source} proposed the filter · checked by rules
                             </span>
                             {filter?.sql === m.filter.sql && onFilter ? (
-                              <Button variant="ghost" size="sm" className="h-auto px-1.5 py-0.5 text-[0.6875rem]" onClick={() => onFilter(null)}>
+                              <Button variant="ghost" size="sm" className="h-auto px-1.5 py-0.5 text-caption" onClick={() => onFilter(null)}>
                                 Clear
                               </Button>
                             ) : null}
@@ -261,7 +261,7 @@ export function FtChat({
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
-        <p className="px-1 pt-1.5 text-[0.625rem] text-muted-foreground">AI answers by Claude Sonnet 5.5. Bridge numbers link to the bridge page.</p>
+        <p className="px-1 pt-1.5 text-2xs text-muted-foreground">AI answers by Claude Sonnet 5.5. Bridge numbers link to the bridge page.</p>
       </form>
     </section>
   )

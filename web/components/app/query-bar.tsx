@@ -47,7 +47,7 @@ export function QueryBar({ query, onQuery, className }: { query: Query; onQuery:
         <span className="truncate">{query.ask}</span>
         <Kbd className="ml-auto">⌘K</Kbd>
       </Button>
-      <p className="flex items-center gap-1.5 truncate px-2.5 pb-1 font-mono text-[0.6875rem] text-muted-foreground">
+      <p className="flex items-center gap-1.5 truncate px-2.5 pb-1 font-mono text-caption text-muted-foreground">
         <CodeXmlIcon className="size-3 shrink-0" aria-hidden="true" />
         <span className="truncate">{query.sql}</span>
       </p>

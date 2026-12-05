@@ -12,7 +12,7 @@ from datetime import date
 from typing import Dict, List, Optional
 
 from followthrough.config import ROOT
-from followthrough.flags import is_possible_critical
+from followthrough.flags import is_possible_critical, is_urgency_mismatch
 from followthrough.models import BridgeView, Finding, FindingStatus, FundingMatchType, Severity, Urgency
 
 PLAIN_FILE = ROOT / "config" / "plain_language.json"
@@ -80,8 +80,13 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
             continue
         f = findings[c.current_finding_id]
         urgent = is_possible_critical(f)
+        t = translate(f, cfg)
         if urgent:
             tag, tone, rank = "Urgent", "critical", 0
+        elif is_urgency_mismatch(f):
+            tag, tone, rank = "Check the report", "warning", 1
+            t = {"problem": t["problem"], "why": "The report calls this minor but also says to act immediately. "
+                                                "Someone should check which is right."}
         elif c.status == FindingStatus.WORSENED:
             tag, tone, rank = "Getting worse", "warning", 1
         elif c.status == FindingStatus.REPEATED_NOT_DONE:
@@ -94,7 +99,6 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
             tag, tone, rank = "Open", "secondary", 5
         minor = (not urgent and rank >= 4 and (f.severity in (None, Severity.MINOR))
                  and (f.urgency in (None, Urgency.SCHEDULE)))
-        t = translate(f, cfg)
         problems.append({
             "finding_id": f.finding_id, "problem": t["problem"], "why": t["why"], "tag": tag, "tone": tone,
             "minor": minor, "inspector_words": f.description, "element": f.element,
@@ -231,7 +235,78 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
         steps.append({"when": "This month", "text": "Make sure the planned project includes these repairs.",
                       "why": funding["text"], "draft_ids": []})
 
-    return {"headline": headline, "summary": summary, "problems": problems, "steps": steps[:4], "plan": plan,
+    b = v.bridge
+    facts = [f"Built {b.year_built}" if b.year_built else None,
+             f"{b.adt:,} vehicles a day" if b.adt else None,
+             {"G": "Good condition", "F": "Fair condition", "P": "Poor condition"}.get(b.condition.value) if b.condition else None]
+    return {"name": friendly_name(b.facility_carried, b.feature_intersected), "facts": [x for x in facts if x],
+            "inspected": nice_date(cur.inspection_date), "headline": headline, "summary": summary, "problems": problems, "steps": steps[:4], "plan": plan,
             "plan_total": total, "funding": funding, "counts": {"open": n_open, "urgent": len(urgent),
                                                                 "repeated": len(repeated),
                                                                 "minor": sum(1 for p in problems if p["minor"])}}
+
+
+# ---- friendly bridge names from NBI items 7 and 6A ------------------------------------------------
+
+ABBR = {
+    "ST": "St", "RD": "Rd", "AV": "Ave", "AVE": "Ave", "DR": "Dr", "LN": "Ln", "PKY": "Pkwy", "BLV": "Blvd",
+    "CIR": "Circle", "SQ": "Sq", "MT": "Mtn", "R": "River", "RV": "River", "RI": "River", "BK": "Brook",
+    "BR": "Branch", "BRNCH": "Branch", "UPPR": "Upper", "LOWR": "Lower", "SW": "SW", "N": "N", "S": "S", "E": "E",
+    "W": "W", "NB": "northbound", "SB": "southbound", "EB": "eastbound", "WB": "westbound", "RR": "railroad",
+    "MBTA": "MBTA", "CSX": "CSX", "AMTRAK": "Amtrak", "HOV": "HOV", "US": "US", "ROXBRY": "Roxbury",
+    "SANDISFLD": "Sandisfield", "CLSSN": "Clesson", "WSHNGTN": "Washington", "DORCHSTR": "Dorchester",
+    "STORRW": "Storrow", "MYSTC": "Mystic", "HUNTINGTN": "Huntington", "INTERLAKN": "Interlaken",
+    "BELDNGVIL": "Beldingville", "SARATGA": "Saratoga", "CANTERBRY": "Canterbury", "EGRMNT": "Egremont",
+    "BNINGTN": "Bennington", "VLY": "Valley", "CHAS": "Charles", "COMM": "Commonwealth", "CAMPBEL": "Campbell",
+    "MORRSSEY": "Morrissey", "FNDRY": "Foundry", "FRNT": "Front", "RMP": "ramp", "RAMP": "ramp", "RAMPS": "ramps",
+    "OFRP": "off-ramp", "ONRP": "on-ramp", "UNDRPS": "underpass", "PEDEST": "pedestrian", "PKNG": "parking", "ORNG": "Orange Line", "AMTRK": "Amtrak", "OFFRAMP": "off-ramp",
+    "BOS": "Boston", "CONN": "connector", "INT": "interchange", "LN": "Line",
+}
+
+
+def _words(text: str) -> str:
+    out = []
+    for w in text.split():
+        if w in ABBR:
+            out.append(ABBR[w])
+        elif any(ch.isdigit() for ch in w) or "/" in w or "&" in w:
+            out.append(w)
+        else:
+            out.append(w.capitalize())
+    return " ".join(out)
+
+
+def _route(text: str) -> str:
+    import re
+    t = text.strip()
+    t = re.sub(r"^I\s?(\d+)", r"I-\1", t)
+    t = re.sub(r"^(?:ST|SR-?)\s?(\d+[A-Z]?)\b", r"Route \1", t)
+    t = re.sub(r"^US\s?(\d+[A-Z]?)", r"US-\1", t)
+    return t
+
+
+def _nice(text: str) -> str:
+    t = _route(text.strip())
+    parts = t.split(" ")
+    if parts[0].startswith(("I-", "US-")):
+        return f"{parts[0]} {_words(' '.join(parts[1:]))}".strip()
+    if parts[0] == "Route" and len(parts) > 1:
+        return f"Route {parts[1]} {_words(' '.join(parts[2:]))}".strip()
+    return _words(t)
+
+
+def friendly_name(facility: Optional[str], feature: Optional[str]) -> str:
+    fac = (facility or "").split("&")[0].strip()
+    fac = _nice(fac[4:] if fac.startswith("HWY ") else fac)
+    feat = (feature or "").strip()
+    kind, _, body = feat.partition(" ")
+    if kind == "WATER":
+        feat = _words(body)
+    elif kind == "RR":
+        feat = f"{_words(body)} railroad".strip()
+    else:
+        if kind in ("HWY", "COMB", "TR", "OTHER"):
+            feat = body
+        feat = " and ".join(_nice(x) for x in feat.split("&") if x.strip())
+    name = f"{fac} over {feat}" if feat else fac
+    return name[:1].upper() + name[1:]

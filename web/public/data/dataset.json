@@ -1,13 +1,13 @@
 {
   "summary": {
-    "generated_at": "2026-12-05T17:23:48+00:00",
-    "contract_version": "0.1.0",
+    "generated_at": "2026-12-05T17:28:42+00:00",
+    "contract_version": "0.2.0",
     "is_fixture": false,
     "reports_read": 90,
     "bridges_with_reports": 60,
     "recommended_not_done": 58,
     "worsened": 12,
-    "possible_critical": 10,
+    "possible_critical": 9,
     "poor_bridges_total": 39,
     "poor_bridges_unfunded": 32,
     "needs_ocr": 0,
@@ -1768,6 +1768,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Route 112 Ashfield Mtn over Clesson Brook",
+          "facts": [
+            "Built 1900",
+            "3,376 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "August 7, 2026",
           "headline": "The July flood washed away soil under one end of the bridge.",
           "summary": [
             "The July flood washed away soil under one end of the bridge. An engineer should look at it today.",
@@ -3484,6 +3491,23 @@
       "flags": [
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#3",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Diaphragm connections with rusted-through bolts",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        },
+        {
+          "code": "POSSIBLE_CRITICAL_FINDING",
           "plain_text": "Bearings: \"Bearings frozen and tipped; masonry plate corroded\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
           "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#2",
           "evidence": [
@@ -3515,11 +3539,20 @@
             }
           ],
           "extra": {}
-        },
+        }
+      ],
+      "next_steps": [
         {
-          "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#3",
+          "step_no": 1,
+          "action": "Call the District Bridge Inspection Engineer about the diaphragms today.",
+          "reason": "The 2023-09-09 report says \"Diaphragm connections with rusted-through bolts\".",
+          "finding_ids": [
+            "N-14-007_01G_North_Adams_routine_2023-09-09#3"
+          ],
+          "draft_ids": [
+            "DRAFT-CDL-N-14-007-2",
+            "DRAFT-FHWA-N-14-007-2"
+          ],
           "evidence": [
             {
               "label": "SIMULATED",
@@ -3527,32 +3560,6 @@
               "page": 1,
               "row_id": null,
               "quote": "Diaphragm connections with rusted-through bolts",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "extra": {}
-        }
-      ],
-      "next_steps": [
-        {
-          "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the bearings today.",
-          "reason": "The 2023-09-09 report says \"Bearings frozen and tipped; masonry plate corroded\".",
-          "finding_ids": [
-            "N-14-007_01G_North_Adams_routine_2023-09-09#2"
-          ],
-          "draft_ids": [
-            "DRAFT-CDL-N-14-007-1",
-            "DRAFT-FHWA-N-14-007-1"
-          ],
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Bearings frozen and tipped; masonry plate corroded",
               "note": null,
               "extra": {}
             }
@@ -3862,6 +3869,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Brown St over Hoosic River",
+          "facts": [
+            "Built 1952",
+            "1,138 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "September 9, 2023",
           "headline": "The bridge's bearings are stuck and tilted, and their steel plates are rusting.",
           "summary": [
             "The bridge's bearings are stuck and tilted, and their steel plates are rusting. An engineer should look at it today.",
@@ -6072,23 +6086,6 @@
         },
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Bearings: \"Bearings frozen and tipped; masonry plate corroded\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#4",
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Bearings frozen and tipped; masonry plate corroded",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "extra": {}
-        },
-        {
-          "code": "POSSIBLE_CRITICAL_FINDING",
           "plain_text": "Beams/girders: \"Section loss on bottom flanges near bearings\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
           "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#3",
           "evidence": [
@@ -6098,6 +6095,23 @@
               "page": 1,
               "row_id": null,
               "quote": "Section loss on bottom flanges near bearings",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        },
+        {
+          "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "Bearings: \"Bearings frozen and tipped; masonry plate corroded\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#4",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Bearings frozen and tipped; masonry plate corroded",
               "note": null,
               "extra": {}
             }
@@ -6490,6 +6504,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "N Poland Rd over Poland Brook",
+          "facts": [
+            "Built 1940",
+            "776 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "February 7, 2025",
           "headline": "Bolts holding the cross-braces between beams have rusted through.",
           "summary": [
             "Bolts holding the cross-braces between beams have rusted through. An engineer should look at it today.",
@@ -6871,1600 +6892,6 @@
         },
         "photo": {
           "src": "/photos/C-20-004_0F1.jpg",
-          "kind": "satellite",
-          "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
-        }
-      }
-    },
-    {
-      "bridge": {
-        "structure_number": "B1658658KMPANBI",
-        "bdept": "B-16-586",
-        "bin": "58K",
-        "town": "Boston",
-        "facility_carried": "I 90 EB & RP1ANB",
-        "feature_intersected": "HWY SR-14",
-        "district": "06",
-        "owner_code": "01",
-        "owner": "State Highway Agency",
-        "nhs": false,
-        "adt": 0,
-        "adt_year": 0,
-        "pct_trucks": 0.0,
-        "detour_km": 0.0,
-        "year_built": 2003,
-        "year_reconstructed": null,
-        "structure_type": null,
-        "condition": "G",
-        "ratings": {
-          "deck": "7",
-          "superstructure": "7",
-          "substructure": "7",
-          "channel": "N",
-          "culvert": "N"
-        },
-        "lowest_rating": 7,
-        "deck_area": 2052.0,
-        "scour_code": "N",
-        "status_item41": "A",
-        "inspect_freq_months": 24,
-        "fracture_critical_code": "N",
-        "lat": 42.374178,
-        "lon": -71.029503,
-        "cluster": "Greater Boston",
-        "source": {
-          "label": "DERIVED",
-          "file": "data/bridges/DERIVED_bridges.csv",
-          "page": null,
-          "row_id": "B1658658KMPANBI",
-          "quote": null,
-          "note": null,
-          "extra": {}
-        },
-        "extra": {}
-      },
-      "current_report": {
-        "report_id": "B-16-586_58K_Boston_routine_2023-03-13",
-        "structure_number": "B1658658KMPANBI",
-        "bdept": "B-16-586",
-        "bin": "58K",
-        "town": "Boston",
-        "inspection_type": "routine",
-        "inspection_date": "2023-03-13",
-        "ratings": {
-          "deck": "7",
-          "superstructure": "7",
-          "substructure": "7",
-          "channel": "N",
-          "culvert": "N"
-        },
-        "findings": [
-          {
-            "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#1",
-            "report_id": "B-16-586_58K_Boston_routine_2023-03-13",
-            "item_no": 1,
-            "component": "DECK",
-            "element": "Deck",
-            "description": "Map cracking and efflorescence on underside",
-            "qty": 258.0,
-            "qty_unit": "SF",
-            "severity": "Minor",
-            "urgency": "Schedule",
-            "recommendation_text": null,
-            "source": {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Map cracking and efflorescence on underside",
-              "note": null,
-              "extra": {}
-            },
-            "extra": {}
-          },
-          {
-            "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#2",
-            "report_id": "B-16-586_58K_Boston_routine_2023-03-13",
-            "item_no": 2,
-            "component": "SUPER",
-            "element": "Bearings",
-            "description": "Bearings frozen and tipped; masonry plate corroded",
-            "qty": 26.0,
-            "qty_unit": "EA",
-            "severity": "Minor",
-            "urgency": "Schedule",
-            "recommendation_text": null,
-            "source": {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Bearings frozen and tipped; masonry plate corroded",
-              "note": null,
-              "extra": {}
-            },
-            "extra": {}
-          },
-          {
-            "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#3",
-            "report_id": "B-16-586_58K_Boston_routine_2023-03-13",
-            "item_no": 3,
-            "component": "SUB",
-            "element": "Abutments",
-            "description": "Vertical cracks with efflorescence at abutment stem",
-            "qty": 43.0,
-            "qty_unit": "LF",
-            "severity": "Minor",
-            "urgency": "Schedule",
-            "recommendation_text": null,
-            "source": {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Vertical cracks with efflorescence at abutment stem",
-              "note": null,
-              "extra": {}
-            },
-            "extra": {}
-          },
-          {
-            "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
-            "report_id": "B-16-586_58K_Boston_routine_2023-03-13",
-            "item_no": 4,
-            "component": "DECK",
-            "element": "Signs",
-            "description": "Graffiti on east parapet; object marker sign faded.",
-            "qty": 2.0,
-            "qty_unit": "EA",
-            "severity": "Minor",
-            "urgency": "Immediate",
-            "recommendation_text": "Immediate: address signs - Graffiti on east parapet; object marker sign faded.",
-            "source": {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Graffiti on east parapet; object marker sign faded.",
-              "note": null,
-              "extra": {}
-            },
-            "extra": {}
-          }
-        ],
-        "recommendations": [
-          "Immediate: address signs - Graffiti on east parapet; object marker sign faded.",
-          "Continue inspections at the current frequency of 24 months."
-        ],
-        "team_roles": [
-          "Team leader",
-          "Inspector"
-        ],
-        "page_count": 5,
-        "is_scanned": false,
-        "parse_method": "text_template",
-        "parse_complete": true,
-        "source": {
-          "label": "SIMULATED",
-          "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-          "page": null,
-          "row_id": null,
-          "quote": null,
-          "note": null,
-          "extra": {}
-        },
-        "extra": {
-          "inspection_label": "ROUTINE INSPECTION"
-        }
-      },
-      "prior_report": null,
-      "other_reports": [],
-      "rating_history": [
-        {
-          "nbi_year": 2011,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": null,
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2011",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0910"
-          }
-        },
-        {
-          "nbi_year": 2012,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": null,
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2012",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0910"
-          }
-        },
-        {
-          "nbi_year": 2013,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": null,
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2013",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0313"
-          }
-        },
-        {
-          "nbi_year": 2014,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": null,
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2014",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0313"
-          }
-        },
-        {
-          "nbi_year": 2015,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": null,
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2015",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0313"
-          }
-        },
-        {
-          "nbi_year": 2016,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": null,
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2016",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0116"
-          }
-        },
-        {
-          "nbi_year": 2017,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": null,
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2017",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0116"
-          }
-        },
-        {
-          "nbi_year": 2018,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": null,
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2018",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0417"
-          }
-        },
-        {
-          "nbi_year": 2019,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": "G",
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2019",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0417"
-          }
-        },
-        {
-          "nbi_year": 2020,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": "G",
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2020",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0319"
-          }
-        },
-        {
-          "nbi_year": 2021,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": "G",
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2021",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0319"
-          }
-        },
-        {
-          "nbi_year": 2022,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": "G",
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2022",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0319"
-          }
-        },
-        {
-          "nbi_year": 2023,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": "G",
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2023",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0721"
-          }
-        },
-        {
-          "nbi_year": 2024,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": "G",
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2024",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0721"
-          }
-        },
-        {
-          "nbi_year": 2025,
-          "ratings": {
-            "deck": "7",
-            "superstructure": "7",
-            "substructure": "7",
-            "channel": "N",
-            "culvert": "N"
-          },
-          "condition": "G",
-          "source": {
-            "label": "DERIVED",
-            "file": "data/bridges/DERIVED_rating_history.csv",
-            "page": null,
-            "row_id": "B1658658KMPANBI:2025",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {
-            "date_of_inspect": "0323"
-          }
-        }
-      ],
-      "comparisons": [
-        {
-          "status": "NO_PRIOR_REPORT",
-          "current_finding_id": "B-16-586_58K_Boston_routine_2023-03-13#1",
-          "prior_finding_id": null,
-          "similarity": null,
-          "change_notes": [
-            "No earlier report on file to compare with."
-          ],
-          "matched_work_order_ids": [],
-          "work_order_note": null,
-          "extra": {}
-        },
-        {
-          "status": "NO_PRIOR_REPORT",
-          "current_finding_id": "B-16-586_58K_Boston_routine_2023-03-13#2",
-          "prior_finding_id": null,
-          "similarity": null,
-          "change_notes": [
-            "No earlier report on file to compare with."
-          ],
-          "matched_work_order_ids": [],
-          "work_order_note": null,
-          "extra": {}
-        },
-        {
-          "status": "NO_PRIOR_REPORT",
-          "current_finding_id": "B-16-586_58K_Boston_routine_2023-03-13#3",
-          "prior_finding_id": null,
-          "similarity": null,
-          "change_notes": [
-            "No earlier report on file to compare with."
-          ],
-          "matched_work_order_ids": [],
-          "work_order_note": null,
-          "extra": {}
-        },
-        {
-          "status": "NO_PRIOR_REPORT",
-          "current_finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
-          "prior_finding_id": null,
-          "similarity": null,
-          "change_notes": [
-            "No earlier report on file to compare with."
-          ],
-          "matched_work_order_ids": [],
-          "work_order_note": null,
-          "extra": {}
-        }
-      ],
-      "work_orders": [
-        {
-          "work_order_id": "WO-B-002476",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2026-11-14",
-          "work_type": "Clean and lubricate bearings",
-          "category": "Preventive",
-          "crew": "D6-BRG2",
-          "est_hours": 10.0,
-          "status": "Closed",
-          "date_closed": "2026-11-17",
-          "actual_hours": 12.5,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002476",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002480",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2026-08-04",
-          "work_type": "Remove graffiti",
-          "category": "Routine",
-          "crew": "D6-BRG2",
-          "est_hours": 3.0,
-          "status": "Closed",
-          "date_closed": "2026-08-23",
-          "actual_hours": 4.3,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002480",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002475",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2026-03-31",
-          "work_type": "Clean and lubricate bearings",
-          "category": "Preventive",
-          "crew": "D6-BRG1",
-          "est_hours": 10.0,
-          "status": "Closed",
-          "date_closed": "2026-04-16",
-          "actual_hours": 14.2,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002475",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002484",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2026-02-18",
-          "work_type": "Repair guardrail / bridge railing after collision",
-          "category": "Repair",
-          "crew": "D6-BRG1",
-          "est_hours": 12.0,
-          "status": "Closed",
-          "date_closed": "2026-03-21",
-          "actual_hours": 17.1,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002484",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002482",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2025-10-20",
-          "work_type": "Emergency shoring / temporary repair",
-          "category": "Emergency",
-          "crew": "D6-BRG3",
-          "est_hours": 40.0,
-          "status": "Closed",
-          "date_closed": "2025-10-20",
-          "actual_hours": 32.8,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002482",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002485",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2025-08-04",
-          "work_type": "Install / replace signs (clearance, posting, object markers)",
-          "category": "Repair",
-          "crew": "D6-BRG2",
-          "est_hours": 4.0,
-          "status": "Closed",
-          "date_closed": "2025-08-22",
-          "actual_hours": 5.2,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002485",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002486",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2025-06-30",
-          "work_type": "Patch potholes on bridge deck",
-          "category": "Repair",
-          "crew": "D6-BRG2",
-          "est_hours": 8.0,
-          "status": "Closed",
-          "date_closed": "2025-07-13",
-          "actual_hours": 8.1,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002486",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002489",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2024-12-19",
-          "work_type": "Clear vegetation from abutments and wingwalls",
-          "category": "Routine",
-          "crew": "D6-BRG3",
-          "est_hours": 6.0,
-          "status": "Closed",
-          "date_closed": "2024-12-29",
-          "actual_hours": 5.9,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002489",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002474",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2024-07-08",
-          "work_type": "Patch potholes on bridge deck",
-          "category": "Repair",
-          "crew": "D6-CONTRACTOR",
-          "est_hours": 8.0,
-          "status": "Closed",
-          "date_closed": "2024-07-31",
-          "actual_hours": 9.9,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002474",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002487",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2024-02-17",
-          "work_type": "Spot-paint corroded steel",
-          "category": "Preventive",
-          "crew": "D6-BRG2",
-          "est_hours": 24.0,
-          "status": "Closed",
-          "date_closed": "2024-03-25",
-          "actual_hours": 30.6,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002487",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002483",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2023-08-26",
-          "work_type": "Repair guardrail / bridge railing after collision",
-          "category": "Repair",
-          "crew": "D6-BRG2",
-          "est_hours": 12.0,
-          "status": "Closed",
-          "date_closed": "2023-08-31",
-          "actual_hours": 16.5,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002483",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002473",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2023-01-22",
-          "work_type": "Sweep deck and remove debris at joints",
-          "category": "Routine",
-          "crew": "D6-BRG3",
-          "est_hours": 5.0,
-          "status": "Closed",
-          "date_closed": "2023-01-23",
-          "actual_hours": 6.1,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002473",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002479",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2023-01-21",
-          "work_type": "Clean deck drains and scuppers",
-          "category": "Routine",
-          "crew": "D6-BRG2",
-          "est_hours": 4.0,
-          "status": "Closed",
-          "date_closed": "2023-02-02",
-          "actual_hours": 2.5,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002479",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002481",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2022-07-16",
-          "work_type": "Install / replace signs (clearance, posting, object markers)",
-          "category": "Repair",
-          "crew": "D6-BRG1",
-          "est_hours": 4.0,
-          "status": "Closed",
-          "date_closed": "2022-08-28",
-          "actual_hours": 4.0,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002481",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002478",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2022-06-20",
-          "work_type": "Sweep deck and remove debris at joints",
-          "category": "Routine",
-          "crew": "D6-CONTRACTOR",
-          "est_hours": 5.0,
-          "status": "Deferred - winter",
-          "date_closed": null,
-          "actual_hours": null,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002478",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002472",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2022-05-20",
-          "work_type": "Remove graffiti",
-          "category": "Routine",
-          "crew": "D6-CONTRACTOR",
-          "est_hours": 3.0,
-          "status": "Closed",
-          "date_closed": "2022-06-15",
-          "actual_hours": 2.4,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002472",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002477",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2022-03-12",
-          "work_type": "Spot-paint corroded steel",
-          "category": "Preventive",
-          "crew": "D6-BRG3",
-          "est_hours": 24.0,
-          "status": "Closed",
-          "date_closed": "2022-03-21",
-          "actual_hours": 17.6,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002477",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        },
-        {
-          "work_order_id": "WO-B-002488",
-          "structure_number": "B1658658KMPANBI",
-          "bdept": "B-16-586",
-          "town": "Boston",
-          "date_opened": "2022-01-14",
-          "work_type": "Sweep deck and remove debris at joints",
-          "category": "Routine",
-          "crew": "D6-BRG1",
-          "est_hours": 5.0,
-          "status": "Closed",
-          "date_closed": "2022-02-02",
-          "actual_hours": 4.7,
-          "source": {
-            "label": "SIMULATED",
-            "file": "data/bridges/SIMULATED_work_orders.csv",
-            "page": null,
-            "row_id": "WO-B-002488",
-            "quote": null,
-            "note": null,
-            "extra": {}
-          },
-          "extra": {}
-        }
-      ],
-      "funding": {
-        "match_type": "NONE",
-        "projects": [],
-        "plain_text": "No project in the 2026-2030 STIP names this bridge.",
-        "extra": {}
-      },
-      "prices": [
-        {
-          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#1",
-          "work_type": "Seal deck cracks",
-          "pay_item_nos": [],
-          "pay_item_descriptions": [],
-          "unit": null,
-          "unit_price_low": null,
-          "unit_price_high": null,
-          "qty_used": null,
-          "total_low": null,
-          "total_high": null,
-          "plain_text": "No comparable unit-priced pay item in the dataset.",
-          "basis_note": null,
-          "sources": [],
-          "extra": {}
-        },
-        {
-          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#2",
-          "work_type": "Bearing replacement (contract)",
-          "pay_item_nos": [
-            "106.88"
-          ],
-          "pay_item_descriptions": [
-            "JACKING AND SHORING"
-          ],
-          "unit": "EA",
-          "unit_price_low": 6375.0,
-          "unit_price_high": 18000.0,
-          "qty_used": 26.0,
-          "total_low": 165750.0,
-          "total_high": 468000.0,
-          "plain_text": "$6,375 to $18,000 per EA (MassDOT 2026 bids, item 106.88). For 26 EA: $165,750 to $468,000.",
-          "basis_note": "Only jacking and shoring is priced in the dataset; the bearings themselves are not.",
-          "sources": [
-            {
-              "label": "DERIVED",
-              "file": "data/bridges/DERIVED_unit_costs.csv",
-              "page": null,
-              "row_id": "106.88",
-              "quote": null,
-              "note": "bernardston_B-10-001_2026-10-21.pdf",
-              "extra": {}
-            }
-          ],
-          "extra": {}
-        },
-        {
-          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#3",
-          "work_type": "Concrete repair (contract)",
-          "pay_item_nos": [
-            "909.5"
-          ],
-          "pay_item_descriptions": [
-            "RAPID HARDENING CEMENTITIOUS PRODUCTS FOR CONCRETE REPAIRS",
-            "RAPID SETTING CONCRETE"
-          ],
-          "unit": "CY",
-          "unit_price_low": 220.0,
-          "unit_price_high": 5000.0,
-          "qty_used": null,
-          "total_low": null,
-          "total_high": null,
-          "plain_text": "$220 to $5,000 per CY (MassDOT 2026 bids, item 909.5). The report counts this in LF, so no total.",
-          "basis_note": null,
-          "sources": [
-            {
-              "label": "DERIVED",
-              "file": "data/bridges/DERIVED_unit_costs.csv",
-              "page": null,
-              "row_id": "909.5",
-              "quote": null,
-              "note": "bernardston_B-10-001_2026-10-21.pdf",
-              "extra": {}
-            },
-            {
-              "label": "DERIVED",
-              "file": "data/bridges/DERIVED_unit_costs.csv",
-              "page": null,
-              "row_id": "909.5",
-              "quote": null,
-              "note": "deerfield_D-06-001_2026-07-15.pdf",
-              "extra": {}
-            }
-          ],
-          "extra": {}
-        },
-        {
-          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
-          "work_type": "Remove graffiti",
-          "pay_item_nos": [],
-          "pay_item_descriptions": [],
-          "unit": null,
-          "unit_price_low": null,
-          "unit_price_high": null,
-          "qty_used": null,
-          "total_low": null,
-          "total_high": null,
-          "plain_text": "No comparable unit-priced pay item in the dataset.",
-          "basis_note": null,
-          "sources": [],
-          "extra": {}
-        }
-      ],
-      "crew_matches": [
-        {
-          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#1",
-          "work_type": "Seal deck cracks",
-          "crew": "D6-BRG1",
-          "contractor_needed": false,
-          "earliest_start": "2027-04-01",
-          "blockers": [
-            "D6-BRG1 booked through 2027-01-15.",
-            "Winter rule: no deck concrete or joint work Dec 1 to Mar 31."
-          ],
-          "est_hours_median": 14.1,
-          "est_hours_n": 143,
-          "plain_text": "D6-BRG1, earliest 2027-04-01.",
-          "extra": {}
-        },
-        {
-          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#2",
-          "work_type": "Bearing replacement (contract)",
-          "crew": "D6-CONTRACTOR",
-          "contractor_needed": true,
-          "earliest_start": "2027-03-01",
-          "blockers": [
-            "District crews cannot do this work (contract required).",
-            "D6-CONTRACTOR booked through 2027-02-28."
-          ],
-          "est_hours_median": null,
-          "est_hours_n": 0,
-          "plain_text": "Contractor D6-CONTRACTOR, earliest 2027-03-01.",
-          "extra": {}
-        },
-        {
-          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#3",
-          "work_type": "Concrete repair (contract)",
-          "crew": "D6-CONTRACTOR",
-          "contractor_needed": true,
-          "earliest_start": "2027-03-01",
-          "blockers": [
-            "District crews cannot do this work (contract required).",
-            "D6-CONTRACTOR booked through 2027-02-28.",
-            "Contractor winter rule: concrete placement only with cold-weather protection."
-          ],
-          "est_hours_median": null,
-          "est_hours_n": 0,
-          "plain_text": "Contractor D6-CONTRACTOR, earliest 2027-03-01.",
-          "extra": {}
-        },
-        {
-          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
-          "work_type": "Remove graffiti",
-          "crew": "D6-BRG1",
-          "contractor_needed": false,
-          "earliest_start": "2027-01-16",
-          "blockers": [
-            "No crew lists this in CAN_DO; suggestion based on past work orders.",
-            "D6-BRG1 booked through 2027-01-15."
-          ],
-          "est_hours_median": 3.5,
-          "est_hours_n": 188,
-          "plain_text": "D6-BRG1, earliest 2027-01-16.",
-          "extra": {}
-        }
-      ],
-      "flags": [
-        {
-          "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Signs: \"Graffiti on east parapet; object marker sign faded.\" (Minor, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Graffiti on east parapet; object marker sign faded.",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "extra": {}
-        }
-      ],
-      "next_steps": [
-        {
-          "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the signs today.",
-          "reason": "The 2023-03-13 report says \"Graffiti on east parapet; object marker sign faded.\".",
-          "finding_ids": [
-            "B-16-586_58K_Boston_routine_2023-03-13#4"
-          ],
-          "draft_ids": [
-            "DRAFT-CDL-B-16-586-1",
-            "DRAFT-FHWA-B-16-586-1"
-          ],
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Graffiti on east parapet; object marker sign faded.",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "written_by": "template",
-          "extra": {}
-        },
-        {
-          "step_no": 2,
-          "action": "Schedule D6-BRG1 for seal deck cracks.",
-          "reason": "Deck: Map cracking and efflorescence on underside (Schedule).",
-          "finding_ids": [
-            "B-16-586_58K_Boston_routine_2023-03-13#1"
-          ],
-          "draft_ids": [],
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Map cracking and efflorescence on underside",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "written_by": "template",
-          "extra": {}
-        },
-        {
-          "step_no": 3,
-          "action": "Ask the capital program office about funding.",
-          "reason": "No project in the 2026-2030 STIP names B-16-586.",
-          "finding_ids": [],
-          "draft_ids": [],
-          "evidence": [
-            {
-              "label": "REAL",
-              "file": "https://www.mass.gov/doc/ffy-2026-2030-stip-investments-report-highway-as-of-832026/download",
-              "page": null,
-              "row_id": null,
-              "quote": null,
-              "note": "STIP Investments Report, Revision 10",
-              "extra": {}
-            }
-          ],
-          "written_by": "template",
-          "extra": {}
-        }
-      ],
-      "drafts": [
-        {
-          "draft_id": "DRAFT-CDL-B-16-586-1",
-          "kind": "CRITICAL_DEFICIENCY_LOG",
-          "structure_number": "B1658658KMPANBI",
-          "title": "Critical deficiency log: Signs",
-          "finding_ids": [
-            "B-16-586_58K_Boston_routine_2023-03-13#4"
-          ],
-          "fields": {
-            "bridge": "B-16-586 (BIN 58K)",
-            "structure_number": "B1658658KMPANBI",
-            "owner": "State Highway Agency",
-            "facility": "I 90 EB & RP1ANB",
-            "feature": "HWY SR-14",
-            "date_of_finding": "2023-03-13",
-            "deficiency": "Graffiti on east parapet; object marker sign faded.",
-            "location": "DECK / Signs (report 2023-03-13, page 1, item 4)",
-            "classification": null,
-            "classification_options": [
-              "C-S (Critical-Structural)",
-              "C-H (Critical-Hazard)"
-            ],
-            "recommended_immediate_actions": null
-          },
-          "body_markdown": "DRAFT prepared by Follow-Through for engineer review. Not sent. AI-assisted: no (template).\n\n**Critical Deficiency Activity Log / Verification Form (draft)**\n\n- Bridge: B-16-586 (BIN 58K), I 90 EB & RP1ANB over HWY SR-14, Boston\n- Owner: State Highway Agency\n- Date of finding: 2023-03-13\n- Deficiency: Graffiti on east parapet; object marker sign faded.\n- Location: DECK / Signs (report 2023-03-13, page 1, item 4)\n- Severity / urgency in report: Minor / Immediate\n- Classification (engineer selects): C-S Critical-Structural / C-H Critical-Hazard\n- Immediate actions taken or recommended: ____\n\n**Notification chain** (time each step):\n1. Team Leader to District Bridge Inspection Engineer: ____\n2. DBIE to District Bridge Engineer and Area Engineer: ____\n3. Area Engineer to Bridge Inspection Engineer: ____\n4. Bridge Inspection Engineer to State Bridge Engineer and FHWA: ____\n\nUse the official Attachment 4-13 form for submission (MassDOT Bridge Inspection Handbook, ch. 4, s. 4.7).",
-          "status": "DRAFT",
-          "created_by": "template",
-          "created_at": "2026-12-05T12:00:00+00:00",
-          "extra": {}
-        },
-        {
-          "draft_id": "DRAFT-FHWA-B-16-586-1",
-          "kind": "FHWA_STATUS_REPORT",
-          "structure_number": "B1658658KMPANBI",
-          "title": "FHWA status report: Signs",
-          "finding_ids": [
-            "B-16-586_58K_Boston_routine_2023-03-13#4"
-          ],
-          "fields": {
-            "owner": "State Highway Agency",
-            "nbi_structure_number": "B1658658KMPANBI",
-            "date_of_finding": "2023-03-13",
-            "description": "Graffiti on east parapet; object marker sign faded.",
-            "photos": null,
-            "corrective_actions": null,
-            "status": "Active",
-            "estimated_completion_date": null,
-            "completion_date": null,
-            "nhs": false
-          },
-          "body_markdown": "DRAFT prepared by Follow-Through for engineer review. Not sent. AI-assisted: no (template).\n\n**Critical finding status report (23 CFR 650.313(q)(2)(ii))**\n\n| Field | Value |\n|---|---|\n| Owner | State Highway Agency |\n| NBI Structure Number | B1658658KMPANBI |\n| Date of finding | 2023-03-13 |\n| Description | Graffiti on east parapet; object marker sign faded. |\n| Photos | Not in dataset |\n| Corrective actions (completed, temporary, planned) | ____ |\n| Status | Active |\n| Estimated completion date | ____ |\n| Completion date | ____ |\n",
-          "status": "DRAFT",
-          "created_by": "template",
-          "created_at": "2026-12-05T12:00:00+00:00",
-          "extra": {}
-        },
-        {
-          "draft_id": "DRAFT-WO-B-16-586-1",
-          "kind": "WORK_ORDER",
-          "structure_number": "B1658658KMPANBI",
-          "title": "Work order: Remove graffiti",
-          "finding_ids": [
-            "B-16-586_58K_Boston_routine_2023-03-13#4"
-          ],
-          "fields": {
-            "WORK_ORDER_ID": "DRAFT-WO-B-16-586-1",
-            "STRUCTURE_NUMBER_008": "B1658658KMPANBI",
-            "BDEPT": "B-16-586",
-            "TOWN": "Boston",
-            "DATE_OPENED": "2026-12-05",
-            "WORK_TYPE": "Remove graffiti",
-            "CATEGORY": "Repair",
-            "CREW": "D6-BRG1",
-            "EST_HOURS": 3.5,
-            "STATUS": "Draft, awaiting approval"
-          },
-          "body_markdown": "DRAFT prepared by Follow-Through for engineer review. Not sent. AI-assisted: no (template).\n\n**Work order (draft): Remove graffiti**\n\nBridge B-16-586, I 90 EB & RP1ANB over HWY SR-14, Boston\n\n- Signs: Graffiti on east parapet; object marker sign faded. (2 EA; report 2023-03-13, page 1, item 4).\n\n- Crew: D6-BRG1, earliest 2027-01-16.\n- Blockers: No crew lists this in CAN_DO; suggestion based on past work orders.; D6-BRG1 booked through 2027-01-15.\n- Planning price: No comparable unit-priced pay item in the dataset.\n- Estimated hours: 3.5 (median of past work orders)",
-          "status": "DRAFT",
-          "created_by": "template",
-          "created_at": "2026-12-05T12:00:00+00:00",
-          "extra": {}
-        }
-      ],
-      "status_counts": {
-        "NO_PRIOR_REPORT": 4
-      },
-      "attention": "POSSIBLE_CRITICAL",
-      "sort_key": [
-        0,
-        -3,
-        0
-      ],
-      "extra": {
-        "plain": {
-          "headline": "Graffiti on the side wall, and a warning sign has faded.",
-          "summary": [
-            "Graffiti on the side wall, and a warning sign has faded. An engineer should look at it today.",
-            "The March 13, 2023 inspection lists 4 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
-          ],
-          "problems": [
-            {
-              "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
-              "problem": "Graffiti on the side wall, and a warning sign has faded.",
-              "why": "Mostly cosmetic, but drivers need to see the warning sign.",
-              "tag": "Urgent",
-              "tone": "critical",
-              "minor": false,
-              "inspector_words": "Graffiti on east parapet; object marker sign faded.",
-              "element": "Signs",
-              "severity": "Minor",
-              "urgency": "Immediate",
-              "source": {
-                "label": "SIMULATED",
-                "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-                "page": 1,
-                "row_id": null,
-                "quote": "Graffiti on east parapet; object marker sign faded.",
-                "note": null,
-                "extra": {}
-              }
-            },
-            {
-              "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#1",
-              "problem": "Web-like cracks and water stains under the bridge deck.",
-              "why": "A sign that water is seeping through the concrete.",
-              "tag": "Open",
-              "tone": "secondary",
-              "minor": true,
-              "inspector_words": "Map cracking and efflorescence on underside",
-              "element": "Deck",
-              "severity": "Minor",
-              "urgency": "Schedule",
-              "source": {
-                "label": "SIMULATED",
-                "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-                "page": 1,
-                "row_id": null,
-                "quote": "Map cracking and efflorescence on underside",
-                "note": null,
-                "extra": {}
-              }
-            },
-            {
-              "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#2",
-              "problem": "The bridge's bearings are stuck and tilted, and their steel plates are rusting.",
-              "why": "Stuck bearings put extra stress on the beams and supports.",
-              "tag": "Open",
-              "tone": "secondary",
-              "minor": true,
-              "inspector_words": "Bearings frozen and tipped; masonry plate corroded",
-              "element": "Bearings",
-              "severity": "Minor",
-              "urgency": "Schedule",
-              "source": {
-                "label": "SIMULATED",
-                "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-                "page": 1,
-                "row_id": null,
-                "quote": "Bearings frozen and tipped; masonry plate corroded",
-                "note": null,
-                "extra": {}
-              }
-            },
-            {
-              "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#3",
-              "problem": "Cracks with water stains in the concrete wall at one end of the bridge.",
-              "why": "Water getting into concrete makes the steel inside rust.",
-              "tag": "Open",
-              "tone": "secondary",
-              "minor": true,
-              "inspector_words": "Vertical cracks with efflorescence at abutment stem",
-              "element": "Abutments",
-              "severity": "Minor",
-              "urgency": "Schedule",
-              "source": {
-                "label": "SIMULATED",
-                "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
-                "page": 1,
-                "row_id": null,
-                "quote": "Vertical cracks with efflorescence at abutment stem",
-                "note": null,
-                "extra": {}
-              }
-            }
-          ],
-          "steps": [
-            {
-              "when": "Today",
-              "text": "Tell the district bridge engineer about the urgent problem.",
-              "why": "Rules require possible critical problems to be reported right away, so an engineer can decide whether to limit traffic.",
-              "draft_ids": [
-                "DRAFT-CDL-B-16-586-1",
-                "DRAFT-FHWA-B-16-586-1"
-              ]
-            },
-            {
-              "when": "From Jan 2027",
-              "text": "Ask District 6 bridge crew 1 to remove graffiti and replace the sign.",
-              "why": "This is the urgent problem above.",
-              "draft_ids": [
-                "DRAFT-WO-B-16-586-1"
-              ]
-            },
-            {
-              "when": "This month",
-              "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
-              "draft_ids": []
-            }
-          ],
-          "plan": [
-            {
-              "fix": "Remove graffiti and replace the sign",
-              "work_type": "Remove graffiti",
-              "who": "District 6 bridge crew 1",
-              "when": "Jan 2027",
-              "cost": "Needs a quote",
-              "cost_detail": "No comparable unit-priced pay item in the dataset.",
-              "cost_low": null,
-              "cost_high": null,
-              "notes": [
-                "Booked until Jan 15, 2027"
-              ],
-              "finding_ids": [
-                "B-16-586_58K_Boston_routine_2023-03-13#4"
-              ],
-              "tone": "critical",
-              "draft_ids": [
-                "DRAFT-WO-B-16-586-1"
-              ]
-            },
-            {
-              "fix": "Seal the cracks",
-              "work_type": "Seal deck cracks",
-              "who": "District 6 bridge crew 1",
-              "when": "Apr 2027",
-              "cost": "Needs a quote",
-              "cost_detail": "No comparable unit-priced pay item in the dataset.",
-              "cost_low": null,
-              "cost_high": null,
-              "notes": [
-                "Booked until Jan 15, 2027",
-                "Winter rule: waits for April"
-              ],
-              "finding_ids": [
-                "B-16-586_58K_Boston_routine_2023-03-13#1"
-              ],
-              "tone": "secondary",
-              "draft_ids": []
-            },
-            {
-              "fix": "Replace the bearings",
-              "work_type": "Bearing replacement (contract)",
-              "who": "Hired contractor (District 6)",
-              "when": "Mar 2027",
-              "cost": "$166k to $468k",
-              "cost_detail": "$6,375 to $18,000 per EA (MassDOT 2026 bids, item 106.88). For 26 EA: $165,750 to $468,000.",
-              "cost_low": 165750.0,
-              "cost_high": 468000.0,
-              "notes": [
-                "State crews can't do this; needs a contractor",
-                "Booked until Feb 28, 2027"
-              ],
-              "finding_ids": [
-                "B-16-586_58K_Boston_routine_2023-03-13#2"
-              ],
-              "tone": "secondary",
-              "draft_ids": []
-            },
-            {
-              "fix": "Repair the broken concrete",
-              "work_type": "Concrete repair (contract)",
-              "who": "Hired contractor (District 6)",
-              "when": "Mar 2027",
-              "cost": "Needs a quote",
-              "cost_detail": "$220 to $5,000 per CY (MassDOT 2026 bids, item 909.5). The report counts this in LF, so no total.",
-              "cost_low": null,
-              "cost_high": null,
-              "notes": [
-                "State crews can't do this; needs a contractor",
-                "Booked until Feb 28, 2027"
-              ],
-              "finding_ids": [
-                "B-16-586_58K_Boston_routine_2023-03-13#3"
-              ],
-              "tone": "secondary",
-              "draft_ids": []
-            }
-          ],
-          "plan_total": {
-            "low": 165750.0,
-            "high": 468000.0,
-            "priced": 1,
-            "of": 4,
-            "text": "$166k to $468k"
-          },
-          "funding": {
-            "status": "not_in_plan",
-            "label": "Not funded",
-            "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
-            "detail": null
-          },
-          "counts": {
-            "open": 4,
-            "urgent": 1,
-            "repeated": 0,
-            "minor": 3
-          }
-        },
-        "photo": {
-          "src": "/photos/B-16-586_58K.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
         }
@@ -10535,6 +8962,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "I-90 westbound over Parsons St",
+          "facts": [
+            "Built 1964",
+            "66,035 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "March 20, 2024",
           "headline": "A main steel beam has rusted through near a support.",
           "summary": [
             "A main steel beam has rusted through near a support. An engineer should look at it today.",
@@ -11782,6 +10216,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Frost Rd over Depot Brook",
+          "facts": [
+            "Built 2017",
+            "258 vehicles a day",
+            "Good condition"
+          ],
+          "inspected": "November 13, 2023",
           "headline": "The bottom of the culvert pipe has rusted through, and holes are forming in the ground under the road.",
           "summary": [
             "The bottom of the culvert pipe has rusted through, and holes are forming in the ground under the road. An engineer should look at it today.",
@@ -14473,6 +12914,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Sand Mill Rd over Dry Brook",
+          "facts": [
+            "Built 1939",
+            "517 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "July 1, 2024",
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The July 1, 2024 inspection lists 10 problems. 3 of them were already in the 2022 report and are still there. 3 got worse.",
@@ -16471,6 +14919,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Route 57 Sandisfield Rd over Clam River",
+          "facts": [
+            "Built 1938",
+            "1,034 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "October 11, 2024",
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The October 11, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there. 3 got worse.",
@@ -18479,6 +16934,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Apple Valley over Upper Branch Clesson Brook",
+          "facts": [
+            "Built 1938",
+            "388 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "July 25, 2023",
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The July 25, 2023 inspection lists 6 problems. 3 of them were already in the 2021 report and are still there. 3 got worse.",
@@ -20801,6 +19263,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Beldingville over Bear River",
+          "facts": [
+            "Built 1940",
+            "129 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "July 8, 2023",
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The July 8, 2023 inspection lists 6 problems. 3 of them were already in the 2021 report and are still there. 1 got worse.",
@@ -22384,6 +20853,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Hungerford over SW Branch Housatonic River",
+          "facts": [
+            "Built 1947",
+            "429 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "January 18, 2025",
           "headline": "1 problem not fixed since 2023",
           "summary": [
             "The January 18, 2025 inspection lists 1 problem. 1 of them was already in the 2023 report and is still there. 1 got worse.",
@@ -24632,6 +23108,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "W Roxbury Pkwy over MBTA railroad",
+          "facts": [
+            "Built 1921",
+            "27,414 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "July 16, 2024",
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The July 16, 2024 inspection lists 7 problems. 3 of them were already in the 2022 report and are still there.",
@@ -27196,6 +25679,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Arlington St over I-90 and Amtrak",
+          "facts": [
+            "Built 1965",
+            "25,800 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "November 6, 2021",
           "headline": "2 problems not fixed since 2019",
           "summary": [
             "The November 6, 2021 inspection lists 6 problems. 2 of them were already in the 2019 report and are still there.",
@@ -29795,6 +28285,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Route 3 NB/MEMORL Dr over Charles River",
+          "facts": [
+            "Built 1956",
+            "18,750 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "June 3, 2024",
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The June 3, 2024 inspection lists 8 problems. 3 of them were already in the 2022 report and are still there.",
@@ -32205,6 +30702,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Dorchester Ave over MBTA and Red Line",
+          "facts": [
+            "Built 1924",
+            "11,800 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "April 18, 2020",
           "headline": "2 problems not fixed since 2018",
           "summary": [
             "The April 18, 2020 inspection lists 5 problems. 2 of them were already in the 2018 report and are still there.",
@@ -34505,6 +33009,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Shawmut Ave over I-90 and AMTRK/ORNG",
+          "facts": [
+            "Built 1965",
+            "10,100 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "November 23, 2021",
           "headline": "1 problem not fixed since 2019",
           "summary": [
             "The November 23, 2021 inspection lists 7 problems. 1 of them was already in the 2019 report and is still there.",
@@ -37454,6 +35965,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Commonwealth Ave off-ramp over Muddy River",
+          "facts": [
+            "Built 1965",
+            "7,300 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "June 20, 2023",
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The June 20, 2023 inspection lists 9 problems. 3 of them were already in the 2021 report and are still there.",
@@ -40312,6 +38830,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Cross Rd over Hudson Brook",
+          "facts": [
+            "Built 1928",
+            "714 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "August 17, 2023",
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The August 17, 2023 inspection lists 9 problems. 3 of them were already in the 2021 report and are still there.",
@@ -42771,6 +41296,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Mystic Ave over Orange and MBTA/BMRR",
+          "facts": [
+            "Built 1953",
+            "31,293 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "November 1, 2021",
           "headline": "3 problems not fixed since 2019",
           "summary": [
             "The November 1, 2021 inspection lists 6 problems. 3 of them were already in the 2019 report and are still there.",
@@ -45026,6 +43558,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Route 28 SB/MCGRATH over Medford St",
+          "facts": [
+            "Built 1951",
+            "18,135 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "May 11, 2024",
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The May 11, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there.",
@@ -47067,6 +45606,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "US-20 W Housatonic over SW Branch Housatonic River",
+          "facts": [
+            "Built 1932",
+            "10,603 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "September 18, 2024",
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The September 18, 2024 inspection lists 6 problems. 3 of them were already in the 2022 report and are still there.",
@@ -49118,6 +47664,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Cedar St over MBTA/BMRR railroad",
+          "facts": [
+            "Built 1999",
+            "9,400 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "October 17, 2023",
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The October 17, 2023 inspection lists 4 problems. 3 of them were already in the 2021 report and are still there.",
@@ -51088,6 +49641,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "US-7 New Ashford over Green River",
+          "facts": [
+            "Built 1945",
+            "4,849 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "November 12, 2023",
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The November 12, 2023 inspection lists 6 problems. 3 of them were already in the 2021 report and are still there.",
@@ -53133,6 +51693,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Heath Rd over Taylor Brook",
+          "facts": [
+            "Built 1939",
+            "387 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "August 14, 2024",
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The August 14, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there.",
@@ -55117,6 +53684,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "N Washington St over Water St",
+          "facts": [
+            "Built 1900",
+            "36,206 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "February 21, 2024",
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The February 21, 2024 inspection lists 3 problems. 3 of them were already in the 2022 report and are still there.",
@@ -56663,6 +55237,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "D St over Haul Rd and CSX",
+          "facts": [
+            "Built 2005",
+            "23,300 vehicles a day",
+            "Good condition"
+          ],
+          "inspected": "May 25, 2024",
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The May 25, 2024 inspection lists 3 problems. 3 of them were already in the 2022 report and are still there.",
@@ -58542,6 +57123,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "US-1 ramp S-tb over ramp Ns Ct Tl and MBTA",
+          "facts": [
+            "Built 2001",
+            "15,137 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "September 17, 2022",
           "headline": "3 problems not fixed since 2020",
           "summary": [
             "The September 17, 2022 inspection lists 3 problems. 3 of them were already in the 2020 report and are still there.",
@@ -59938,6 +58526,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "S Boston Bypass over Wydett Circle Acc Rd",
+          "facts": [
+            "Built 1995",
+            "12,300 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "February 16, 2023",
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The February 16, 2023 inspection lists 3 problems. 3 of them were already in the 2021 report and are still there.",
@@ -61739,6 +60334,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Cedar St over AMTRAK/MBTA and Orange Line",
+          "facts": [
+            "Built 1981",
+            "9,257 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "September 20, 2022",
           "headline": "3 problems not fixed since 2020",
           "summary": [
             "The September 20, 2022 inspection lists 3 problems. 3 of them were already in the 2020 report and are still there.",
@@ -62810,6 +61412,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Route 41 /ST102/ALBNY over Williams River",
+          "facts": [
+            "Built 2007",
+            "9,052 vehicles a day",
+            "Good condition"
+          ],
+          "inspected": "June 15, 2024",
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The June 15, 2024 inspection lists 2 problems. 2 of them were already in the 2022 report and are still there.",
@@ -64628,6 +63237,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Boylston St over AMTRAK/MBTA and Orange Line",
+          "facts": [
+            "Built 1981",
+            "3,500 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "September 18, 2022",
           "headline": "3 problems not fixed since 2020",
           "summary": [
             "The September 18, 2022 inspection lists 3 problems. 3 of them were already in the 2020 report and are still there.",
@@ -66386,6 +65002,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Route 43 Main Rd over Kinderhook Creek",
+          "facts": [
+            "Built 1969",
+            "3,276 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "February 13, 2024",
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The February 13, 2024 inspection lists 4 problems. 3 of them were already in the 2022 report and are still there.",
@@ -66598,6 +65221,1517 @@
         },
         "photo": {
           "src": "/photos/H-05-010_010.jpg",
+          "kind": "satellite",
+          "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        }
+      }
+    },
+    {
+      "bridge": {
+        "structure_number": "B1658658KMPANBI",
+        "bdept": "B-16-586",
+        "bin": "58K",
+        "town": "Boston",
+        "facility_carried": "I 90 EB & RP1ANB",
+        "feature_intersected": "HWY SR-14",
+        "district": "06",
+        "owner_code": "01",
+        "owner": "State Highway Agency",
+        "nhs": false,
+        "adt": 0,
+        "adt_year": 0,
+        "pct_trucks": 0.0,
+        "detour_km": 0.0,
+        "year_built": 2003,
+        "year_reconstructed": null,
+        "structure_type": null,
+        "condition": "G",
+        "ratings": {
+          "deck": "7",
+          "superstructure": "7",
+          "substructure": "7",
+          "channel": "N",
+          "culvert": "N"
+        },
+        "lowest_rating": 7,
+        "deck_area": 2052.0,
+        "scour_code": "N",
+        "status_item41": "A",
+        "inspect_freq_months": 24,
+        "fracture_critical_code": "N",
+        "lat": 42.374178,
+        "lon": -71.029503,
+        "cluster": "Greater Boston",
+        "source": {
+          "label": "DERIVED",
+          "file": "data/bridges/DERIVED_bridges.csv",
+          "page": null,
+          "row_id": "B1658658KMPANBI",
+          "quote": null,
+          "note": null,
+          "extra": {}
+        },
+        "extra": {}
+      },
+      "current_report": {
+        "report_id": "B-16-586_58K_Boston_routine_2023-03-13",
+        "structure_number": "B1658658KMPANBI",
+        "bdept": "B-16-586",
+        "bin": "58K",
+        "town": "Boston",
+        "inspection_type": "routine",
+        "inspection_date": "2023-03-13",
+        "ratings": {
+          "deck": "7",
+          "superstructure": "7",
+          "substructure": "7",
+          "channel": "N",
+          "culvert": "N"
+        },
+        "findings": [
+          {
+            "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#1",
+            "report_id": "B-16-586_58K_Boston_routine_2023-03-13",
+            "item_no": 1,
+            "component": "DECK",
+            "element": "Deck",
+            "description": "Map cracking and efflorescence on underside",
+            "qty": 258.0,
+            "qty_unit": "SF",
+            "severity": "Minor",
+            "urgency": "Schedule",
+            "recommendation_text": null,
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Map cracking and efflorescence on underside",
+              "note": null,
+              "extra": {}
+            },
+            "extra": {}
+          },
+          {
+            "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#2",
+            "report_id": "B-16-586_58K_Boston_routine_2023-03-13",
+            "item_no": 2,
+            "component": "SUPER",
+            "element": "Bearings",
+            "description": "Bearings frozen and tipped; masonry plate corroded",
+            "qty": 26.0,
+            "qty_unit": "EA",
+            "severity": "Minor",
+            "urgency": "Schedule",
+            "recommendation_text": null,
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Bearings frozen and tipped; masonry plate corroded",
+              "note": null,
+              "extra": {}
+            },
+            "extra": {}
+          },
+          {
+            "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#3",
+            "report_id": "B-16-586_58K_Boston_routine_2023-03-13",
+            "item_no": 3,
+            "component": "SUB",
+            "element": "Abutments",
+            "description": "Vertical cracks with efflorescence at abutment stem",
+            "qty": 43.0,
+            "qty_unit": "LF",
+            "severity": "Minor",
+            "urgency": "Schedule",
+            "recommendation_text": null,
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Vertical cracks with efflorescence at abutment stem",
+              "note": null,
+              "extra": {}
+            },
+            "extra": {}
+          },
+          {
+            "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
+            "report_id": "B-16-586_58K_Boston_routine_2023-03-13",
+            "item_no": 4,
+            "component": "DECK",
+            "element": "Signs",
+            "description": "Graffiti on east parapet; object marker sign faded.",
+            "qty": 2.0,
+            "qty_unit": "EA",
+            "severity": "Minor",
+            "urgency": "Immediate",
+            "recommendation_text": "Immediate: address signs - Graffiti on east parapet; object marker sign faded.",
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Graffiti on east parapet; object marker sign faded.",
+              "note": null,
+              "extra": {}
+            },
+            "extra": {}
+          }
+        ],
+        "recommendations": [
+          "Immediate: address signs - Graffiti on east parapet; object marker sign faded.",
+          "Continue inspections at the current frequency of 24 months."
+        ],
+        "team_roles": [
+          "Team leader",
+          "Inspector"
+        ],
+        "page_count": 5,
+        "is_scanned": false,
+        "parse_method": "text_template",
+        "parse_complete": true,
+        "source": {
+          "label": "SIMULATED",
+          "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+          "page": null,
+          "row_id": null,
+          "quote": null,
+          "note": null,
+          "extra": {}
+        },
+        "extra": {
+          "inspection_label": "ROUTINE INSPECTION"
+        }
+      },
+      "prior_report": null,
+      "other_reports": [],
+      "rating_history": [
+        {
+          "nbi_year": 2011,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2011",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0910"
+          }
+        },
+        {
+          "nbi_year": 2012,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2012",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0910"
+          }
+        },
+        {
+          "nbi_year": 2013,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2013",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0313"
+          }
+        },
+        {
+          "nbi_year": 2014,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2014",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0313"
+          }
+        },
+        {
+          "nbi_year": 2015,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2015",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0313"
+          }
+        },
+        {
+          "nbi_year": 2016,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2016",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0116"
+          }
+        },
+        {
+          "nbi_year": 2017,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2017",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0116"
+          }
+        },
+        {
+          "nbi_year": 2018,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2018",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0417"
+          }
+        },
+        {
+          "nbi_year": 2019,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "G",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2019",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0417"
+          }
+        },
+        {
+          "nbi_year": 2020,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "G",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2020",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0319"
+          }
+        },
+        {
+          "nbi_year": 2021,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "G",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2021",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0319"
+          }
+        },
+        {
+          "nbi_year": 2022,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "G",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2022",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0319"
+          }
+        },
+        {
+          "nbi_year": 2023,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "G",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2023",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0721"
+          }
+        },
+        {
+          "nbi_year": 2024,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "G",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2024",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0721"
+          }
+        },
+        {
+          "nbi_year": 2025,
+          "ratings": {
+            "deck": "7",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "G",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B1658658KMPANBI:2025",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {
+            "date_of_inspect": "0323"
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "status": "NO_PRIOR_REPORT",
+          "current_finding_id": "B-16-586_58K_Boston_routine_2023-03-13#1",
+          "prior_finding_id": null,
+          "similarity": null,
+          "change_notes": [
+            "No earlier report on file to compare with."
+          ],
+          "matched_work_order_ids": [],
+          "work_order_note": null,
+          "extra": {}
+        },
+        {
+          "status": "NO_PRIOR_REPORT",
+          "current_finding_id": "B-16-586_58K_Boston_routine_2023-03-13#2",
+          "prior_finding_id": null,
+          "similarity": null,
+          "change_notes": [
+            "No earlier report on file to compare with."
+          ],
+          "matched_work_order_ids": [],
+          "work_order_note": null,
+          "extra": {}
+        },
+        {
+          "status": "NO_PRIOR_REPORT",
+          "current_finding_id": "B-16-586_58K_Boston_routine_2023-03-13#3",
+          "prior_finding_id": null,
+          "similarity": null,
+          "change_notes": [
+            "No earlier report on file to compare with."
+          ],
+          "matched_work_order_ids": [],
+          "work_order_note": null,
+          "extra": {}
+        },
+        {
+          "status": "NO_PRIOR_REPORT",
+          "current_finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
+          "prior_finding_id": null,
+          "similarity": null,
+          "change_notes": [
+            "No earlier report on file to compare with."
+          ],
+          "matched_work_order_ids": [],
+          "work_order_note": null,
+          "extra": {}
+        }
+      ],
+      "work_orders": [
+        {
+          "work_order_id": "WO-B-002476",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2026-11-14",
+          "work_type": "Clean and lubricate bearings",
+          "category": "Preventive",
+          "crew": "D6-BRG2",
+          "est_hours": 10.0,
+          "status": "Closed",
+          "date_closed": "2026-11-17",
+          "actual_hours": 12.5,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002476",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002480",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2026-08-04",
+          "work_type": "Remove graffiti",
+          "category": "Routine",
+          "crew": "D6-BRG2",
+          "est_hours": 3.0,
+          "status": "Closed",
+          "date_closed": "2026-08-23",
+          "actual_hours": 4.3,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002480",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002475",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2026-03-31",
+          "work_type": "Clean and lubricate bearings",
+          "category": "Preventive",
+          "crew": "D6-BRG1",
+          "est_hours": 10.0,
+          "status": "Closed",
+          "date_closed": "2026-04-16",
+          "actual_hours": 14.2,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002475",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002484",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2026-02-18",
+          "work_type": "Repair guardrail / bridge railing after collision",
+          "category": "Repair",
+          "crew": "D6-BRG1",
+          "est_hours": 12.0,
+          "status": "Closed",
+          "date_closed": "2026-03-21",
+          "actual_hours": 17.1,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002484",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002482",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2025-10-20",
+          "work_type": "Emergency shoring / temporary repair",
+          "category": "Emergency",
+          "crew": "D6-BRG3",
+          "est_hours": 40.0,
+          "status": "Closed",
+          "date_closed": "2025-10-20",
+          "actual_hours": 32.8,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002482",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002485",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2025-08-04",
+          "work_type": "Install / replace signs (clearance, posting, object markers)",
+          "category": "Repair",
+          "crew": "D6-BRG2",
+          "est_hours": 4.0,
+          "status": "Closed",
+          "date_closed": "2025-08-22",
+          "actual_hours": 5.2,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002485",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002486",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2025-06-30",
+          "work_type": "Patch potholes on bridge deck",
+          "category": "Repair",
+          "crew": "D6-BRG2",
+          "est_hours": 8.0,
+          "status": "Closed",
+          "date_closed": "2025-07-13",
+          "actual_hours": 8.1,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002486",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002489",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2024-12-19",
+          "work_type": "Clear vegetation from abutments and wingwalls",
+          "category": "Routine",
+          "crew": "D6-BRG3",
+          "est_hours": 6.0,
+          "status": "Closed",
+          "date_closed": "2024-12-29",
+          "actual_hours": 5.9,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002489",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002474",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2024-07-08",
+          "work_type": "Patch potholes on bridge deck",
+          "category": "Repair",
+          "crew": "D6-CONTRACTOR",
+          "est_hours": 8.0,
+          "status": "Closed",
+          "date_closed": "2024-07-31",
+          "actual_hours": 9.9,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002474",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002487",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2024-02-17",
+          "work_type": "Spot-paint corroded steel",
+          "category": "Preventive",
+          "crew": "D6-BRG2",
+          "est_hours": 24.0,
+          "status": "Closed",
+          "date_closed": "2024-03-25",
+          "actual_hours": 30.6,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002487",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002483",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2023-08-26",
+          "work_type": "Repair guardrail / bridge railing after collision",
+          "category": "Repair",
+          "crew": "D6-BRG2",
+          "est_hours": 12.0,
+          "status": "Closed",
+          "date_closed": "2023-08-31",
+          "actual_hours": 16.5,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002483",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002473",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2023-01-22",
+          "work_type": "Sweep deck and remove debris at joints",
+          "category": "Routine",
+          "crew": "D6-BRG3",
+          "est_hours": 5.0,
+          "status": "Closed",
+          "date_closed": "2023-01-23",
+          "actual_hours": 6.1,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002473",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002479",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2023-01-21",
+          "work_type": "Clean deck drains and scuppers",
+          "category": "Routine",
+          "crew": "D6-BRG2",
+          "est_hours": 4.0,
+          "status": "Closed",
+          "date_closed": "2023-02-02",
+          "actual_hours": 2.5,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002479",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002481",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2022-07-16",
+          "work_type": "Install / replace signs (clearance, posting, object markers)",
+          "category": "Repair",
+          "crew": "D6-BRG1",
+          "est_hours": 4.0,
+          "status": "Closed",
+          "date_closed": "2022-08-28",
+          "actual_hours": 4.0,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002481",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002478",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2022-06-20",
+          "work_type": "Sweep deck and remove debris at joints",
+          "category": "Routine",
+          "crew": "D6-CONTRACTOR",
+          "est_hours": 5.0,
+          "status": "Deferred - winter",
+          "date_closed": null,
+          "actual_hours": null,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002478",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002472",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2022-05-20",
+          "work_type": "Remove graffiti",
+          "category": "Routine",
+          "crew": "D6-CONTRACTOR",
+          "est_hours": 3.0,
+          "status": "Closed",
+          "date_closed": "2022-06-15",
+          "actual_hours": 2.4,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002472",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002477",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2022-03-12",
+          "work_type": "Spot-paint corroded steel",
+          "category": "Preventive",
+          "crew": "D6-BRG3",
+          "est_hours": 24.0,
+          "status": "Closed",
+          "date_closed": "2022-03-21",
+          "actual_hours": 17.6,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002477",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-002488",
+          "structure_number": "B1658658KMPANBI",
+          "bdept": "B-16-586",
+          "town": "Boston",
+          "date_opened": "2022-01-14",
+          "work_type": "Sweep deck and remove debris at joints",
+          "category": "Routine",
+          "crew": "D6-BRG1",
+          "est_hours": 5.0,
+          "status": "Closed",
+          "date_closed": "2022-02-02",
+          "actual_hours": 4.7,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-002488",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        }
+      ],
+      "funding": {
+        "match_type": "NONE",
+        "projects": [],
+        "plain_text": "No project in the 2026-2030 STIP names this bridge.",
+        "extra": {}
+      },
+      "prices": [
+        {
+          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#1",
+          "work_type": "Seal deck cracks",
+          "pay_item_nos": [],
+          "pay_item_descriptions": [],
+          "unit": null,
+          "unit_price_low": null,
+          "unit_price_high": null,
+          "qty_used": null,
+          "total_low": null,
+          "total_high": null,
+          "plain_text": "No comparable unit-priced pay item in the dataset.",
+          "basis_note": null,
+          "sources": [],
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#2",
+          "work_type": "Bearing replacement (contract)",
+          "pay_item_nos": [
+            "106.88"
+          ],
+          "pay_item_descriptions": [
+            "JACKING AND SHORING"
+          ],
+          "unit": "EA",
+          "unit_price_low": 6375.0,
+          "unit_price_high": 18000.0,
+          "qty_used": 26.0,
+          "total_low": 165750.0,
+          "total_high": 468000.0,
+          "plain_text": "$6,375 to $18,000 per EA (MassDOT 2026 bids, item 106.88). For 26 EA: $165,750 to $468,000.",
+          "basis_note": "Only jacking and shoring is priced in the dataset; the bearings themselves are not.",
+          "sources": [
+            {
+              "label": "DERIVED",
+              "file": "data/bridges/DERIVED_unit_costs.csv",
+              "page": null,
+              "row_id": "106.88",
+              "quote": null,
+              "note": "bernardston_B-10-001_2026-10-21.pdf",
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#3",
+          "work_type": "Concrete repair (contract)",
+          "pay_item_nos": [
+            "909.5"
+          ],
+          "pay_item_descriptions": [
+            "RAPID HARDENING CEMENTITIOUS PRODUCTS FOR CONCRETE REPAIRS",
+            "RAPID SETTING CONCRETE"
+          ],
+          "unit": "CY",
+          "unit_price_low": 220.0,
+          "unit_price_high": 5000.0,
+          "qty_used": null,
+          "total_low": null,
+          "total_high": null,
+          "plain_text": "$220 to $5,000 per CY (MassDOT 2026 bids, item 909.5). The report counts this in LF, so no total.",
+          "basis_note": null,
+          "sources": [
+            {
+              "label": "DERIVED",
+              "file": "data/bridges/DERIVED_unit_costs.csv",
+              "page": null,
+              "row_id": "909.5",
+              "quote": null,
+              "note": "bernardston_B-10-001_2026-10-21.pdf",
+              "extra": {}
+            },
+            {
+              "label": "DERIVED",
+              "file": "data/bridges/DERIVED_unit_costs.csv",
+              "page": null,
+              "row_id": "909.5",
+              "quote": null,
+              "note": "deerfield_D-06-001_2026-07-15.pdf",
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
+          "work_type": "Remove graffiti",
+          "pay_item_nos": [],
+          "pay_item_descriptions": [],
+          "unit": null,
+          "unit_price_low": null,
+          "unit_price_high": null,
+          "qty_used": null,
+          "total_low": null,
+          "total_high": null,
+          "plain_text": "No comparable unit-priced pay item in the dataset.",
+          "basis_note": null,
+          "sources": [],
+          "extra": {}
+        }
+      ],
+      "crew_matches": [
+        {
+          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#1",
+          "work_type": "Seal deck cracks",
+          "crew": "D6-BRG1",
+          "contractor_needed": false,
+          "earliest_start": "2027-04-01",
+          "blockers": [
+            "D6-BRG1 booked through 2027-01-15.",
+            "Winter rule: no deck concrete or joint work Dec 1 to Mar 31."
+          ],
+          "est_hours_median": 14.1,
+          "est_hours_n": 143,
+          "plain_text": "D6-BRG1, earliest 2027-04-01.",
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#2",
+          "work_type": "Bearing replacement (contract)",
+          "crew": "D6-CONTRACTOR",
+          "contractor_needed": true,
+          "earliest_start": "2027-03-01",
+          "blockers": [
+            "District crews cannot do this work (contract required).",
+            "D6-CONTRACTOR booked through 2027-02-28."
+          ],
+          "est_hours_median": null,
+          "est_hours_n": 0,
+          "plain_text": "Contractor D6-CONTRACTOR, earliest 2027-03-01.",
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#3",
+          "work_type": "Concrete repair (contract)",
+          "crew": "D6-CONTRACTOR",
+          "contractor_needed": true,
+          "earliest_start": "2027-03-01",
+          "blockers": [
+            "District crews cannot do this work (contract required).",
+            "D6-CONTRACTOR booked through 2027-02-28.",
+            "Contractor winter rule: concrete placement only with cold-weather protection."
+          ],
+          "est_hours_median": null,
+          "est_hours_n": 0,
+          "plain_text": "Contractor D6-CONTRACTOR, earliest 2027-03-01.",
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
+          "work_type": "Remove graffiti",
+          "crew": "D6-BRG1",
+          "contractor_needed": false,
+          "earliest_start": "2027-01-16",
+          "blockers": [
+            "No crew lists this in CAN_DO; suggestion based on past work orders.",
+            "D6-BRG1 booked through 2027-01-15."
+          ],
+          "est_hours_median": 3.5,
+          "est_hours_n": 188,
+          "plain_text": "D6-BRG1, earliest 2027-01-16.",
+          "extra": {}
+        }
+      ],
+      "flags": [
+        {
+          "code": "URGENCY_SEVERITY_MISMATCH",
+          "plain_text": "Signs: marked Minor but urgency Immediate. Check which one is right.",
+          "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Graffiti on east parapet; object marker sign faded.",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        }
+      ],
+      "next_steps": [
+        {
+          "step_no": 1,
+          "action": "Schedule D6-BRG1 for remove graffiti.",
+          "reason": "Signs: Graffiti on east parapet; object marker sign faded. (Immediate).",
+          "finding_ids": [
+            "B-16-586_58K_Boston_routine_2023-03-13#4"
+          ],
+          "draft_ids": [
+            "DRAFT-WO-B-16-586-1"
+          ],
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Graffiti on east parapet; object marker sign faded.",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "written_by": "template",
+          "extra": {}
+        },
+        {
+          "step_no": 2,
+          "action": "Ask the capital program office about funding.",
+          "reason": "No project in the 2026-2030 STIP names B-16-586.",
+          "finding_ids": [],
+          "draft_ids": [],
+          "evidence": [
+            {
+              "label": "REAL",
+              "file": "https://www.mass.gov/doc/ffy-2026-2030-stip-investments-report-highway-as-of-832026/download",
+              "page": null,
+              "row_id": null,
+              "quote": null,
+              "note": "STIP Investments Report, Revision 10",
+              "extra": {}
+            }
+          ],
+          "written_by": "template",
+          "extra": {}
+        }
+      ],
+      "drafts": [
+        {
+          "draft_id": "DRAFT-WO-B-16-586-1",
+          "kind": "WORK_ORDER",
+          "structure_number": "B1658658KMPANBI",
+          "title": "Work order: Remove graffiti",
+          "finding_ids": [
+            "B-16-586_58K_Boston_routine_2023-03-13#4"
+          ],
+          "fields": {
+            "WORK_ORDER_ID": "DRAFT-WO-B-16-586-1",
+            "STRUCTURE_NUMBER_008": "B1658658KMPANBI",
+            "BDEPT": "B-16-586",
+            "TOWN": "Boston",
+            "DATE_OPENED": "2026-12-05",
+            "WORK_TYPE": "Remove graffiti",
+            "CATEGORY": "Repair",
+            "CREW": "D6-BRG1",
+            "EST_HOURS": 3.5,
+            "STATUS": "Draft, awaiting approval"
+          },
+          "body_markdown": "DRAFT prepared by Follow-Through for engineer review. Not sent. AI-assisted: no (template).\n\n**Work order (draft): Remove graffiti**\n\nBridge B-16-586, I 90 EB & RP1ANB over HWY SR-14, Boston\n\n- Signs: Graffiti on east parapet; object marker sign faded. (2 EA; report 2023-03-13, page 1, item 4).\n\n- Crew: D6-BRG1, earliest 2027-01-16.\n- Blockers: No crew lists this in CAN_DO; suggestion based on past work orders.; D6-BRG1 booked through 2027-01-15.\n- Planning price: No comparable unit-priced pay item in the dataset.\n- Estimated hours: 3.5 (median of past work orders)",
+          "status": "DRAFT",
+          "created_by": "template",
+          "created_at": "2026-12-05T12:00:00+00:00",
+          "extra": {}
+        }
+      ],
+      "status_counts": {
+        "NO_PRIOR_REPORT": 4
+      },
+      "attention": "NEW",
+      "sort_key": [
+        3,
+        -3,
+        0
+      ],
+      "extra": {
+        "plain": {
+          "name": "I-90 eastbound over Route 14",
+          "facts": [
+            "Built 2003",
+            "Good condition"
+          ],
+          "inspected": "March 13, 2023",
+          "headline": "1 problem to schedule",
+          "summary": [
+            "The March 13, 2023 inspection lists 4 problems.",
+            "This bridge is not in the state's 5-year funding plan for repairs."
+          ],
+          "problems": [
+            {
+              "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#4",
+              "problem": "Graffiti on the side wall, and a warning sign has faded.",
+              "why": "The report calls this minor but also says to act immediately. Someone should check which is right.",
+              "tag": "Check the report",
+              "tone": "warning",
+              "minor": false,
+              "inspector_words": "Graffiti on east parapet; object marker sign faded.",
+              "element": "Signs",
+              "severity": "Minor",
+              "urgency": "Immediate",
+              "source": {
+                "label": "SIMULATED",
+                "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+                "page": 1,
+                "row_id": null,
+                "quote": "Graffiti on east parapet; object marker sign faded.",
+                "note": null,
+                "extra": {}
+              }
+            },
+            {
+              "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#1",
+              "problem": "Web-like cracks and water stains under the bridge deck.",
+              "why": "A sign that water is seeping through the concrete.",
+              "tag": "Open",
+              "tone": "secondary",
+              "minor": true,
+              "inspector_words": "Map cracking and efflorescence on underside",
+              "element": "Deck",
+              "severity": "Minor",
+              "urgency": "Schedule",
+              "source": {
+                "label": "SIMULATED",
+                "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+                "page": 1,
+                "row_id": null,
+                "quote": "Map cracking and efflorescence on underside",
+                "note": null,
+                "extra": {}
+              }
+            },
+            {
+              "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#2",
+              "problem": "The bridge's bearings are stuck and tilted, and their steel plates are rusting.",
+              "why": "Stuck bearings put extra stress on the beams and supports.",
+              "tag": "Open",
+              "tone": "secondary",
+              "minor": true,
+              "inspector_words": "Bearings frozen and tipped; masonry plate corroded",
+              "element": "Bearings",
+              "severity": "Minor",
+              "urgency": "Schedule",
+              "source": {
+                "label": "SIMULATED",
+                "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+                "page": 1,
+                "row_id": null,
+                "quote": "Bearings frozen and tipped; masonry plate corroded",
+                "note": null,
+                "extra": {}
+              }
+            },
+            {
+              "finding_id": "B-16-586_58K_Boston_routine_2023-03-13#3",
+              "problem": "Cracks with water stains in the concrete wall at one end of the bridge.",
+              "why": "Water getting into concrete makes the steel inside rust.",
+              "tag": "Open",
+              "tone": "secondary",
+              "minor": true,
+              "inspector_words": "Vertical cracks with efflorescence at abutment stem",
+              "element": "Abutments",
+              "severity": "Minor",
+              "urgency": "Schedule",
+              "source": {
+                "label": "SIMULATED",
+                "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-586_58K_Boston_routine_2023-03-13.pdf",
+                "page": 1,
+                "row_id": null,
+                "quote": "Vertical cracks with efflorescence at abutment stem",
+                "note": null,
+                "extra": {}
+              }
+            }
+          ],
+          "steps": [
+            {
+              "when": "From Jan 2027",
+              "text": "Ask District 6 bridge crew 1 to remove graffiti and replace the sign.",
+              "why": "Found in the 2023 inspection.",
+              "draft_ids": [
+                "DRAFT-WO-B-16-586-1"
+              ]
+            },
+            {
+              "when": "This month",
+              "text": "Find money for the bigger repairs.",
+              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "draft_ids": []
+            }
+          ],
+          "plan": [
+            {
+              "fix": "Remove graffiti and replace the sign",
+              "work_type": "Remove graffiti",
+              "who": "District 6 bridge crew 1",
+              "when": "Jan 2027",
+              "cost": "Needs a quote",
+              "cost_detail": "No comparable unit-priced pay item in the dataset.",
+              "cost_low": null,
+              "cost_high": null,
+              "notes": [
+                "Booked until Jan 15, 2027"
+              ],
+              "finding_ids": [
+                "B-16-586_58K_Boston_routine_2023-03-13#4"
+              ],
+              "tone": "warning",
+              "draft_ids": [
+                "DRAFT-WO-B-16-586-1"
+              ]
+            },
+            {
+              "fix": "Seal the cracks",
+              "work_type": "Seal deck cracks",
+              "who": "District 6 bridge crew 1",
+              "when": "Apr 2027",
+              "cost": "Needs a quote",
+              "cost_detail": "No comparable unit-priced pay item in the dataset.",
+              "cost_low": null,
+              "cost_high": null,
+              "notes": [
+                "Booked until Jan 15, 2027",
+                "Winter rule: waits for April"
+              ],
+              "finding_ids": [
+                "B-16-586_58K_Boston_routine_2023-03-13#1"
+              ],
+              "tone": "secondary",
+              "draft_ids": []
+            },
+            {
+              "fix": "Replace the bearings",
+              "work_type": "Bearing replacement (contract)",
+              "who": "Hired contractor (District 6)",
+              "when": "Mar 2027",
+              "cost": "$166k to $468k",
+              "cost_detail": "$6,375 to $18,000 per EA (MassDOT 2026 bids, item 106.88). For 26 EA: $165,750 to $468,000.",
+              "cost_low": 165750.0,
+              "cost_high": 468000.0,
+              "notes": [
+                "State crews can't do this; needs a contractor",
+                "Booked until Feb 28, 2027"
+              ],
+              "finding_ids": [
+                "B-16-586_58K_Boston_routine_2023-03-13#2"
+              ],
+              "tone": "secondary",
+              "draft_ids": []
+            },
+            {
+              "fix": "Repair the broken concrete",
+              "work_type": "Concrete repair (contract)",
+              "who": "Hired contractor (District 6)",
+              "when": "Mar 2027",
+              "cost": "Needs a quote",
+              "cost_detail": "$220 to $5,000 per CY (MassDOT 2026 bids, item 909.5). The report counts this in LF, so no total.",
+              "cost_low": null,
+              "cost_high": null,
+              "notes": [
+                "State crews can't do this; needs a contractor",
+                "Booked until Feb 28, 2027"
+              ],
+              "finding_ids": [
+                "B-16-586_58K_Boston_routine_2023-03-13#3"
+              ],
+              "tone": "secondary",
+              "draft_ids": []
+            }
+          ],
+          "plan_total": {
+            "low": 165750.0,
+            "high": 468000.0,
+            "priced": 1,
+            "of": 4,
+            "text": "$166k to $468k"
+          },
+          "funding": {
+            "status": "not_in_plan",
+            "label": "Not funded",
+            "project_id": null,
+            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "detail": null
+          },
+          "counts": {
+            "open": 4,
+            "urgent": 0,
+            "repeated": 1,
+            "minor": 3
+          }
+        },
+        "photo": {
+          "src": "/photos/B-16-586_58K.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
         }
@@ -68720,6 +68854,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Storrow Dr westbound over Storrow Dr eastbound",
+          "facts": [
+            "Built 1951",
+            "57,770 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "May 13, 2022",
           "headline": "7 problems to schedule",
           "summary": [
             "The May 13, 2022 inspection lists 7 problems.",
@@ -71727,6 +71868,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Bowker interchange over I-90 and MBTA",
+          "facts": [
+            "Built 1965",
+            "55,075 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "August 3, 2024",
           "headline": "9 problems to schedule",
           "summary": [
             "The August 3, 2024 inspection lists 9 problems.",
@@ -74373,6 +74521,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Trmnt-arlngt over AMTRAK/MBTA railroad",
+          "facts": [
+            "Built 1979",
+            "30,400 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "December 5, 2024",
           "headline": "8 problems to schedule",
           "summary": [
             "The December 5, 2024 inspection lists 8 problems.",
@@ -77256,6 +77411,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "US-3 /ST2 over Red Line",
+          "facts": [
+            "Built 1983",
+            "25,732 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "February 7, 2025",
           "headline": "8 problems to schedule",
           "summary": [
             "The February 7, 2025 inspection lists 8 problems.",
@@ -79700,6 +79862,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "I-93 northbound off-ramp over Route 38 NB/MYSTIC Ave",
+          "facts": [
+            "Built 1973",
+            "19,267 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "May 20, 2024",
           "headline": "7 problems to schedule",
           "summary": [
             "The May 20, 2024 inspection lists 7 problems.",
@@ -82370,6 +82539,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Tremont St over I-90 and Amtrak",
+          "facts": [
+            "Built 1965",
+            "11,000 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "November 12, 2021",
           "headline": "8 problems to schedule",
           "summary": [
             "The November 12, 2021 inspection lists 8 problems.",
@@ -84506,6 +84682,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Harrison Ave over I-90 and AMTRAK/MBTA",
+          "facts": [
+            "Built 1965",
+            "7,500 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "October 25, 2021",
           "headline": "3 problems to schedule",
           "summary": [
             "The October 25, 2021 inspection lists 5 problems.",
@@ -86877,6 +87060,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Bellevue St over MBTA railroad",
+          "facts": [
+            "Built 1936",
+            "3,100 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "October 15, 2023",
           "headline": "5 problems to schedule",
           "summary": [
             "The October 15, 2023 inspection lists 6 problems.",
@@ -89147,6 +89337,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Route 112 Ashfield Rd over Clesson Brook",
+          "facts": [
+            "Built 1938",
+            "2,451 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "August 15, 2024",
           "headline": "7 problems to schedule",
           "summary": [
             "The August 15, 2024 inspection lists 8 problems.",
@@ -91440,6 +91637,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "High St over CSX/WESTFLD/PLSNT",
+          "facts": [
+            "Built 1941",
+            "900 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "April 5, 2023",
           "headline": "5 problems to schedule",
           "summary": [
             "The April 5, 2023 inspection lists 7 problems.",
@@ -93848,6 +94052,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Campbell Fall over Whiting River",
+          "facts": [
+            "Built 1939",
+            "129 vehicles a day",
+            "Poor condition"
+          ],
+          "inspected": "June 13, 2024",
           "headline": "7 problems to schedule",
           "summary": [
             "The June 13, 2024 inspection lists 8 problems.",
@@ -96083,6 +96294,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "US-1 SB/TOLL Upper over US-1 NB/TOLL Plaza Lower",
+          "facts": [
+            "Built 1950",
+            "37,289 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "November 21, 2023",
           "headline": "4 problems to schedule",
           "summary": [
             "The November 21, 2023 inspection lists 5 problems.",
@@ -98058,6 +98276,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Summer St over Reserve Channel",
+          "facts": [
+            "Built 1892",
+            "24,052 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "May 21, 2024",
           "headline": "2 problems to schedule",
           "summary": [
             "The May 21, 2024 inspection lists 5 problems.",
@@ -99726,6 +99951,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "I-90 westbound over US-7 East St",
+          "facts": [
+            "Built 1957",
+            "17,712 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "April 11, 2023",
           "headline": "2 problems to schedule",
           "summary": [
             "The April 11, 2023 inspection lists 4 problems.",
@@ -101549,6 +101781,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "W Fourth St over Foundry St and MBTA and Amtk",
+          "facts": [
+            "Built 1893",
+            "14,700 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "December 4, 2024",
           "headline": "2 problems to schedule",
           "summary": [
             "The December 4, 2024 inspection lists 4 problems.",
@@ -103360,6 +103599,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "US-7 S Main St over Housatonic River",
+          "facts": [
+            "Built 1959",
+            "5,559 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "May 19, 2024",
           "headline": "2 problems to schedule",
           "summary": [
             "The May 19, 2024 inspection lists 5 problems.",
@@ -105052,6 +105298,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Sycamore St over MBTA/BMRR railroad",
+          "facts": [
+            "Built 1902",
+            "1,160 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "November 12, 2022",
           "headline": "2 problems to schedule",
           "summary": [
             "The November 12, 2022 inspection lists 4 problems.",
@@ -106703,6 +106956,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Mass Ave connector over Relief",
+          "facts": [
+            "Built 2000",
+            "42,900 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "December 14, 2024",
           "headline": "Only minor upkeep",
           "summary": [
             "The December 14, 2024 inspection lists 3 problems.",
@@ -108304,6 +108564,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Route 109 Spring St over Charles River",
+          "facts": [
+            "Built 1861",
+            "40,200 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "November 23, 2024",
           "headline": "Only minor upkeep",
           "summary": [
             "The November 23, 2024 inspection lists 3 problems.",
@@ -109483,6 +109750,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Ramp T-A/D over Relief",
+          "facts": [
+            "Built 2001",
+            "14,400 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "September 25, 2023",
           "headline": "Only minor upkeep",
           "summary": [
             "The September 25, 2023 inspection lists 3 problems.",
@@ -111199,6 +111473,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Beacon St over MBTA/BMRR railroad",
+          "facts": [
+            "Built 1899",
+            "14,000 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "May 9, 2024",
           "headline": "Only minor upkeep",
           "summary": [
             "The May 9, 2024 inspection lists 3 problems.",
@@ -112404,6 +112685,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Ramp E-t over ramp S-a",
+          "facts": [
+            "Built 1996",
+            "13,360 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "September 9, 2023",
           "headline": "Only minor upkeep",
           "summary": [
             "The September 9, 2023 inspection lists 3 problems.",
@@ -113712,6 +114000,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Lowell St over MBTA/BMRR railroad",
+          "facts": [
+            "Built 2006",
+            "6,077 vehicles a day",
+            "Good condition"
+          ],
+          "inspected": "October 17, 2022",
           "headline": "Only minor upkeep",
           "summary": [
             "The October 17, 2022 inspection lists 3 problems.",
@@ -115386,6 +115681,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "Centre St over AMTRAK/MBTA and Orange Line",
+          "facts": [
+            "Built 1982",
+            "5,400 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "March 24, 2022",
           "headline": "Only minor upkeep",
           "summary": [
             "The March 24, 2022 inspection lists 3 problems.",
@@ -116824,6 +117126,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "I-93 ramp Xx over HOV eastbound",
+          "facts": [
+            "Built 2001",
+            "4,578 vehicles a day",
+            "Fair condition"
+          ],
+          "inspected": "January 17, 2022",
           "headline": "Only minor upkeep",
           "summary": [
             "The January 17, 2022 inspection lists 3 problems.",
@@ -118232,6 +118541,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "I-93 ramp Mw over HOV eastbound and MBTA Wye",
+          "facts": [
+            "Built 2001",
+            "2,594 vehicles a day",
+            "Good condition"
+          ],
+          "inspected": "September 5, 2024",
           "headline": "Only minor upkeep",
           "summary": [
             "The September 5, 2024 inspection lists 3 problems.",
@@ -119420,6 +119736,13 @@
       ],
       "extra": {
         "plain": {
+          "name": "I-93 Rmps X Xe over AMTRAK/MBTA railroad",
+          "facts": [
+            "Built 2005",
+            "2,316 vehicles a day",
+            "Good condition"
+          ],
+          "inspected": "April 12, 2023",
           "headline": "Only minor upkeep",
           "summary": [
             "The April 12, 2023 inspection lists 3 problems.",
@@ -120646,6 +120969,12 @@
       ],
       "extra": {
         "plain": {
+          "name": "Route 1 A/RP E-1ASB over I-90 westbound and Route 14",
+          "facts": [
+            "Built 2002",
+            "Good condition"
+          ],
+          "inspected": "February 6, 2023",
           "headline": "Only minor upkeep",
           "summary": [
             "The February 6, 2023 inspection lists 3 problems.",

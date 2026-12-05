@@ -93,7 +93,7 @@ export function FtQueue({
             <Figure n={`${summary.poor_bridges_unfunded}/${summary.poor_bridges_total}`} label="poor bridges, not in state plan" />
           </div>
           {((summary.extra?.nbi_watchlist ?? []) as unknown[]).length ? (
-            <p className="-mt-1 px-1 text-[0.6875rem] text-muted-foreground">
+            <p className="-mt-1 px-1 text-caption text-muted-foreground">
               Plus {(summary.extra?.nbi_watchlist as unknown[]).length} bridges with no report here whose public NBI record says closed,
               shored, posted or rated 3 or lower. Ask the chat about them.
             </p>

@@ -214,7 +214,7 @@ export function FtChat({
                       <>
                         <Answer text={m.content} known={known} onBridge={(b) => byBdept[b] && onSelect(byBdept[b])} />
                         {m.filter ? (
-                          <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-foreground/[0.05] px-2 py-1.5 text-[0.6875rem] text-muted-foreground">
+                          <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-foreground/[0.05] px-2 py-1.5 text-caption text-muted-foreground">
                             <FilterIcon className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
                             <span className="min-w-0 flex-1">
                               Showing {m.filter.count} bridges in the list: <span className="font-mono text-foreground">{m.filter.sql}</span>
@@ -222,7 +222,7 @@ export function FtChat({
                               {m.filter.source} proposed the filter · checked by rules
                             </span>
                             {filter?.sql === m.filter.sql && onFilter ? (
-                              <Button variant="ghost" size="sm" className="h-auto px-1.5 py-0.5 text-[0.6875rem]" onClick={() => onFilter(null)}>
+                              <Button variant="ghost" size="sm" className="h-auto px-1.5 py-0.5 text-caption" onClick={() => onFilter(null)}>
                                 Clear
                               </Button>
                             ) : null}

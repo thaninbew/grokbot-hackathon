@@ -306,7 +306,7 @@ export function FtDetail({
             {(() => {
               const pr = v.extra?.priority as { tier?: string; reason?: string; rank?: number; route?: string } | undefined
               return pr?.tier ? (
-                <p className="mt-1 text-[0.8125rem]">
+                <p className="mt-1 text-body">
                   <TierChip priority={pr} />{" "}
                   <span className="text-muted-foreground">
                     Rank {pr.rank ?? "—"} · {pr.tier} because {pr.reason}

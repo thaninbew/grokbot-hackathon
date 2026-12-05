@@ -124,6 +124,18 @@ def main() -> None:
     (OUT_DIR / "followthrough.schema.json").write_text(json.dumps(build_schema(), indent=2) + "\n", encoding="utf-8")
     (OUT_DIR / "types.ts").write_text(build_typescript(), encoding="utf-8")
     print(f"wrote {OUT_DIR / 'followthrough.schema.json'} and {OUT_DIR / 'types.ts'} (contract v{models.CONTRACT_VERSION})")
+    # Keep the Next.js app in web/ in sync: same types, plus the fixtures, inside its project root.
+    web_lib = ROOT / "web" / "lib"
+    if web_lib.is_dir():
+        (web_lib / "contract.ts").write_text(build_typescript(), encoding="utf-8")
+        fixtures_src = ROOT / "data" / "fixtures"
+        fixtures_dst = web_lib / "fixtures"
+        fixtures_dst.mkdir(exist_ok=True)
+        copied = []
+        for src in sorted(fixtures_src.glob("*.json")):
+            (fixtures_dst / src.name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+            copied.append(src.name)
+        print(f"synced web/lib/contract.ts and web/lib/fixtures/ ({', '.join(copied) or 'no fixtures'})")
 
 
 if __name__ == "__main__":

@@ -45,6 +45,10 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(schema, contract_export.build_schema(), "Run: python -m followthrough.contract_export")
         ts = (ROOT / "contract" / "types.ts").read_text(encoding="utf-8")
         self.assertEqual(ts, contract_export.build_typescript(), "Run: python -m followthrough.contract_export")
+        web_ts = ROOT / "web" / "lib" / "contract.ts"
+        if web_ts.exists():
+            self.assertEqual(web_ts.read_text(encoding="utf-8"), contract_export.build_typescript(),
+                             "Run: python -m followthrough.contract_export")
 
 
 class NbiTests(unittest.TestCase):

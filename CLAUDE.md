@@ -81,6 +81,8 @@ written_by = f"llm:{default_model()}" if out else "template"
 
 ## Status / TODO (keep current)
 
+- [x] Priority model: `followthrough/priority.py` writes `extra.priority` (tier P0-P3, score, route, why) on each bridge and finding; queue order = tier, then score. Rules in words: `skills/bridge-priority/SKILL.md`. Tests: `tests/test_priority.py`. Add it to an existing build without re-parsing: `FT_TODAY=2026-12-05 .venv/bin/python -m followthrough.priority`.
+- [x] Ask the queue (`/bridges`, under the search box): `web/components/app/ft-ask.tsx` + `web/app/api/ask/route.ts` + `web/lib/ask.ts`. Claude proposes a typed filter plan; `validatePlan()` decides (READY / NEEDS_DETAIL / BLOCKED); only READY plans filter. After an answer: KPI tiles and an analyst note (`web/lib/analysis.ts` computes the facts; `web/app/api/analyze/route.ts` lets Claude reword them and rejects any text with a number not in the facts, template fallback). Tier chip on queue rows and a why line in the detail header (`TierChip` in `ft-bits.tsx`). Uses the same server-side key as the chat route.
 - [x] Contract, fixture, pipeline: parse, compare, flags, funding, prices, crews, drafts and next steps.
 - [x] Web `/bridges` screen, v1: queue, map, detail tabs, draft sheet with Approve + Undo, approvals log with CSV export.
 - [x] v2 (`feat/simpler-ui`): text panel on the left (queue → detail with Back), map on the right, plain-language summary, satellite photos, contract 0.2.0 (`URGENCY_SEVERITY_MISMATCH`).

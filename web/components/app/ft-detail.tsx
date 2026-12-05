@@ -4,7 +4,7 @@ import { ArrowRightIcon, BanknoteIcon, CalendarIcon, CheckIcon, ClockIcon, FileT
 import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts"
 
 import { AiNote } from "@/components/app/audit-trail"
-import { SourceLink, StatusBadge } from "@/components/app/ft-bits"
+import { SourceLink, StatusBadge, TierChip } from "@/components/app/ft-bits"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -307,6 +307,18 @@ export function FtDetail({
           ) : null}
           <div className="flex flex-col gap-1">
             <h2 className="text-xl leading-tight font-semibold tracking-tight">{p?.name}</h2>
+            {(() => {
+              const pr = v.extra?.priority as { tier?: string; reason?: string; rank?: number; route?: string } | undefined
+              return pr?.tier ? (
+                <p className="mt-1 text-[0.8125rem]">
+                  <TierChip priority={pr} />{" "}
+                  <span className="text-muted-foreground">
+                    Rank {pr.rank ?? "—"} · {pr.tier} because {pr.reason}
+                    {pr.route ? ` · next: ${pr.route.replaceAll("_", " ").toLowerCase()}` : ""}
+                  </span>
+                </p>
+              ) : null
+            })()}
             <p className="text-sm text-muted-foreground">
               {v.bridge.town} · Bridge {v.bridge.bdept} · {p?.facts.join(" · ")}
             </p>

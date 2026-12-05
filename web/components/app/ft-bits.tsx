@@ -24,6 +24,22 @@ export function AttentionBadge({ attention, className }: { attention: Attention;
   )
 }
 
+const TIER_VARIANT = { P0: "critical", P1: "warning", P2: "outline", P3: "secondary" } as const
+
+// Priority tier from followthrough/priority.py (extra.priority). Tooltip shows the rule that fired.
+export function TierChip({ priority }: { priority?: { tier?: string; reason?: string } | null }) {
+  const t = priority?.tier as keyof typeof TIER_VARIANT | undefined
+  if (!t || !(t in TIER_VARIANT)) return null
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Badge variant={TIER_VARIANT[t]} className="font-mono">{t}</Badge>
+      </TooltipTrigger>
+      <TooltipContent>{priority?.reason ? `${t} because ${priority.reason}` : t}</TooltipContent>
+    </Tooltip>
+  )
+}
+
 export function AttentionDot({ attention, selected }: { attention: Attention; selected?: boolean }) {
   const a = ATTENTION[attention]
   return (

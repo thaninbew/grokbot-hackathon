@@ -45,6 +45,7 @@ async function load() {
       p.name ?? b.facility_carried,
       b.town,
       `label=${ATT[v.attention ?? "NONE"]}`,
+      `priority=${(v.extra?.priority as { tier?: string; rank?: number; reason?: string } | undefined)?.tier ?? "?"} rank ${(v.extra?.priority as { rank?: number } | undefined)?.rank ?? "?"} (${(v.extra?.priority as { reason?: string } | undefined)?.reason ?? ""})`,
       `condition=${b.condition ?? "?"}`,
       `traffic=${b.adt ?? "?"}/day`,
       `built=${b.year_built ?? "?"}`,
@@ -60,8 +61,13 @@ async function load() {
     `Dataset built ${s.generated_at}. ${s.notes?.join(" ") ?? ""}`,
     `Totals: ${s.reports_read} reports read, ${s.bridges_with_reports} bridges with reports, ${s.recommended_not_done} problems repeated with no repair, ${s.worsened} got worse, ${s.possible_critical} possibly critical findings, ${s.poor_bridges_unfunded} of ${s.poor_bridges_total} Poor bridges not named in the STIP.`,
     "",
-    "BRIDGES (one per line, most urgent first):",
+    "BRIDGES (one per line, in priority order: P0 first, rank 1 first):",
     ...lines,
+    "",
+    "NO REPORT ON FILE (public NBI 2025 record only; these bridges have no inspection report in Hindsight, so they are not ranked, but their NBI record alone needs attention):",
+    ...((s.extra?.nbi_watchlist ?? []) as { bdept: string; town: string; carries: string; adt: number; why: string }[]).map(
+      (w) => `${w.bdept}; ${w.carries}; ${w.town}; traffic=${w.adt}/day; ${w.why}`
+    ),
   ].join("\n")
   cache = { data, overview }
   return cache
@@ -98,6 +104,8 @@ Rules:
 - Write for a general audience: short, plain sentences, no jargon (explain it if you must use it). Keep answers under 120 words unless asked for more. Use short bullet lists when listing bridges. No headings, no tables.
 - Inspection findings, work orders and crews are simulated hackathon data; ratings, bid prices and the STIP funding plan are public records. Say so if someone asks whether the data is real.
 - Hindsight labels: Urgent = inspector rated a problem Critical, used words like "load path compromised", or asked for Immediate action. Getting worse = same problem as last report but more serious, more urgent, >10% bigger, or that part's rating dropped. Not fixed = same problem, unchanged, no matching repair logged between the two inspections. Repaired, but back = a matching repair was logged but the problem was reported again. "Same problem" = same part of the bridge and at least 85% of the same wording. These labels come from fixed rules, not AI.
+- Priority tiers (priority=P0..P3, rank 1 = handle first) also come from fixed rules (skills/bridge-priority/SKILL.md): P0 = act today (Critical, Immediate, critical wording, an NBI rating of 2 or lower, a closed or shored bridge, or posting required but not reflected in NBI); P1 = within weeks (ASAP, Severe, got worse, or recommended before and still not done); P2 = next maintenance cycle; P3 = routine. The bridge list below is in priority order. When someone asks which bridges to handle first, or about P0/P1, use these tiers and say the reason. If a reason says a repair was logged after the inspection, say it needs checking, not that it is fixed.
+- The NO REPORT ON FILE list is separate: those bridges are not in the queue. Mention them when asked about bridges without reports, closed or shored bridges, or what Hindsight might be missing.
 - You cannot send emails, approve drafts, or change data. Only mention this if the user asks you to do one of those things; then point them to the buttons on the bridge page.`
 
 export async function POST(req: Request) {

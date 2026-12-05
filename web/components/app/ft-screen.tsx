@@ -23,6 +23,7 @@ import { Map, MapControls, MapMarker, MarkerContent, MarkerTooltip, useMap } fro
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { BridgeView, Dataset, Draft } from "@/lib/contract"
+import { townsOf, type AskQuery } from "@/lib/ask"
 import { when } from "@/lib/audit"
 import {
   decisionLabel,
@@ -99,6 +100,7 @@ export function FtScreen() {
   const [error, setError] = useState<string | null>(null)
   const [filter, setFilter] = useState<QueueFilter>("all")
   const [search, setSearch] = useState("")
+  const [ask, setAsk] = useState<AskQuery | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const [draft, setDraft] = useState<Draft | null>(null)
   const [logOpen, setLogOpen] = useState(false)
@@ -114,8 +116,11 @@ export function FtScreen() {
   const all = useMemo(() => data?.bridges ?? [], [data])
   const list = useMemo(() => {
     const words = searchWords(search)
-    return all.filter((v) => matchesFilter(v, filter) && (!words.length || words.every((w) => haystack(v).includes(w))))
-  }, [all, filter, search])
+    return all.filter(
+      (v) => matchesFilter(v, filter) && (!ask || ask.match(v)) && (!words.length || words.every((w) => haystack(v).includes(w)))
+    )
+  }, [all, filter, search, ask])
+  const towns = useMemo(() => townsOf(all), [all])
   const entries = useMemo(
     () => [...(data ? sampleLog(data) : []), ...log].sort((a, b) => a.at.localeCompare(b.at)),
     [data, log]
@@ -239,6 +244,18 @@ export function FtScreen() {
             selected={selected}
             onSelect={select}
             compact={open}
+            askSlot={
+              ask ? (
+                <div className="flex items-center gap-2 rounded-lg bg-foreground/[0.05] px-2.5 py-1.5 text-xs">
+                  <span className="min-w-0 flex-1 truncate text-muted-foreground">
+                    From chat: <span className="font-mono text-foreground">{ask.sql}</span>
+                  </span>
+                  <Button variant="ghost" size="sm" className="h-auto px-1.5 py-0.5 text-xs" onClick={() => setAsk(null)}>
+                    Clear
+                  </Button>
+                </div>
+              ) : null
+            }
           />
         )}
       </section>
@@ -291,7 +308,7 @@ export function FtScreen() {
         </aside>
 
         <div className="absolute right-3 bottom-3 z-30 hidden md:block">
-          <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} />
+          <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} towns={towns} filter={ask} onFilter={setAsk} />
         </div>
       </div>
 
@@ -302,7 +319,7 @@ export function FtScreen() {
         </div>
       ) : null}
       <div className="fixed right-3 bottom-3 z-50 md:hidden">
-        <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} />
+        <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} towns={towns} filter={ask} onFilter={setAsk} />
       </div>
 
       <FtDraftSheet

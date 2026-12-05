@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
 from followthrough import CONTRACT_VERSION
+from followthrough import priority
 from followthrough.audit import build_log, load_ledger, write_log
 from followthrough.compare import classify, compare_bridge, counts
 from followthrough.config import CURRENT_DIR, PRIOR_DIR, PROCESSED, SCANNED_DIR, WEB_PUBLIC, today
@@ -111,7 +112,7 @@ def build() -> Dataset:
         photo = photo_info(f"{bridge.bdept}_{bridge.bin}")
         if photo:
             views[-1].extra["photo"] = photo
-    views.sort(key=lambda v: v.sort_key)
+    priority.apply(views, now_day)  # tiers + score; re-sorts views (skills/bridge-priority/SKILL.md)
     explain_views(views)
 
     # summary
@@ -149,6 +150,7 @@ def build() -> Dataset:
                "status_totals": counts(all_cmp),
                "funding_totals": {t.value: sum(1 for v in views if v.funding and v.funding.match_type == t) for t in FundingMatchType}},
     )
+    summary.extra["nbi_watchlist"] = priority.watchlist(views)  # serious NBI records with no report on file
     return Dataset(summary=summary, bridges=views)
 
 

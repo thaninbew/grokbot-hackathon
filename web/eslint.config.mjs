@@ -19,11 +19,11 @@ const eslintConfig = defineConfig([
         })),
         {
           selector: "CallExpression[callee.name='fetch'] > Literal.arguments[value=/^\\//]",
-          message: "Wrap root paths in withBasePath() from @/lib/utils so they work under the preview basePath.",
+          message: "Wrap root paths in withBasePath() from @/lib/utils so they work under a basePath.",
         },
         {
           selector: "JSXAttribute[name.name=/^(src|href)$/] > Literal[value=/^\\/[^/]+\\.[a-z0-9]+/]",
-          message: "Wrap root file paths in withBasePath() from @/lib/utils so they work under the preview basePath.",
+          message: "Wrap root file paths in withBasePath() from @/lib/utils so they work under a basePath.",
         },
       ],
     },

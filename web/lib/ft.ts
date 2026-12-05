@@ -46,8 +46,10 @@ export const DRAFT_KIND: Record<Draft["kind"], string> = {
   WORK_ORDER: "Work order",
 }
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+
 export async function loadDataset(): Promise<Dataset> {
-  const res = await fetch("/data/dataset.json")
+  const res = await fetch(`${BASE}/data/dataset.json`)
   if (!res.ok) throw new Error(`dataset.json: ${res.status}`)
   return res.json()
 }
@@ -66,7 +68,7 @@ export function sourceHref(s: SourceRef | null | undefined): string | null {
   if (s.file.startsWith("http")) return s.file
   if (s.file.endsWith(".pdf") && s.file.includes("SIMULATED_inspection_reports")) {
     const name = s.file.split("/").pop()
-    return `/reports/${name}${s.page ? `#page=${s.page}` : ""}`
+    return `${BASE}/reports/${name}${s.page ? `#page=${s.page}` : ""}`
   }
   return null
 }

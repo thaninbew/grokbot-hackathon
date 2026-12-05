@@ -29,9 +29,9 @@ const PRINCIPLES = [
 ]
 
 const SWATCHES = [
-  { group: "Brand", items: ["primary", "signal", "info"] },
+  { group: "Brand", items: ["primary", "signal", "ring"] },
   { group: "Status", items: ["critical", "warning", "success"] },
-  { group: "Tints", items: ["critical-tint", "warning-tint", "success-tint", "info-tint", "signal-tint"] },
+  { group: "Tints", items: ["critical-tint", "warning-tint", "success-tint", "signal-tint"] },
   { group: "Neutral", items: ["background", "canvas", "muted", "border", "muted-foreground", "foreground"] },
 ]
 
@@ -194,7 +194,7 @@ export default function DesignPage() {
                 <FlagBadge flag="critical" />
                 <FlagBadge flag="watch" />
                 <FlagBadge flag="cleared" />
-                <Badge variant="info">Approved</Badge>
+                <Badge variant="secondary">Approved</Badge>
                 <Badge variant="signal">Storm</Badge>
                 <Badge variant="outline">Sample</Badge>
               </div>

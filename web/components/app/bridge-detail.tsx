@@ -69,7 +69,7 @@ export function BridgeDetail({
             {finding(b, mode)}{" "}
             <HoverCard openDelay={150}>
               <HoverCardTrigger asChild>
-                <Badge variant="info" className="cursor-default font-mono" tabIndex={0}>
+                <Badge variant="outline" className="cursor-default font-mono" tabIndex={0}>
                   <LinkIcon data-icon="inline-start" aria-hidden="true" />
                   NBI
                 </Badge>

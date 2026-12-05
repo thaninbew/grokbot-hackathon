@@ -61,7 +61,7 @@ export default function Landing() {
             <span className="size-1.5 rounded-full bg-signal shadow-[0_0_10px_var(--signal)]" />
             Eyebrow placeholder
           </p>
-          <h1 className="text-[clamp(2rem,5.4vw,3.75rem)] leading-[1.06] font-semibold tracking-[-0.03em] text-balance text-white [text-shadow:0_2px_24px_rgb(3_5_26/0.45)]">
+          <h1 className="text-[clamp(2rem,5.4vw,3.75rem)] leading-[1.06] font-semibold tracking-[-0.03em] text-balance text-white [text-shadow:0_2px_24px_rgb(0_0_0/0.45)]">
             Headline placeholder, two lines at most
           </h1>
           <p className="mt-4 max-w-xl text-base text-white/80">One or two lines of lede go here once the pitch is set.</p>
@@ -74,7 +74,7 @@ export default function Landing() {
         </section>
 
         <section aria-label="Product preview" className="mt-16 mb-16 grid w-full max-w-5xl items-start gap-5 md:mt-24 md:grid-cols-[1fr_minmax(0,400px)_1fr]">
-          <div className="hidden flex-col gap-3 rounded-xl border bg-card p-4 shadow-[0_18px_40px_-18px_rgb(22_30_80/0.28)] md:mt-12 md:flex">
+          <div className="hidden flex-col gap-3 rounded-xl border bg-card p-4 shadow-[0_18px_40px_-18px_rgb(24_24_27/0.22)] md:mt-12 md:flex">
             <div className="flex items-center gap-2">
               <FlagBadge flag="critical" />
               <BridgeId id="B160174WY" className="text-xs text-muted-foreground" />
@@ -82,10 +82,10 @@ export default function Landing() {
             <p className="text-sm font-semibold">US 1 NB / Low Deck</p>
             <ConfidenceMeter value={0.88} label="Agent" />
           </div>
-          <AISurface title="Agent finding" className="shadow-[0_18px_40px_-18px_rgb(22_30_80/0.28)]">
+          <AISurface title="Agent finding" className="shadow-[0_18px_40px_-18px_rgb(24_24_27/0.22)]">
             <p className="text-sm leading-relaxed">Product card placeholder. Real UI goes here once the screen is built.</p>
           </AISurface>
-          <div className="hidden flex-col gap-2 rounded-xl border bg-card p-4 shadow-[0_18px_40px_-18px_rgb(22_30_80/0.28)] md:mt-12 md:flex">
+          <div className="hidden flex-col gap-2 rounded-xl border bg-card p-4 shadow-[0_18px_40px_-18px_rgb(24_24_27/0.22)] md:mt-12 md:flex">
             <p className="text-xs text-muted-foreground">Evidence</p>
             {[["Condition ratings", "4/9"], ["Daily traffic", "42k"]].map(([k, v]) => (
               <div key={k} className="flex justify-between text-[0.8125rem]">

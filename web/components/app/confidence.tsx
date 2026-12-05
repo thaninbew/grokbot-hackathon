@@ -32,7 +32,7 @@ export function ConfidenceMeter({
         aria-valuetext={`${band}, ${pct}%`}
         className={cn(
           "h-1.5 w-14 shrink-0",
-          ambiguous ? "[&>[data-slot=progress-indicator]]:bg-warning" : "[&>[data-slot=progress-indicator]]:bg-info"
+          ambiguous ? "[&>[data-slot=progress-indicator]]:bg-warning" : "[&>[data-slot=progress-indicator]]:bg-foreground"
         )}
       />
       {showValue ? <span className="w-9 text-right font-mono text-xs">{pct}%</span> : null}

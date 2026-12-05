@@ -90,7 +90,7 @@ export function BridgeQueue({
                 </span>
                 <span className="flex flex-col items-end gap-1">
                   {decisions[b.id] === "approved" ? (
-                    <Badge variant="info">Approved</Badge>
+                    <Badge variant="secondary">Approved</Badge>
                   ) : decisions[b.id] === "rejected" ? (
                     <Badge variant="outline">Rejected</Badge>
                   ) : (

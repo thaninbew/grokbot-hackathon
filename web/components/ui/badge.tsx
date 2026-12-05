@@ -21,7 +21,6 @@ const badgeVariants = cva(
         critical: "bg-critical-tint text-critical-fg",
         warning: "bg-warning-tint text-warning-fg",
         success: "bg-success-tint text-success-fg",
-        info: "bg-info-tint text-info-fg",
         signal: "bg-signal-tint text-signal-fg",
       },
     },

@@ -23,7 +23,7 @@ Read before any UI work. Live reference: `/design`.
 ## Color
 
 13. Graphite neutrals do the layout.
-14. Status colors mean status: red critical, amber watch, green cleared, blue info.
+14. Status colors mean status: red critical, amber watch, green cleared. No blue anywhere.
 15. Signal orange only for Storm mode and the landing page.
 16. Always pair color with an icon or a word.
 

@@ -21,12 +21,7 @@
   --color-success: var(--success);
   --color-success-fg: var(--success-fg);
   --color-success-tint: var(--success-tint);
-  --color-info: var(--info);
-  --color-info-fg: var(--info-fg);
-  --color-info-tint: var(--info-tint);
 
-  --color-ai-ice: var(--ai-ice);
-  --color-ai-blue: var(--ai-blue);
   --color-ai-mark: var(--ai-mark);
 
   --color-prio-high: var(--prio-high);
@@ -83,9 +78,7 @@
 }
 
 :root {
-  --ai-ice: #cfe0ff;
-  --ai-blue: #2563eb;
-  --ai-gradient: linear-gradient(100deg, var(--ai-ice) 0%, var(--ai-blue) 100%);
+  --ai-gradient: linear-gradient(100deg, #e4e4e7 0%, #18181b 100%);
   --ai-mark: #18181b;
 
   --background: #ffffff;
@@ -106,7 +99,7 @@
   --destructive: #b42323;
   --border: #e4e4e7;
   --input: #d4d4d8;
-  --ring: #2563eb;
+  --ring: #71717a;
 
   --critical: #d93a3a;
   --critical-fg: #b42323;
@@ -117,9 +110,6 @@
   --success: #1f9254;
   --success-fg: #146c3c;
   --success-tint: #e5f4eb;
-  --info: #2563eb;
-  --info-fg: #1d4ed8;
-  --info-tint: #eaf1fe;
   --signal: #ff6a1a;
   --signal-fg: #c2410c;
   --signal-tint: #fff1e8;
@@ -132,7 +122,7 @@
   --prio-high: var(--critical);
   --prio-medium: var(--warning);
   --prio-low: var(--success);
-  --chart-1: #2563eb;
+  --chart-1: #3f3f46;
   --chart-2: #1f9254;
   --chart-3: #f0a81c;
   --chart-4: #d93a3a;
@@ -146,13 +136,12 @@
   --sidebar-accent: #f4f4f5;
   --sidebar-accent-foreground: #18181b;
   --sidebar-border: #e4e4e7;
-  --sidebar-ring: #2563eb;
+  --sidebar-ring: #71717a;
 }
 
 .dark {
-  --ai-ice: #c9dcff;
-  --ai-blue: #60a5fa;
   --ai-mark: #3f3f46;
+  --ai-gradient: linear-gradient(100deg, #27272a 0%, #d4d4d8 100%);
 
   --background: #0b0b0c;
   --canvas: #070708;
@@ -172,7 +161,7 @@
   --destructive: #ff9c96;
   --border: #27272a;
   --input: #3f3f46;
-  --ring: #60a5fa;
+  --ring: #a1a1aa;
 
   --critical: #f0605c;
   --critical-fg: #ff9c96;
@@ -183,9 +172,6 @@
   --success: #4cc283;
   --success-fg: #72d69f;
   --success-tint: #11301f;
-  --info: #60a5fa;
-  --info-fg: #93c5fd;
-  --info-tint: #172033;
   --signal: #ff7a33;
   --signal-fg: #ff9a5c;
   --signal-tint: #3a1d0c;
@@ -195,7 +181,7 @@
   --shadow-float: 0 8px 32px rgb(0 0 0 / 0.4);
   --map-muted: #71717a;
 
-  --chart-1: #60a5fa;
+  --chart-1: #d4d4d8;
   --chart-2: #4cc283;
   --chart-3: #f4be4f;
   --chart-4: #f0605c;
@@ -208,7 +194,7 @@
   --sidebar-accent: #1c1c1f;
   --sidebar-accent-foreground: #ededef;
   --sidebar-border: #27272a;
-  --sidebar-ring: #60a5fa;
+  --sidebar-ring: #a1a1aa;
 }
 
 @layer base {

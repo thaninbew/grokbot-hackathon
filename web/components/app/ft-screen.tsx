@@ -182,7 +182,7 @@ export function FtScreen() {
           <Link href="/" aria-label="Hindsight home" className="flex min-w-0">
             <Wordmark compact={open} />
           </Link>
-          <div className="ml-auto flex items-center">
+          <div className="ml-auto flex shrink-0 items-center">
             <Button asChild variant="ghost" size="sm" aria-label="AI Audit" title="AI Audit">
               <Link href="/audit">
                 <ReceiptTextIcon aria-hidden="true" />
@@ -192,7 +192,6 @@ export function FtScreen() {
               <HistoryIcon aria-hidden="true" />
               {decisions.size ? decisions.size : null}
             </Button>
-            {open ? null : <ThemeToggle />}
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon-sm" aria-label={`Signed in as ${CURRENT_USER.name}`} title={CURRENT_USER.name} className="rounded-full">
@@ -213,6 +212,10 @@ export function FtScreen() {
                   </div>
                 </div>
                 <p className="mt-3 text-xs text-muted-foreground">Demo profile. Signs every decision.</p>
+                <div className="mt-3 flex items-center justify-between border-t pt-3">
+                  <span className="text-xs text-muted-foreground">Theme</span>
+                  <ThemeToggle />
+                </div>
               </PopoverContent>
             </Popover>
           </div>

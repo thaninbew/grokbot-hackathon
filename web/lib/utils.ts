@@ -1,3 +1,6 @@
 export { cn } from "cn"
 
-export const asset = (path: string): string => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`
+/** Root-relative URL under the Next basePath (set for tailnet previews), for fetch, img and plain links. */
+export function withBasePath(path: string): string {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`
+}

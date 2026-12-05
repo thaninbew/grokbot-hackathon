@@ -1,11 +1,11 @@
 // LLM audit trail helpers over the generated contract (lib/contract.ts).
 import type { LlmAuditLog, LlmAuditRecord, LlmDecision } from "@/lib/contract"
+import { withBasePath } from "@/lib/utils"
 import type { LogEntry } from "@/lib/ft"
 import { reviewerLabel } from "@/lib/reviewers"
-import { asset } from "@/lib/utils"
 
 export async function loadAudit(): Promise<LlmAuditLog> {
-  const res = await fetch(asset("/data/audit.json"))
+  const res = await fetch(withBasePath("/data/audit.json"))
   if (!res.ok) throw new Error(`audit.json: ${res.status}`)
   return res.json()
 }

@@ -1,8 +1,6 @@
 // Hindsight view helpers over the generated contract (lib/contract.ts).
 import { useCallback, useEffect, useState } from "react"
 
-import { asset } from "@/lib/utils"
-
 import type {
   Attention,
   BridgeView,
@@ -13,6 +11,7 @@ import type {
   SourceRef,
 } from "@/lib/contract"
 import type { Flag } from "@/lib/bridges"
+import { withBasePath } from "@/lib/utils"
 
 export const ATTENTION: Record<Attention, { flag: Flag | "new"; label: string }> = {
   POSSIBLE_CRITICAL: { flag: "critical", label: "Urgent" },
@@ -71,7 +70,7 @@ export function draftSources(d: Draft, idx: Record<string, Finding>): SourceRef[
 }
 
 export async function loadDataset(): Promise<Dataset> {
-  const res = await fetch(asset("/data/dataset.json"))
+  const res = await fetch(withBasePath("/data/dataset.json"))
   if (!res.ok) throw new Error(`dataset.json: ${res.status}`)
   return res.json()
 }
@@ -90,7 +89,7 @@ export function sourceHref(s: SourceRef | null | undefined): string | null {
   if (s.file.startsWith("http")) return s.file
   if (s.file.endsWith(".pdf") && s.file.includes("SIMULATED_inspection_reports")) {
     const name = s.file.split("/").pop()
-    return `${asset("/reports/")}${name}${s.page ? `#page=${s.page}` : ""}`
+    return withBasePath(`/reports/${name}${s.page ? `#page=${s.page}` : ""}`)
   }
   return null
 }
@@ -263,7 +262,8 @@ export function plainOf(v: BridgeView): Plain | null {
 }
 
 export function photoOf(v: BridgeView): Photo | null {
-  return (v.extra?.photo as Photo | undefined) ?? null
+  const photo = v.extra?.photo as Photo | undefined
+  return photo ? { ...photo, src: withBasePath(photo.src) } : null
 }
 
 export function nameOf(v: BridgeView): string {

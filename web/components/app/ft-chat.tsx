@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import type { BridgeView } from "@/lib/contract"
 import { BDEPT_RE, nameOf } from "@/lib/ft"
-import { asset, cn } from "@/lib/utils"
+import { cn, withBasePath } from "@/lib/utils"
 
 type Msg = { role: "user" | "assistant"; content: string }
 
@@ -99,7 +99,7 @@ export function FtChat({
     setInput("")
     setBusy(true)
     try {
-      const res = await fetch(asset("/api/chat"), {
+      const res = await fetch(withBasePath("/api/chat"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ messages: next, selected: selected?.bridge.structure_number ?? null }),

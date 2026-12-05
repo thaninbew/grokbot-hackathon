@@ -4,23 +4,23 @@ import { CircleHelpIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { asset, cn } from "@/lib/utils"
+import { cn, withBasePath } from "@/lib/utils"
 
 export function Logo({ size = 28, className }: { size?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static brand mark
-    <img src={asset("/hindsight.svg")} alt="" width={size} height={size} className={cn("shrink-0 rounded-[22%]", className)} />
+    <img src={withBasePath("/hindsight.svg")} alt="" width={size} height={size} className={cn("shrink-0 rounded-[22%]", className)} />
   )
 }
 
 export function Wordmark({ compact }: { compact?: boolean }) {
   return (
-    <span className="flex items-center gap-2">
+    <span className="flex min-w-0 items-center gap-2">
       <Logo size={compact ? 26 : 30} />
       {compact ? null : (
-        <span className="flex flex-col leading-tight">
+        <span className="flex min-w-0 flex-col leading-tight">
           <span className="text-[0.9375rem] font-semibold tracking-tight">Hindsight</span>
-          <span className="text-[0.6875rem] whitespace-nowrap text-muted-foreground">Tracked until fixed</span>
+          <span className="truncate text-[0.6875rem] text-muted-foreground">Tracked until fixed</span>
         </span>
       )}
     </span>

@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-05T18:43:38+00:00",
+    "generated_at": "2026-12-05T18:51:04+00:00",
     "contract_version": "0.3.0",
     "is_fixture": false,
     "reports_read": 90,
@@ -3606,6 +3606,25 @@
       "flags": [
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Paint system failed; active corrosion at fascia beams",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "explanation": null,
+          "audit_record_id": null,
+          "extra": {}
+        },
+        {
+          "code": "POSSIBLE_CRITICAL_FINDING",
           "plain_text": "Bearings: \"Bearings frozen and tipped; masonry plate corroded\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
           "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#2",
           "evidence": [
@@ -3641,11 +3660,20 @@
           "explanation": null,
           "audit_record_id": null,
           "extra": {}
-        },
+        }
+      ],
+      "next_steps": [
         {
-          "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
+          "step_no": 1,
+          "action": "Call the District Bridge Inspection Engineer about the beams/girders today.",
+          "reason": "The 2023-09-09 report says \"Paint system failed; active corrosion at fascia beams\".",
+          "finding_ids": [
+            "N-14-007_01G_North_Adams_routine_2023-09-09#4"
+          ],
+          "draft_ids": [
+            "DRAFT-CDL-N-14-007-3",
+            "DRAFT-FHWA-N-14-007-3"
+          ],
           "evidence": [
             {
               "label": "SIMULATED",
@@ -3653,34 +3681,6 @@
               "page": 1,
               "row_id": null,
               "quote": "Paint system failed; active corrosion at fascia beams",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "explanation": null,
-          "audit_record_id": null,
-          "extra": {}
-        }
-      ],
-      "next_steps": [
-        {
-          "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the bearings today.",
-          "reason": "The 2023-09-09 report says \"Bearings frozen and tipped; masonry plate corroded\".",
-          "finding_ids": [
-            "N-14-007_01G_North_Adams_routine_2023-09-09#2"
-          ],
-          "draft_ids": [
-            "DRAFT-CDL-N-14-007-1",
-            "DRAFT-FHWA-N-14-007-1"
-          ],
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Bearings frozen and tipped; masonry plate corroded",
               "note": null,
               "extra": {}
             }
@@ -6309,6 +6309,25 @@
       "flags": [
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#2",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Diaphragm connections with rusted-through bolts",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "explanation": null,
+          "audit_record_id": null,
+          "extra": {}
+        },
+        {
+          "code": "POSSIBLE_CRITICAL_FINDING",
           "plain_text": "Beams/girders: \"Section loss on bottom flanges near bearings\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
           "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#3",
           "evidence": [
@@ -6344,11 +6363,20 @@
           "explanation": null,
           "audit_record_id": null,
           "extra": {}
-        },
+        }
+      ],
+      "next_steps": [
         {
-          "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#2",
+          "step_no": 1,
+          "action": "Call the District Bridge Inspection Engineer about the diaphragms today.",
+          "reason": "The 2025-02-07 report says \"Diaphragm connections with rusted-through bolts\".",
+          "finding_ids": [
+            "C-20-004_0F1_Conway_routine_2025-02-07#2"
+          ],
+          "draft_ids": [
+            "DRAFT-CDL-C-20-004-1",
+            "DRAFT-FHWA-C-20-004-1"
+          ],
           "evidence": [
             {
               "label": "SIMULATED",
@@ -6356,34 +6384,6 @@
               "page": 1,
               "row_id": null,
               "quote": "Diaphragm connections with rusted-through bolts",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "explanation": null,
-          "audit_record_id": null,
-          "extra": {}
-        }
-      ],
-      "next_steps": [
-        {
-          "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the beams/girders today.",
-          "reason": "The 2025-02-07 report says \"Section loss on bottom flanges near bearings\".",
-          "finding_ids": [
-            "C-20-004_0F1_Conway_routine_2025-02-07#3"
-          ],
-          "draft_ids": [
-            "DRAFT-CDL-C-20-004-2",
-            "DRAFT-FHWA-C-20-004-2"
-          ],
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Section loss on bottom flanges near bearings",
               "note": null,
               "extra": {}
             }

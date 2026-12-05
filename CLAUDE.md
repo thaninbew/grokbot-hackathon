@@ -25,7 +25,7 @@
 ## Commands
 
 ```bash
-uv venv --python 3.12 && uv pip install pypdf openpyxl anthropic   # once; put your key in .env (see .env.example)
+uv venv --python 3.12 && uv pip install "pypdf<7" openpyxl anthropic   # once; put your key in .env (see .env.example)
 .venv/bin/python -m followthrough fetch                       # sparse-clone organizer data (~35 MB)
 FT_TODAY=2026-12-05 .venv/bin/python -m followthrough build   # parse 90 reports -> dataset.json (+ web copy)
 .venv/bin/python -m followthrough check                       # print the headline numbers

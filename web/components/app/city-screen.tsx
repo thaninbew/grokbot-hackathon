@@ -1,7 +1,6 @@
 "use client"
 
-import { ArrowLeftIcon, ScanIcon } from "lucide-react"
-import { useTheme } from "next-themes"
+import { ArrowLeftIcon } from "lucide-react"
 import Link from "next/link"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
@@ -10,7 +9,6 @@ import { AttentionDot } from "@/components/app/ft-bits"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
 import { FtQueue, matchesFilter, type QueueFilter } from "@/components/app/ft-queue"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Map, MapControls, useMap } from "@/components/ui/map"
@@ -47,18 +45,10 @@ function Camera({ view, bridges, onBack }: { view: BridgeView | undefined; bridg
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [onBack])
-  const reset = useCallback(() => {
-    if (map) fitAll(map, bridges, 1400)
-  }, [map, bridges])
-  return (
-    <Button variant="ghost" size="icon" aria-label="Show all bridges" onClick={reset} className="glass absolute top-3 right-3 z-10 rounded-xl">
-      <ScanIcon aria-hidden="true" />
-    </Button>
-  )
+  return null
 }
 
 export function CityScreen() {
-  const { resolvedTheme } = useTheme()
   const [data, setData] = useState<Dataset | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [filter, setFilter] = useState<QueueFilter>("all")
@@ -98,9 +88,6 @@ export function CityScreen() {
               Follow-Through
             </Link>
           )}
-          <div className="ml-auto">
-            <ThemeToggle />
-          </div>
         </header>
         {error ? (
           <Alert variant="destructive" className="m-3 w-auto">
@@ -137,7 +124,7 @@ export function CityScreen() {
           pitch={48}
           maxPitch={75}
           canvasContextAttributes={{ antialias: true }}
-          theme={resolvedTheme === "dark" ? "dark" : "light"}
+          theme="light"
         >
           <CityLayers bridges={bridges} selected={selected} onSelect={setSelected} />
           <Camera view={view} bridges={bridges} onBack={back} />

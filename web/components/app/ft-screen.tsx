@@ -13,7 +13,7 @@ import { FtChat } from "@/components/app/ft-chat"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
 import { FtQueue, matchesFilter, type QueueFilter } from "@/components/app/ft-queue"
-import { BridgeSpan, CityLayers, loadSpans, PITCH, ViewControls, type BridgeSpans, type ViewMode } from "@/components/app/map-3d"
+import { AllSpans, BridgeSpan, CityLayers, loadSpans, PITCH, ViewControls, type BridgeSpans, type ViewMode } from "@/components/app/map-3d"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -395,6 +395,7 @@ export function FtScreen() {
               </MapMarker>
             ) : null
           )}
+          <AllSpans bridges={all} spans={spans} />
           <BridgeSpan lines={selected ? spans[selected]?.lines : undefined} attention={view ? (view.attention ?? "NONE") : null} />
           <MapFollow view={view} layoutKey={layoutKey} mode={mapView} spanned={!!(selected && spans[selected])} />
           {mapMode === "card" ? null : <MapControls position="top-right" showZoom />}

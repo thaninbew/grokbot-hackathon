@@ -98,6 +98,47 @@ function Buildings() {
 
 const SPAN = "city-bridge-span"
 
+const ALL_SPANS = "all-bridge-spans"
+
+export function AllSpans({ bridges, spans }: { bridges: BridgeView[]; spans: BridgeSpans }) {
+  const { map, isLoaded, resolvedTheme } = useMap()
+  useEffect(() => {
+    if (!map || !isLoaded) return
+    const css = getComputedStyle(document.documentElement)
+    const features = bridges.flatMap((v) => {
+      const s = spans[v.bridge.structure_number]
+      if (!s) return []
+      const color = css.getPropertyValue(TIER[attentionOf(v)].token).trim()
+      return [{ type: "Feature" as const, properties: { color }, geometry: { type: "MultiLineString" as const, coordinates: s.lines } }]
+    })
+    if (!features.length) return
+    map.addSource(ALL_SPANS, { type: "geojson", data: { type: "FeatureCollection", features } })
+    const layout = { "line-cap": "round", "line-join": "round" } as const
+    map.addLayer({
+      id: `${ALL_SPANS}-casing`,
+      type: "line",
+      source: ALL_SPANS,
+      minzoom: 11,
+      layout,
+      paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 6, 15, 12, 18, 18], "line-opacity": 0.9 },
+    })
+    map.addLayer({
+      id: ALL_SPANS,
+      type: "line",
+      source: ALL_SPANS,
+      minzoom: 11,
+      layout,
+      paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 11, 3.5, 15, 7, 18, 12] },
+    })
+    return () => {
+      if (map.getLayer(ALL_SPANS)) map.removeLayer(ALL_SPANS)
+      if (map.getLayer(`${ALL_SPANS}-casing`)) map.removeLayer(`${ALL_SPANS}-casing`)
+      if (map.getSource(ALL_SPANS)) map.removeSource(ALL_SPANS)
+    }
+  }, [map, isLoaded, resolvedTheme, bridges, spans])
+  return null
+}
+
 export function BridgeSpan({ lines, attention }: { lines: [number, number][][] | undefined; attention: Attention | null }) {
   const { map, isLoaded } = useMap()
   const token = attention ? TIER[attention].token : null

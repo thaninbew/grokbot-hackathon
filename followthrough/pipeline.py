@@ -45,6 +45,7 @@ def build() -> Dataset:
     now_day = today()
     planner = CrewPlanner(crews, work_orders, rules, now_day)
     plain_cfg = load_plain()
+    records_start = min(w.date_opened for w in work_orders if w.date_opened)
 
     current_reports = [parse_report(p) for p in sorted(CURRENT_DIR.glob("*.pdf"))]
     prior_reports = [parse_report(p) for p in sorted(PRIOR_DIR.glob("*.pdf"))]
@@ -104,7 +105,7 @@ def build() -> Dataset:
             next_steps=steps, drafts=drafts, status_counts=counts(comparisons), attention=attention,
             sort_key=[attention.order, -max_urg, -(bridge.adt or 0)],
         ))
-        views[-1].extra["plain"] = build_plain(views[-1], findings, work_types, plain_cfg, now_day)
+        views[-1].extra["plain"] = build_plain(views[-1], findings, work_types, plain_cfg, now_day, rules, records_start)
         photo = photo_info(f"{bridge.bdept}_{bridge.bin}")
         if photo:
             views[-1].extra["photo"] = photo

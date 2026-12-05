@@ -37,6 +37,86 @@ def short_date(iso: Optional[str]) -> str:
     return f"{MONTHS[int(iso[5:7]) - 1][:3]} {iso[:4]}" if iso else "Not set"
 
 
+def duration(start_iso: str, end: date) -> str:
+    s = date.fromisoformat(start_iso)
+    months = (end.year - s.year) * 12 + (end.month - s.month) - (1 if end.day < s.day else 0)
+    years, months = divmod(max(months, 0), 12)
+    parts = []
+    if years:
+        parts.append(f"{years} year{'s' if years != 1 else ''}")
+    if months or not years:
+        parts.append(f"{months} month{'s' if months != 1 else ''}")
+    return " ".join(parts)
+
+
+def month_year(iso: Optional[str]) -> str:
+    return f"{MONTHS[int(iso[5:7]) - 1]} {iso[:4]}" if iso else "an unknown date"
+
+
+def history_for(c, f: Finding, wt: Optional[str], rules: dict, work_orders, prior_date: Optional[str],
+                cur_date: Optional[str], records_start: str, today: date) -> dict:
+    """When was this problem first reported, and has anyone touched it since? Facts only."""
+    spec = rules["work_types"].get(wt or "", {})
+    fixing = set(spec.get("done_by_work_orders", []))
+    related = set(spec.get("related_work_orders", []))
+    repeated = c.prior_finding_id is not None
+    first = prior_date if repeated and prior_date else (f.report_id.rsplit("_", 1)[-1] if f.report_id else cur_date)
+    mine = [w for w in work_orders if w.work_type in fixing | related and w.date_opened]
+    done = sorted((w for w in mine if w.status == "Closed"), key=lambda w: w.date_opened)
+    pending = [w for w in mine if w.status in ("Open", "Scheduled", "Deferred-winter")]
+    fixes = [w for w in done if w.work_type in fixing and w.date_opened >= (first or "")]
+    between = [w for w in fixes if w.date_opened <= (cur_date or "9999")]
+    after = [w for w in fixes if w.date_opened > (cur_date or "9999")]
+    last_fix = next((w for w in reversed(done) if w.work_type in fixing), None)
+    last_rel = next((w for w in reversed(done) if w.work_type in related), None)
+    timeline = []
+    if repeated:
+        timeline.append({"date": prior_date, "text": "Reported in inspection", "kind": "report"})
+    for w in done:
+        if w.date_opened >= (first or "") and (w.work_type in fixing or w.date_opened <= (cur_date or "9999")):
+            timeline.append({"date": w.date_opened, "kind": "work" if w.work_type in fixing else "related",
+                             "text": f"{w.work_type} ({w.work_order_id})"})
+    timeline.append({"date": cur_date if repeated else first,
+                     "text": "Reported again" if repeated else "First reported", "kind": "report"})
+    for w in pending:
+        timeline.append({"date": w.date_opened, "text": f"{w.work_type}: {w.status.lower()} ({w.work_order_id})",
+                         "kind": "pending"})
+    timeline.sort(key=lambda e: e["date"] or "")
+
+    waiting = duration(first, today) if first and not after and not (between and not repeated) else None
+    if after:
+        line = (f"First reported {month_year(first)}. A repair was logged in {month_year(after[-1].date_opened)}, "
+                f"after the latest inspection; the next inspection should confirm it worked.")
+    elif repeated and between:
+        line = (f"First reported {month_year(first)}. Repaired {month_year(between[-1].date_opened)}, "
+                f"but reported again in {month_year(cur_date)}.")
+    elif repeated:
+        line = f"First reported {month_year(first)} and still there in {month_year(cur_date)}. "
+        if first < records_start:
+            line += f"No repair of this kind in the repair records (they start {month_year(records_start)})."
+        else:
+            line += f"No repair of this kind logged in the {duration(first, today)} since."
+    else:
+        line = f"First reported {month_year(first)}."
+        if not fixing:
+            line += " Needs a contractor; no repair of this kind on record."
+        elif last_fix:
+            line += f" Last repair of this kind: {month_year(last_fix.date_opened)}, before this inspection."
+        else:
+            line += " No repair of this kind on record."
+    if last_rel and not after and last_rel.date_opened >= (first or ""):
+        line += f" Related work: {last_rel.work_type.lower()} in {month_year(last_rel.date_opened)}."
+    if pending:
+        line += f" On the schedule: {pending[0].work_type.lower()} ({pending[0].status.lower()})."
+    last = last_fix
+    fixes_since = after or between
+    return {"first_reported": first, "waiting": waiting, "fixed_since_first": bool(fixes_since),
+            "repair_after_inspection": bool(after),
+            "last_work": ({"date": last.date_opened, "id": last.work_order_id, "work_type": last.work_type} if last else None),
+            "pending": [{"date": w.date_opened, "id": w.work_order_id, "work_type": w.work_type, "status": w.status} for w in pending],
+            "history": line, "timeline": timeline}
+
+
 def translate(f: Finding, cfg: dict) -> Dict[str, str]:
     text = (f.description or "").lower()
     for rule in cfg["findings"]:
@@ -63,7 +143,7 @@ def who_plain(crew: Optional[str], contractor: bool) -> str:
 
 
 def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[str, Optional[str]], cfg: dict,
-                today: date) -> dict:
+                today: date, rules: dict, records_start: str) -> dict:
     cur, prior = v.current_report, v.prior_report
     prior_year = (prior.inspection_date or "")[:4] if prior else None
     crew = {c.finding_id: c for c in v.crew_matches}
@@ -96,10 +176,15 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
         elif c.status == FindingStatus.NEW:
             tag, tone, rank = "New", "outline", 4
         else:
-            tag, tone, rank = "Open", "secondary", 5
+            tag, tone, rank = f"Reported {(f.report_id or '')[-10:-6]}", "secondary", 5
         minor = (not urgent and rank >= 4 and (f.severity in (None, Severity.MINOR))
                  and (f.urgency in (None, Urgency.SCHEDULE)))
+        hist = history_for(c, f, work_types.get(f.finding_id), rules, v.work_orders,
+                           prior.inspection_date if prior else None, cur.inspection_date, records_start, today)
+        if hist["repair_after_inspection"] and not urgent:
+            tag, tone, rank = "Repair logged since", "success", 6
         problems.append({
+            **hist, "status": c.status.value,
             "finding_id": f.finding_id, "problem": t["problem"], "why": t["why"], "tag": tag, "tone": tone,
             "minor": minor, "inspector_words": f.description, "element": f.element,
             "severity": f.severity.value if f.severity else None, "urgency": f.urgency.value if f.urgency else None,
@@ -110,8 +195,12 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
         p.pop("_rank")
 
     urgent = [p for p in problems if p["tone"] == "critical"]
-    repeated = [p for p in problems if p["tone"] == "warning"]
+    repeated = [p for p in problems if p["status"] in ("REPEATED_NOT_DONE", "REPEATED_WORK_LOGGED", "WORSENED")]
     worse = [c for c in v.comparisons if c.status == FindingStatus.WORSENED]
+    unfixed = [p for p in repeated if not p["fixed_since_first"]]
+    no_follow = min((p["first_reported"] for p in unfixed), default=None)
+    waits = [(p["first_reported"], p) for p in problems if p["waiting"] and not p["minor"]]
+    oldest = min(waits, key=lambda x: x[0])[1] if waits else None
 
     # ---- funding --------------------------------------------------------------------------------
     fm = v.funding
@@ -144,6 +233,9 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
         if repeated and prior_year:
             line += (f" {len(repeated)} of them {'were' if len(repeated) > 1 else 'was'} already in the {prior_year} "
                      f"report and {'are' if len(repeated) > 1 else 'is'} still there.")
+        if no_follow:
+            line += (f" There has been no follow-through on {len(unfixed)} of them since {month_year(no_follow)}: "
+                     f"no repair logged in {duration(no_follow, today)}.")
         if worse:
             line += f" {len(worse)} got worse."
         summary.append(line)
@@ -152,8 +244,8 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
 
     if urgent:
         headline = urgent[0]["problem"]
-    elif repeated and prior_year:
-        headline = f"{len(repeated)} problem{'s' if len(repeated) > 1 else ''} not fixed since {prior_year}"
+    elif unfixed and no_follow:
+        headline = f"{len(unfixed)} problem{'s' if len(unfixed) > 1 else ''} not fixed since {no_follow[:4]}"
     elif n_open:
         major = [p for p in problems if not p["minor"]]
         headline = f"{len(major)} problem{'s' if len(major) != 1 else ''} to schedule" if major else "Only minor upkeep"
@@ -239,7 +331,20 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
     facts = [f"Built {b.year_built}" if b.year_built else None,
              f"{b.adt:,} vehicles a day" if b.adt else None,
              {"G": "Good condition", "F": "Fair condition", "P": "Poor condition"}.get(b.condition.value) if b.condition else None]
-    return {"name": friendly_name(b.facility_carried, b.feature_intersected), "facts": [x for x in facts if x],
+    stats = [
+        {"icon": "alert", "value": str(n_open), "label": "open problem" + ("s" if n_open != 1 else ""),
+         "tone": "critical" if urgent else None},
+        {"icon": "history", "value": no_follow[:4] if no_follow else ("None" if prior else "n/a"),
+         "label": "no follow-through since" if no_follow else (
+             "old problems left unfixed" if prior else "no earlier report to compare"),
+         "tone": "warning" if no_follow else None},
+        {"icon": "clock", "value": oldest["waiting"] if oldest else "None", "label": "longest wait for a repair", "tone": None},
+        {"icon": "banknote", "value": funding["label"], "label": "in the state's 5-year plan" if funding["status"] == "in_plan"
+         else "no project in the state's 5-year plan" if funding["status"] == "not_in_plan" else "check the nearby project",
+         "tone": "success" if funding["status"] == "in_plan" else "critical" if funding["status"] == "not_in_plan" else "warning"},
+    ]
+    return {"stats": stats, "no_follow_through_since": no_follow, "unfixed_count": len(unfixed),
+            "name": friendly_name(b.facility_carried, b.feature_intersected), "facts": [x for x in facts if x],
             "inspected": nice_date(cur.inspection_date), "headline": headline, "summary": summary, "problems": problems, "steps": steps[:4], "plan": plan,
             "plan_total": total, "funding": funding, "counts": {"open": n_open, "urgent": len(urgent),
                                                                 "repeated": len(repeated),

@@ -1,7 +1,6 @@
 "use client"
 
 import { CloudRainWindIcon, SunIcon } from "lucide-react"
-import { useTheme } from "next-themes"
 import { useMemo, useState } from "react"
 import { toast } from "sonner"
 
@@ -15,7 +14,6 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ALL_BRIDGES, ranked, scoreFor, type Flag, type Mode } from "@/lib/bridges"
 
 export function MapScreen() {
-  const { resolvedTheme } = useTheme()
   const [mode, setMode] = useState<Mode>("normal")
   const [filter, setFilter] = useState<Flag | "all">("all")
   const [search, setSearch] = useState("")
@@ -53,7 +51,7 @@ export function MapScreen() {
   return (
     <div className="relative isolate flex flex-col gap-3 md:block md:h-[680px] md:overflow-hidden md:rounded-2xl md:border">
       <div className="relative h-80 overflow-hidden rounded-2xl border md:absolute md:inset-0 md:h-auto md:rounded-none md:border-0">
-        <Map center={[-71.075, 42.355]} zoom={12.2} theme={resolvedTheme === "dark" ? "dark" : "light"}>
+        <Map center={[-71.075, 42.355]} zoom={12.2} theme="light">
           {ALL_BRIDGES.map((b) => (
             <MapMarker key={b.id} longitude={b.lon} latitude={b.lat} onClick={() => setSelectedId(b.id)}>
               <MarkerContent className={visible.has(b.id) ? "" : "opacity-25"}>

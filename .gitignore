@@ -6,3 +6,9 @@ node_modules/
 __pycache__/
 .venv/
 *.sqlite
+
+# Follow-Through data (organizer data is downloaded, outputs are rebuilt)
+data/raw/
+data/processed/
+data/cache/
+data/app/

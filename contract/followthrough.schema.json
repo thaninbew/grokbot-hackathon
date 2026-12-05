@@ -1,0 +1,2025 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "followthrough.schema.json",
+  "title": "Follow-Through data contract v0.1.0",
+  "$ref": "#/$defs/Dataset",
+  "$defs": {
+    "SourceLabel": {
+      "type": "string",
+      "enum": [
+        "REAL",
+        "DERIVED",
+        "SIMULATED",
+        "COMPUTED"
+      ]
+    },
+    "Severity": {
+      "type": "string",
+      "enum": [
+        "Minor",
+        "Moderate",
+        "Severe",
+        "Critical"
+      ]
+    },
+    "Urgency": {
+      "type": "string",
+      "enum": [
+        "Schedule",
+        "Prioritize",
+        "ASAP",
+        "Immediate"
+      ]
+    },
+    "InspectionType": {
+      "type": "string",
+      "enum": [
+        "routine",
+        "special",
+        "other"
+      ]
+    },
+    "Condition": {
+      "type": "string",
+      "enum": [
+        "G",
+        "F",
+        "P"
+      ]
+    },
+    "ParseMethod": {
+      "type": "string",
+      "enum": [
+        "text_template",
+        "ocr_llm",
+        "manual"
+      ]
+    },
+    "FindingStatus": {
+      "type": "string",
+      "enum": [
+        "NEW",
+        "WORSENED",
+        "REPEATED_NOT_DONE",
+        "REPEATED_WORK_LOGGED",
+        "RESOLVED",
+        "NO_PRIOR_REPORT"
+      ]
+    },
+    "Attention": {
+      "type": "string",
+      "enum": [
+        "POSSIBLE_CRITICAL",
+        "WORSENED",
+        "NOT_DONE",
+        "NEW",
+        "NONE"
+      ]
+    },
+    "FundingMatchType": {
+      "type": "string",
+      "enum": [
+        "NAMED",
+        "POSSIBLY_RELATED",
+        "NONE"
+      ]
+    },
+    "FlagCode": {
+      "type": "string",
+      "enum": [
+        "POSSIBLE_CRITICAL_FINDING",
+        "RATING_FINDING_MISMATCH",
+        "CRITICAL_NOT_IMMEDIATE",
+        "INSPECTOR_NOTED_INCONSISTENCY",
+        "WORK_DONE_PROBLEM_PERSISTS",
+        "EXTRACTED_RATING_DIFFERS_FROM_NBI",
+        "NEEDS_OCR",
+        "PARSE_INCOMPLETE",
+        "NO_RULE_FOR_FINDING"
+      ]
+    },
+    "DraftKind": {
+      "type": "string",
+      "enum": [
+        "WORK_ORDER",
+        "CRITICAL_DEFICIENCY_LOG",
+        "FHWA_STATUS_REPORT",
+        "FOLLOW_UP_NOTICE"
+      ]
+    },
+    "DraftStatus": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "APPROVED_NOT_SENT",
+        "REJECTED"
+      ]
+    },
+    "ReviewAction": {
+      "type": "string",
+      "enum": [
+        "APPROVE",
+        "EDIT",
+        "REJECT"
+      ]
+    },
+    "SourceRef": {
+      "type": "object",
+      "description": "Pointer to evidence. `file` is a path relative to the organizer repo root\n    (for example \"data/bridges/docs/SIMULATED_inspection_reports/....pdf\"), a path\n    relative to our repo, or a URL.",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/SourceLabel"
+        },
+        "file": {
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "row_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "label",
+        "file"
+      ],
+      "additionalProperties": true
+    },
+    "Ratings": {
+      "type": "object",
+      "description": "NBI condition ratings as printed: \"0\"..\"9\" or \"N\" (not applicable). Use\n    rating_int() for comparisons.",
+      "properties": {
+        "deck": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "superstructure": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "substructure": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "culvert": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "Bridge": {
+      "type": "object",
+      "description": "One bridge from DERIVED_bridges.csv (NBI 2025).",
+      "properties": {
+        "structure_number": {
+          "type": "string"
+        },
+        "bdept": {
+          "type": "string"
+        },
+        "bin": {
+          "type": "string"
+        },
+        "town": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facility_carried": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feature_intersected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "district": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nhs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adt_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pct_trucks": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detour_km": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "year_built": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "year_reconstructed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "structure_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Condition"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ratings": {
+          "$ref": "#/$defs/Ratings"
+        },
+        "lowest_rating": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deck_area": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scour_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status_item41": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inspect_freq_months": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fracture_critical_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cluster": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "structure_number",
+        "bdept",
+        "bin"
+      ],
+      "additionalProperties": true
+    },
+    "RatingHistoryPoint": {
+      "type": "object",
+      "description": "One year from DERIVED_rating_history.csv.",
+      "properties": {
+        "nbi_year": {
+          "type": "integer"
+        },
+        "ratings": {
+          "$ref": "#/$defs/Ratings"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Condition"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "nbi_year"
+      ],
+      "additionalProperties": true
+    },
+    "Finding": {
+      "type": "object",
+      "description": "One row of a report's DEFICIENCY SUMMARY table.",
+      "properties": {
+        "finding_id": {
+          "type": "string"
+        },
+        "report_id": {
+          "type": "string"
+        },
+        "item_no": {
+          "type": "integer"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "element": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qty": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qty_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Severity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "urgency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Urgency"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recommendation_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "finding_id",
+        "report_id",
+        "item_no"
+      ],
+      "additionalProperties": true
+    },
+    "Report": {
+      "type": "object",
+      "description": "One inspection report (PDF).",
+      "properties": {
+        "report_id": {
+          "type": "string"
+        },
+        "structure_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bdept": {
+          "type": "string"
+        },
+        "bin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "town": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inspection_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InspectionType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inspection_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ratings": {
+          "$ref": "#/$defs/Ratings"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Finding"
+          }
+        },
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "team_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "page_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_scanned": {
+          "type": "boolean"
+        },
+        "parse_method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ParseMethod"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parse_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "report_id",
+        "structure_number",
+        "bdept"
+      ],
+      "additionalProperties": true
+    },
+    "WorkOrder": {
+      "type": "object",
+      "description": "One row of SIMULATED_work_orders.csv. Also the shape of a work order draft.",
+      "properties": {
+        "work_order_id": {
+          "type": "string"
+        },
+        "structure_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bdept": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "town": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date_opened": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "work_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crew": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "est_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date_closed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actual_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "work_order_id"
+      ],
+      "additionalProperties": true
+    },
+    "Crew": {
+      "type": "object",
+      "description": "One row of SIMULATED_crews_calendar.csv.",
+      "properties": {
+        "crew": {
+          "type": "string"
+        },
+        "district": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crew_size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hours_per_week": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "can_do": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cannot_do": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "winter_restriction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "booked_through": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_contractor": {
+          "type": "boolean"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "crew"
+      ],
+      "additionalProperties": true
+    },
+    "PayItem": {
+      "type": "object",
+      "description": "One row of DERIVED_unit_costs.csv (real MassDOT bid tabulations).",
+      "properties": {
+        "item_no": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "office_estimate_unit": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "low_bid_unit": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "avg_other_bids_unit": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "project_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bid_open_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "item_no",
+        "description"
+      ],
+      "additionalProperties": true
+    },
+    "StipProject": {
+      "type": "object",
+      "description": "One project row of the MassDOT FFY 2026-2030 STIP Investments Report.",
+      "properties": {
+        "project_id": {
+          "type": "string"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mpo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "municipality": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "district": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "funding_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adjusted_tfpc": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_programmed_funds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "federal_funds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "non_federal_funds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bridge_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "project_id"
+      ],
+      "additionalProperties": true
+    },
+    "Comparison": {
+      "type": "object",
+      "description": "One row of \"what changed since the last inspection\".",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/FindingStatus"
+        },
+        "current_finding_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prior_finding_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "similarity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "matched_work_order_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "work_order_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": true
+    },
+    "FundingMatch": {
+      "type": "object",
+      "description": "FundingMatch(match_type: 'FundingMatchType', projects: 'List[StipProject]' = <factory>, plain_text: 'Optional[str]' = None, extra: 'Dict[str, Any]' = <factory>)",
+      "properties": {
+        "match_type": {
+          "$ref": "#/$defs/FundingMatchType"
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StipProject"
+          }
+        },
+        "plain_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "match_type"
+      ],
+      "additionalProperties": true
+    },
+    "PriceEstimate": {
+      "type": "object",
+      "description": "Planning-level price range from real MassDOT bid prices. Not an estimate.",
+      "properties": {
+        "finding_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "work_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pay_item_nos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pay_item_descriptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit_price_low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit_price_high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qty_used": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "plain_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "CrewMatch": {
+      "type": "object",
+      "description": "CrewMatch(finding_id: 'Optional[str]' = None, work_type: 'Optional[str]' = None, crew: 'Optional[str]' = None, contractor_needed: 'bool' = False, earliest_start: 'Optional[str]' = None, blockers: 'List[str]' = <factory>, est_hours_median: 'Optional[float]' = None, est_hours_n: 'int' = 0, plain_text: 'Optional[str]' = None, extra: 'Dict[str, Any]' = <factory>)",
+      "properties": {
+        "finding_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "work_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crew": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contractor_needed": {
+          "type": "boolean"
+        },
+        "earliest_start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "est_hours_median": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "est_hours_n": {
+          "type": "integer"
+        },
+        "plain_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "Flag": {
+      "type": "object",
+      "description": "Flag(code: 'FlagCode', plain_text: 'str', finding_id: 'Optional[str]' = None, evidence: 'List[SourceRef]' = <factory>, extra: 'Dict[str, Any]' = <factory>)",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/FlagCode"
+        },
+        "plain_text": {
+          "type": "string"
+        },
+        "finding_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "code",
+        "plain_text"
+      ],
+      "additionalProperties": true
+    },
+    "NextStep": {
+      "type": "object",
+      "description": "A plain-language action. At most three per bridge in the UI.",
+      "properties": {
+        "step_no": {
+          "type": "integer"
+        },
+        "action": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "finding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "draft_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "written_by": {
+          "type": "string"
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "step_no",
+        "action",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "Draft": {
+      "type": "object",
+      "description": "Paperwork waiting for an engineer. Never sent by the tool.",
+      "properties": {
+        "draft_id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/DraftKind"
+        },
+        "structure_number": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "finding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "body_markdown": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/DraftStatus"
+        },
+        "created_by": {
+          "type": "string"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "draft_id",
+        "kind",
+        "structure_number",
+        "title"
+      ],
+      "additionalProperties": true
+    },
+    "ApprovalLogEntry": {
+      "type": "object",
+      "description": "One row of data/app/approvals.csv.",
+      "properties": {
+        "timestamp": {
+          "type": "string"
+        },
+        "reviewer_name": {
+          "type": "string"
+        },
+        "draft_id": {
+          "type": "string"
+        },
+        "structure_number": {
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/ReviewAction"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "draft_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "timestamp",
+        "reviewer_name",
+        "draft_id",
+        "structure_number",
+        "action"
+      ],
+      "additionalProperties": true
+    },
+    "BridgeView": {
+      "type": "object",
+      "description": "Everything the Bridge detail page needs for one bridge.",
+      "properties": {
+        "bridge": {
+          "$ref": "#/$defs/Bridge"
+        },
+        "current_report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Report"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prior_report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Report"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "other_reports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Report"
+          }
+        },
+        "rating_history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RatingHistoryPoint"
+          }
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Comparison"
+          }
+        },
+        "work_orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkOrder"
+          }
+        },
+        "funding": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FundingMatch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PriceEstimate"
+          }
+        },
+        "crew_matches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CrewMatch"
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Flag"
+          }
+        },
+        "next_steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NextStep"
+          }
+        },
+        "drafts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Draft"
+          }
+        },
+        "status_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "attention": {
+          "$ref": "#/$defs/Attention"
+        },
+        "sort_key": {
+          "type": "array",
+          "items": {}
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "bridge"
+      ],
+      "additionalProperties": true
+    },
+    "ExtractionCheck": {
+      "type": "object",
+      "description": "ExtractionCheck(matched: 'int' = 0, total: 'int' = 0, mismatches: 'List[str]' = <factory>)",
+      "properties": {
+        "matched": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "mismatches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "DashboardSummary": {
+      "type": "object",
+      "description": "The KPI strip on the Home page.",
+      "properties": {
+        "generated_at": {
+          "type": "string"
+        },
+        "contract_version": {
+          "type": "string"
+        },
+        "is_fixture": {
+          "type": "boolean"
+        },
+        "reports_read": {
+          "type": "integer"
+        },
+        "bridges_with_reports": {
+          "type": "integer"
+        },
+        "recommended_not_done": {
+          "type": "integer"
+        },
+        "worsened": {
+          "type": "integer"
+        },
+        "possible_critical": {
+          "type": "integer"
+        },
+        "poor_bridges_total": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "poor_bridges_unfunded": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "needs_ocr": {
+          "type": "integer"
+        },
+        "extraction_check": {
+          "$ref": "#/$defs/ExtractionCheck"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "generated_at"
+      ],
+      "additionalProperties": true
+    },
+    "Dataset": {
+      "type": "object",
+      "description": "Top-level file: data/processed/dataset.json (and the fixtures).",
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/DashboardSummary"
+        },
+        "bridges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BridgeView"
+          }
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

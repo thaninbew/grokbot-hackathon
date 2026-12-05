@@ -1,0 +1,2005 @@
+{
+  "summary": {
+    "generated_at": "2026-12-05T12:00:00+00:00",
+    "contract_version": "0.1.0",
+    "is_fixture": true,
+    "reports_read": 2,
+    "bridges_with_reports": 1,
+    "recommended_not_done": 2,
+    "worsened": 0,
+    "possible_critical": 1,
+    "poor_bridges_total": 39,
+    "poor_bridges_unfunded": 32,
+    "needs_ocr": 0,
+    "extraction_check": {
+      "matched": 6,
+      "total": 6,
+      "mismatches": []
+    },
+    "notes": [
+      "Fixture for one bridge (B-16-061). Findings transcribed by hand from the two simulated PDFs.",
+      "poor_bridges_total and poor_bridges_unfunded come from a Dec 5 join of all 200 bridges with STIP Revision 10; recompute in the pipeline."
+    ],
+    "extra": {}
+  },
+  "bridges": [
+    {
+      "bridge": {
+        "structure_number": "B160614RMDOTNBI",
+        "bdept": "B-16-061",
+        "bin": "4RM",
+        "town": "Boston",
+        "facility_carried": "I 90 WB",
+        "feature_intersected": "HWY PARSONS ST",
+        "district": "06",
+        "owner_code": "01",
+        "owner": "State Highway Agency",
+        "nhs": true,
+        "adt": 66035,
+        "adt_year": 2024,
+        "pct_trucks": 4.0,
+        "detour_km": 5.0,
+        "year_built": 1964,
+        "year_reconstructed": null,
+        "structure_type": "Steel Stringer/multi-beam or girder (as printed on the report)",
+        "condition": "F",
+        "ratings": {
+          "deck": "6",
+          "superstructure": "5",
+          "substructure": "6",
+          "channel": "N",
+          "culvert": "N"
+        },
+        "lowest_rating": 5,
+        "deck_area": 336.0,
+        "scour_code": "N",
+        "status_item41": "A",
+        "inspect_freq_months": 24,
+        "fracture_critical_code": "N",
+        "lat": 42.357825,
+        "lon": -71.157917,
+        "cluster": "Greater Boston",
+        "source": {
+          "label": "DERIVED",
+          "file": "data/bridges/DERIVED_bridges.csv",
+          "page": null,
+          "row_id": "B160614RMDOTNBI",
+          "quote": null,
+          "note": null,
+          "extra": {}
+        },
+        "extra": {}
+      },
+      "current_report": {
+        "report_id": "B-16-061_4RM_Boston_routine_2024-03-20",
+        "structure_number": "B160614RMDOTNBI",
+        "bdept": "B-16-061",
+        "bin": "4RM",
+        "town": "Boston",
+        "inspection_type": "routine",
+        "inspection_date": "2024-03-20",
+        "ratings": {
+          "deck": "6",
+          "superstructure": "5",
+          "substructure": "6",
+          "channel": "N",
+          "culvert": "N"
+        },
+        "findings": [
+          {
+            "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#1",
+            "report_id": "B-16-061_4RM_Boston_routine_2024-03-20",
+            "item_no": 1,
+            "component": "DECK",
+            "element": "Railing",
+            "description": "Railing posts loose; section collision-damaged",
+            "qty": 596,
+            "qty_unit": "LF",
+            "severity": "Minor",
+            "urgency": "Schedule",
+            "recommendation_text": null,
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Railing posts loose; section collision-damaged",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            },
+            "extra": {}
+          },
+          {
+            "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#2",
+            "report_id": "B-16-061_4RM_Boston_routine_2024-03-20",
+            "item_no": 2,
+            "component": "SUPER",
+            "element": "Beams/girders",
+            "description": "Section loss on bottom flanges near bearings",
+            "qty": 5,
+            "qty_unit": "EA",
+            "severity": "Moderate",
+            "urgency": "Prioritize",
+            "recommendation_text": null,
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Section loss on bottom flanges near bearings",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            },
+            "extra": {}
+          },
+          {
+            "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#3",
+            "report_id": "B-16-061_4RM_Boston_routine_2024-03-20",
+            "item_no": 3,
+            "component": "SUPER",
+            "element": "Beams/girders",
+            "description": "Paint system failed; active corrosion at fascia beams",
+            "qty": 27,
+            "qty_unit": "LF",
+            "severity": "Moderate",
+            "urgency": "Prioritize",
+            "recommendation_text": null,
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Paint system failed; active corrosion at fascia beams",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            },
+            "extra": {}
+          },
+          {
+            "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#4",
+            "report_id": "B-16-061_4RM_Boston_routine_2024-03-20",
+            "item_no": 4,
+            "component": "SUB",
+            "element": "Abutments",
+            "description": "Vertical cracks with efflorescence at abutment stem",
+            "qty": 243,
+            "qty_unit": "LF",
+            "severity": "Minor",
+            "urgency": "Schedule",
+            "recommendation_text": null,
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Vertical cracks with efflorescence at abutment stem",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            },
+            "extra": {}
+          },
+          {
+            "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#5",
+            "report_id": "B-16-061_4RM_Boston_routine_2024-03-20",
+            "item_no": 5,
+            "component": "SUPER",
+            "element": "Beams/girders",
+            "description": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+            "qty": 1,
+            "qty_unit": "EA",
+            "severity": "Critical",
+            "urgency": "ASAP",
+            "recommendation_text": "ASAP: address beams/girders - Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            },
+            "extra": {}
+          }
+        ],
+        "recommendations": [
+          "ASAP: address beams/girders - Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+          "Continue inspections at the current frequency of 24 months."
+        ],
+        "team_roles": [
+          "Team leader",
+          "Inspector (P.E.)"
+        ],
+        "page_count": 5,
+        "is_scanned": false,
+        "parse_method": "manual",
+        "parse_complete": true,
+        "source": {
+          "label": "SIMULATED",
+          "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+          "page": null,
+          "row_id": null,
+          "quote": null,
+          "note": null,
+          "extra": {}
+        },
+        "extra": {}
+      },
+      "prior_report": {
+        "report_id": "B-16-061_4RM_Boston_routine_2022-04-20",
+        "structure_number": "B160614RMDOTNBI",
+        "bdept": "B-16-061",
+        "bin": "4RM",
+        "town": "Boston",
+        "inspection_type": "routine",
+        "inspection_date": "2022-04-20",
+        "ratings": {
+          "deck": "6",
+          "superstructure": "5",
+          "substructure": "6",
+          "channel": "N",
+          "culvert": "N"
+        },
+        "findings": [
+          {
+            "finding_id": "B-16-061_4RM_Boston_routine_2022-04-20#1",
+            "report_id": "B-16-061_4RM_Boston_routine_2022-04-20",
+            "item_no": 1,
+            "component": "DECK",
+            "element": "Railing",
+            "description": "Railing posts loose; section collision-damaged",
+            "qty": 596,
+            "qty_unit": "LF",
+            "severity": "Minor",
+            "urgency": "Schedule",
+            "recommendation_text": null,
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports_prior/B-16-061_4RM_Boston_routine_2022-04-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Railing posts loose; section collision-damaged",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            },
+            "extra": {}
+          },
+          {
+            "finding_id": "B-16-061_4RM_Boston_routine_2022-04-20#2",
+            "report_id": "B-16-061_4RM_Boston_routine_2022-04-20",
+            "item_no": 2,
+            "component": "SUPER",
+            "element": "Beams/girders",
+            "description": "Section loss on bottom flanges near bearings",
+            "qty": 5,
+            "qty_unit": "EA",
+            "severity": "Moderate",
+            "urgency": "Prioritize",
+            "recommendation_text": null,
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports_prior/B-16-061_4RM_Boston_routine_2022-04-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Section loss on bottom flanges near bearings",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            },
+            "extra": {}
+          },
+          {
+            "finding_id": "B-16-061_4RM_Boston_routine_2022-04-20#3",
+            "report_id": "B-16-061_4RM_Boston_routine_2022-04-20",
+            "item_no": 3,
+            "component": "SUPER",
+            "element": "Beams/girders",
+            "description": "Paint system failed; active corrosion at fascia beams",
+            "qty": 27,
+            "qty_unit": "LF",
+            "severity": "Moderate",
+            "urgency": "Prioritize",
+            "recommendation_text": null,
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports_prior/B-16-061_4RM_Boston_routine_2022-04-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Paint system failed; active corrosion at fascia beams",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            },
+            "extra": {}
+          }
+        ],
+        "recommendations": [
+          "Continue inspections at the current frequency of 24 months."
+        ],
+        "team_roles": [
+          "Team leader",
+          "Inspector (P.E.)"
+        ],
+        "page_count": 4,
+        "is_scanned": false,
+        "parse_method": "manual",
+        "parse_complete": true,
+        "source": {
+          "label": "SIMULATED",
+          "file": "data/bridges/docs/SIMULATED_inspection_reports_prior/B-16-061_4RM_Boston_routine_2022-04-20.pdf",
+          "page": null,
+          "row_id": null,
+          "quote": null,
+          "note": null,
+          "extra": {}
+        },
+        "extra": {}
+      },
+      "other_reports": [],
+      "rating_history": [
+        {
+          "nbi_year": 1997,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:1997",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 1998,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:1998",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 1999,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:1999",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2000,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2000",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2001,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2001",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2002,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2002",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2003,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2003",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2004,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2004",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2005,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "7",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2005",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2006,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2006",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2007,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "7",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2007",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2008,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2008",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2009,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2009",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2010,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2010",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2011,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2011",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2012,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2012",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2013,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2013",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2014,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2014",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2015,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2015",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2016,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2016",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2017,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2017",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2018,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "6",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": null,
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2018",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2019,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "5",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "F",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2019",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2020,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "5",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "F",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2020",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2021,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "5",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "F",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2021",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2022,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "5",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "F",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2022",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2023,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "5",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "F",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2023",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2024,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "5",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "F",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2024",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "nbi_year": 2025,
+          "ratings": {
+            "deck": "6",
+            "superstructure": "5",
+            "substructure": "6",
+            "channel": "N",
+            "culvert": "N"
+          },
+          "condition": "F",
+          "source": {
+            "label": "DERIVED",
+            "file": "data/bridges/DERIVED_rating_history.csv",
+            "page": null,
+            "row_id": "B160614RMDOTNBI:2025",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        }
+      ],
+      "comparisons": [
+        {
+          "status": "REPEATED_WORK_LOGGED",
+          "current_finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#1",
+          "prior_finding_id": "B-16-061_4RM_Boston_routine_2022-04-20#1",
+          "similarity": 100.0,
+          "change_notes": [
+            "Same description, quantity and severity as 2022."
+          ],
+          "matched_work_order_ids": [
+            "WO-B-000772"
+          ],
+          "work_order_note": "Railing repair work order(s) closed between 2022-04-20 and 2024-03-20, but the finding is still in the 2024 report.",
+          "extra": {}
+        },
+        {
+          "status": "REPEATED_NOT_DONE",
+          "current_finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#2",
+          "prior_finding_id": "B-16-061_4RM_Boston_routine_2022-04-20#2",
+          "similarity": 100.0,
+          "change_notes": [
+            "Same description, quantity and severity as 2022."
+          ],
+          "matched_work_order_ids": [],
+          "work_order_note": "No structural steel repair work order between 2022-04-20 and 2024-03-20. An emergency shoring order (WO-B-000762) was logged; an engineer should check whether it relates to this girder.",
+          "extra": {}
+        },
+        {
+          "status": "REPEATED_NOT_DONE",
+          "current_finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#3",
+          "prior_finding_id": "B-16-061_4RM_Boston_routine_2022-04-20#3",
+          "similarity": 100.0,
+          "change_notes": [
+            "Same description, quantity and severity as 2022."
+          ],
+          "matched_work_order_ids": [],
+          "work_order_note": "No spot-painting work order between 2022-04-20 and 2024-03-20.",
+          "extra": {}
+        },
+        {
+          "status": "NEW",
+          "current_finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#4",
+          "prior_finding_id": null,
+          "similarity": null,
+          "change_notes": [
+            "Not in the 2022 report."
+          ],
+          "matched_work_order_ids": [],
+          "work_order_note": null,
+          "extra": {}
+        },
+        {
+          "status": "NEW",
+          "current_finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#5",
+          "prior_finding_id": null,
+          "similarity": null,
+          "change_notes": [
+            "Not in the 2022 report. Severity Critical."
+          ],
+          "matched_work_order_ids": [],
+          "work_order_note": null,
+          "extra": {}
+        }
+      ],
+      "work_orders": [
+        {
+          "work_order_id": "WO-B-000766",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2026-08-31",
+          "work_type": "Clean deck drains and scuppers",
+          "category": "Routine",
+          "crew": "D6-CONTRACTOR",
+          "est_hours": 4.0,
+          "status": "Closed",
+          "date_closed": "2026-09-15",
+          "actual_hours": 2.7,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000766",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000765",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2026-06-06",
+          "work_type": "Patch potholes on bridge deck",
+          "category": "Repair",
+          "crew": "D6-BRG2",
+          "est_hours": 8.0,
+          "status": "Closed",
+          "date_closed": "2026-06-16",
+          "actual_hours": 12.7,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000765",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000770",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2026-02-28",
+          "work_type": "Seal deck cracks",
+          "category": "Preventive",
+          "crew": "D6-BRG1",
+          "est_hours": 12.0,
+          "status": "Closed",
+          "date_closed": "2026-03-07",
+          "actual_hours": 13.1,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000770",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000760",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2026-01-08",
+          "work_type": "Clean deck drains and scuppers",
+          "category": "Routine",
+          "crew": "D6-CONTRACTOR",
+          "est_hours": 4.0,
+          "status": "Closed",
+          "date_closed": "2026-01-25",
+          "actual_hours": 6.3,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000760",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000767",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2025-12-03",
+          "work_type": "Remove graffiti",
+          "category": "Routine",
+          "crew": "D6-BRG3",
+          "est_hours": 3.0,
+          "status": "Closed",
+          "date_closed": "2025-12-08",
+          "actual_hours": 3.5,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000767",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000758",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2025-11-12",
+          "work_type": "Clean and lubricate bearings",
+          "category": "Preventive",
+          "crew": "D6-BRG2",
+          "est_hours": 10.0,
+          "status": "Closed",
+          "date_closed": "2025-11-25",
+          "actual_hours": 11.0,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000758",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000764",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2025-05-05",
+          "work_type": "Seal deck cracks",
+          "category": "Preventive",
+          "crew": "D6-BRG1",
+          "est_hours": 12.0,
+          "status": "Closed",
+          "date_closed": "2025-06-15",
+          "actual_hours": 9.1,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000764",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000768",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2025-04-15",
+          "work_type": "Patch potholes on bridge deck",
+          "category": "Repair",
+          "crew": "D6-BRG3",
+          "est_hours": 8.0,
+          "status": "Closed",
+          "date_closed": "2025-05-07",
+          "actual_hours": 5.1,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000768",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000754",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2025-04-08",
+          "work_type": "Remove graffiti",
+          "category": "Routine",
+          "crew": "D6-BRG2",
+          "est_hours": 3.0,
+          "status": "Closed",
+          "date_closed": "2025-05-26",
+          "actual_hours": 3.8,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000754",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000773",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2025-04-08",
+          "work_type": "Clean deck drains and scuppers",
+          "category": "Routine",
+          "crew": "D6-CONTRACTOR",
+          "est_hours": 4.0,
+          "status": "Closed",
+          "date_closed": "2025-05-08",
+          "actual_hours": 3.5,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000773",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000755",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2024-12-26",
+          "work_type": "Repair guardrail / bridge railing after collision",
+          "category": "Repair",
+          "crew": "D6-BRG2",
+          "est_hours": 12.0,
+          "status": "Closed",
+          "date_closed": "2025-01-26",
+          "actual_hours": 7.3,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000755",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000771",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2024-10-29",
+          "work_type": "Sweep deck and remove debris at joints",
+          "category": "Routine",
+          "crew": "D6-BRG3",
+          "est_hours": 5.0,
+          "status": "Closed",
+          "date_closed": "2024-11-02",
+          "actual_hours": 5.0,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000771",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000756",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2024-02-01",
+          "work_type": "Sweep deck and remove debris at joints",
+          "category": "Routine",
+          "crew": "D6-CONTRACTOR",
+          "est_hours": 5.0,
+          "status": "Closed",
+          "date_closed": "2024-02-17",
+          "actual_hours": 3.3,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000756",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000772",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2023-10-20",
+          "work_type": "Repair guardrail / bridge railing after collision",
+          "category": "Repair",
+          "crew": "D6-CONTRACTOR",
+          "est_hours": 12.0,
+          "status": "Closed",
+          "date_closed": "2023-10-24",
+          "actual_hours": 15.6,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000772",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000761",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2023-07-07",
+          "work_type": "Clean deck drains and scuppers",
+          "category": "Routine",
+          "crew": "D6-BRG3",
+          "est_hours": 4.0,
+          "status": "Closed",
+          "date_closed": "2023-07-30",
+          "actual_hours": 6.0,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000761",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000763",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2023-06-03",
+          "work_type": "Patch potholes on bridge deck",
+          "category": "Repair",
+          "crew": "D6-CONTRACTOR",
+          "est_hours": 8.0,
+          "status": "Closed",
+          "date_closed": "2023-06-13",
+          "actual_hours": 9.2,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000763",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000762",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2022-12-30",
+          "work_type": "Emergency shoring / temporary repair",
+          "category": "Emergency",
+          "crew": "D6-BRG3",
+          "est_hours": 40.0,
+          "status": "Closed",
+          "date_closed": "2022-12-30",
+          "actual_hours": 33.9,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000762",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000759",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2022-08-28",
+          "work_type": "Remove graffiti",
+          "category": "Routine",
+          "crew": "D6-BRG1",
+          "est_hours": 3.0,
+          "status": "Closed",
+          "date_closed": "2022-09-09",
+          "actual_hours": 2.2,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000759",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000757",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2022-07-22",
+          "work_type": "Patch potholes on bridge deck",
+          "category": "Repair",
+          "crew": "D6-BRG1",
+          "est_hours": 8.0,
+          "status": "Closed",
+          "date_closed": "2022-08-31",
+          "actual_hours": 6.1,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000757",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        },
+        {
+          "work_order_id": "WO-B-000769",
+          "structure_number": "B160614RMDOTNBI",
+          "bdept": "B-16-061",
+          "town": "Boston",
+          "date_opened": "2022-06-13",
+          "work_type": "Patch potholes on bridge deck",
+          "category": "Repair",
+          "crew": "D6-CONTRACTOR",
+          "est_hours": 8.0,
+          "status": "Closed",
+          "date_closed": "2022-07-06",
+          "actual_hours": 9.7,
+          "source": {
+            "label": "SIMULATED",
+            "file": "data/bridges/SIMULATED_work_orders.csv",
+            "page": null,
+            "row_id": "WO-B-000769",
+            "quote": null,
+            "note": null,
+            "extra": {}
+          },
+          "extra": {}
+        }
+      ],
+      "funding": {
+        "match_type": "NONE",
+        "projects": [],
+        "plain_text": "No project in the 2026-2030 STIP names B-16-061.",
+        "extra": {
+          "checked_against": "https://www.mass.gov/doc/ffy-2026-2030-stip-investments-report-highway-as-of-832026/download",
+          "stip_revision": "Revision 10, as of 2026-08-03",
+          "note": "Other Boston projects on I-90 in the STIP (613124, 613125) name different bridges (B-16-054, B-16-051)."
+        }
+      },
+      "prices": [
+        {
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#1",
+          "work_type": "Repair guardrail / bridge railing after collision",
+          "pay_item_nos": [
+            "620.13"
+          ],
+          "pay_item_descriptions": [
+            "GUARDRAIL, TL-3 (SINGLE FACED)"
+          ],
+          "unit": "FT",
+          "unit_price_low": 37.5,
+          "unit_price_high": 43.0,
+          "qty_used": 596.0,
+          "total_low": 22350.0,
+          "total_high": 25628.0,
+          "plain_text": "About $38 to $43 per FT (MassDOT 2026 bids, items 620.13). For 596 FT: about $22,350 to $25,628. Planning-level, not an estimate.",
+          "basis_note": "Closest unit-priced item is roadside guardrail TL-3; bridge railing repair may cost differently.",
+          "sources": [
+            {
+              "label": "DERIVED",
+              "file": "data/bridges/DERIVED_unit_costs.csv",
+              "page": null,
+              "row_id": "620.13",
+              "quote": null,
+              "note": "revere_R-05-015_2026-10-21.pdf",
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#2",
+          "work_type": "Structural steel repair (contract)",
+          "pay_item_nos": [
+            "107.97",
+            "960.904"
+          ],
+          "pay_item_descriptions": [
+            "MISCELLANEOUS STEEL REPAIRS",
+            "STRUCTURAL STEEL REPAIRS"
+          ],
+          "unit": "LB",
+          "unit_price_low": 40.0,
+          "unit_price_high": 69.0,
+          "qty_used": null,
+          "total_low": null,
+          "total_high": null,
+          "plain_text": "About $40 to $69 per LB (MassDOT 2026 bids, items 107.97, 960.904). The report counts this in EA, so no total. Planning-level, not an estimate.",
+          "basis_note": "Unit price only: the report counts members (EA), the pay items are priced per pound.",
+          "sources": [
+            {
+              "label": "DERIVED",
+              "file": "data/bridges/DERIVED_unit_costs.csv",
+              "page": null,
+              "row_id": "107.97",
+              "quote": null,
+              "note": "bernardston_B-10-001_2026-10-21.pdf",
+              "extra": {}
+            },
+            {
+              "label": "DERIVED",
+              "file": "data/bridges/DERIVED_unit_costs.csv",
+              "page": null,
+              "row_id": "960.904",
+              "quote": null,
+              "note": "deerfield_D-06-001_2026-07-15.pdf",
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#3",
+          "work_type": "Spot-paint corroded steel",
+          "pay_item_nos": [],
+          "pay_item_descriptions": [],
+          "unit": null,
+          "unit_price_low": null,
+          "unit_price_high": null,
+          "qty_used": null,
+          "total_low": null,
+          "total_high": null,
+          "plain_text": "No comparable unit-priced pay item in the dataset.",
+          "basis_note": "The only painting item in the dataset (961.201) is a lump sum for a whole bridge, so it is not used.",
+          "sources": [],
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#5",
+          "work_type": "Structural steel repair (contract)",
+          "pay_item_nos": [
+            "107.97",
+            "960.904"
+          ],
+          "pay_item_descriptions": [
+            "MISCELLANEOUS STEEL REPAIRS",
+            "STRUCTURAL STEEL REPAIRS"
+          ],
+          "unit": "LB",
+          "unit_price_low": 40.0,
+          "unit_price_high": 69.0,
+          "qty_used": null,
+          "total_low": null,
+          "total_high": null,
+          "plain_text": "About $40 to $69 per LB (MassDOT 2026 bids, items 107.97, 960.904). The report counts this in EA, so no total. Planning-level, not an estimate.",
+          "basis_note": "Unit price only: the report counts members (EA), the pay items are priced per pound.",
+          "sources": [
+            {
+              "label": "DERIVED",
+              "file": "data/bridges/DERIVED_unit_costs.csv",
+              "page": null,
+              "row_id": "107.97",
+              "quote": null,
+              "note": "bernardston_B-10-001_2026-10-21.pdf",
+              "extra": {}
+            },
+            {
+              "label": "DERIVED",
+              "file": "data/bridges/DERIVED_unit_costs.csv",
+              "page": null,
+              "row_id": "960.904",
+              "quote": null,
+              "note": "deerfield_D-06-001_2026-07-15.pdf",
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        }
+      ],
+      "crew_matches": [
+        {
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#1",
+          "work_type": "Repair guardrail / bridge railing after collision",
+          "crew": "D6-BRG1",
+          "contractor_needed": false,
+          "earliest_start": "2027-01-16",
+          "blockers": [
+            "Booked through 2027-01-15."
+          ],
+          "est_hours_median": 14.2,
+          "est_hours_n": 150,
+          "plain_text": "D6-BRG1 can do railing work. Earliest start 2027-01-16.",
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#2",
+          "work_type": "Structural steel repair (contract)",
+          "crew": "D6-CONTRACTOR",
+          "contractor_needed": true,
+          "earliest_start": "2027-03-01",
+          "blockers": [
+            "State crews cannot do structural steel repair (contract required).",
+            "Contractor booked through 2027-02-28.",
+            "Emergency work can override the booking calendar; the engineer decides."
+          ],
+          "est_hours_median": null,
+          "est_hours_n": 0,
+          "plain_text": "Needs a contractor (D6-CONTRACTOR). Earliest start 2027-03-01.",
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#3",
+          "work_type": "Spot-paint corroded steel",
+          "crew": "D6-BRG1",
+          "contractor_needed": false,
+          "earliest_start": "2027-01-16",
+          "blockers": [
+            "No crew lists painting in CAN_DO; suggestion based on past spot-paint work orders.",
+            "Booked through 2027-01-15."
+          ],
+          "est_hours_median": 24.4,
+          "est_hours_n": 110,
+          "plain_text": "D6-BRG1 has done spot-painting before. Earliest start 2027-01-16.",
+          "extra": {}
+        },
+        {
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#5",
+          "work_type": "Structural steel repair (contract)",
+          "crew": "D6-CONTRACTOR",
+          "contractor_needed": true,
+          "earliest_start": "2027-03-01",
+          "blockers": [
+            "State crews cannot do structural steel repair (contract required).",
+            "Contractor booked through 2027-02-28.",
+            "Emergency work can override the booking calendar; the engineer decides."
+          ],
+          "est_hours_median": null,
+          "est_hours_n": 0,
+          "plain_text": "Needs a contractor (D6-CONTRACTOR). Earliest start 2027-03-01, unless handled as emergency work.",
+          "extra": {}
+        }
+      ],
+      "flags": [
+        {
+          "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "The 2024 report says 'load path compromised' for fascia beam 1. An engineer should decide whether this is a Critical-Structural deficiency.",
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#5",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        },
+        {
+          "code": "RATING_FINDING_MISMATCH",
+          "plain_text": "The report rates the superstructure 5 (Fair) but lists a Critical finding in it. Check the rating.",
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#5",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        },
+        {
+          "code": "CRITICAL_NOT_IMMEDIATE",
+          "plain_text": "The finding is marked Critical but its urgency is ASAP. The MassDOT handbook says critical structural and critical hazard deficiencies need Immediate action.",
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#5",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            },
+            {
+              "label": "REAL",
+              "file": "data/bridges/rules/PUBLIC_massdot_inspection_handbook/bih_chapter4.pdf",
+              "page": null,
+              "row_id": null,
+              "quote": null,
+              "note": "Section 4.5.8 and urgency code definitions",
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        },
+        {
+          "code": "NO_RULE_FOR_FINDING",
+          "plain_text": "No repair rule yet for abutment cracks, so there is no price or crew suggestion.",
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#4",
+          "evidence": [],
+          "extra": {}
+        },
+        {
+          "code": "WORK_DONE_PROBLEM_PERSISTS",
+          "plain_text": "Railing was repaired after the 2022 inspection, but loose, collision-damaged railing is reported again in 2024.",
+          "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#1",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/SIMULATED_work_orders.csv",
+              "page": null,
+              "row_id": "WO-B-000772",
+              "quote": null,
+              "note": null,
+              "extra": {}
+            },
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Railing posts loose; section collision-damaged",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        }
+      ],
+      "next_steps": [
+        {
+          "step_no": 1,
+          "action": "Ask the District Bridge Inspection Engineer to review fascia beam 1 today.",
+          "reason": "The 2024 report says 'load path compromised' but rates the superstructure 5 (Fair) and marks it ASAP, not Immediate.",
+          "finding_ids": [
+            "B-16-061_4RM_Boston_routine_2024-03-20#5"
+          ],
+          "draft_ids": [
+            "DRAFT-CDL-1",
+            "DRAFT-FHWA-1"
+          ],
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            }
+          ],
+          "written_by": "template",
+          "extra": {}
+        },
+        {
+          "step_no": 2,
+          "action": "Book the district contractor for structural steel repair on the girders.",
+          "reason": "Flange section loss was reported in 2022 and again in 2024 with no steel repair work order in between, and state crews cannot do steel repair.",
+          "finding_ids": [
+            "B-16-061_4RM_Boston_routine_2024-03-20#2",
+            "B-16-061_4RM_Boston_routine_2024-03-20#5"
+          ],
+          "draft_ids": [
+            "DRAFT-WO-1"
+          ],
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Section loss on bottom flanges near bearings",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            },
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports_prior/B-16-061_4RM_Boston_routine_2022-04-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Section loss on bottom flanges near bearings",
+              "note": "Transcribed by hand for the fixture",
+              "extra": {}
+            }
+          ],
+          "written_by": "template",
+          "extra": {}
+        },
+        {
+          "step_no": 3,
+          "action": "Ask the capital program office whether a project will cover this bridge.",
+          "reason": "No project in the 2026-2030 STIP names B-16-061.",
+          "finding_ids": [],
+          "draft_ids": [],
+          "evidence": [
+            {
+              "label": "REAL",
+              "file": "https://www.mass.gov/doc/ffy-2026-2030-stip-investments-report-highway-as-of-832026/download",
+              "page": null,
+              "row_id": null,
+              "quote": null,
+              "note": "STIP Investments Report, Revision 10",
+              "extra": {}
+            }
+          ],
+          "written_by": "template",
+          "extra": {}
+        }
+      ],
+      "drafts": [
+        {
+          "draft_id": "DRAFT-CDL-1",
+          "kind": "CRITICAL_DEFICIENCY_LOG",
+          "structure_number": "B160614RMDOTNBI",
+          "title": "Critical Deficiency Activity Log: B-16-061 fascia beam 1",
+          "finding_ids": [
+            "B-16-061_4RM_Boston_routine_2024-03-20#5"
+          ],
+          "fields": {
+            "bridge": "B-16-061 (BIN 4RM)",
+            "structure_number": "B160614RMDOTNBI",
+            "owner": "State Highway Agency",
+            "facility": "I 90 WB",
+            "feature": "HWY PARSONS ST",
+            "date_of_finding": "2024-03-20",
+            "deficiency": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+            "location": "Superstructure, fascia beam 1, near south bearing (report page 1, item 5)",
+            "classification": null,
+            "classification_options": [
+              "C-S (Critical-Structural)",
+              "C-H (Critical-Hazard)"
+            ],
+            "recommended_immediate_actions": null,
+            "notification_chain": [
+              "Team Leader -> DBIE",
+              "DBIE -> District Bridge Engineer and Area Engineer",
+              "Area Engineer -> Bridge Inspection Engineer",
+              "Bridge Inspection Engineer -> State Bridge Engineer and FHWA"
+            ]
+          },
+          "body_markdown": "DRAFT prepared by Follow-Through for engineer review. Not sent. AI-assisted: no (template).\n\n**Bridge:** B-16-061, I 90 WB over HWY PARSONS ST, Boston\n\n**Date of finding:** 2024-03-20\n\n**Deficiency:** Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.\n\n**Classification:** to be selected by the engineer (C-S or C-H)\n\nUse the official Attachment 4-13 form for submission (MassDOT Bridge Inspection Handbook, ch. 4, s. 4.7).",
+          "status": "DRAFT",
+          "created_by": "template",
+          "created_at": "2026-12-05T12:00:00+00:00",
+          "extra": {}
+        },
+        {
+          "draft_id": "DRAFT-FHWA-1",
+          "kind": "FHWA_STATUS_REPORT",
+          "structure_number": "B160614RMDOTNBI",
+          "title": "FHWA critical finding status report: B-16-061",
+          "finding_ids": [
+            "B-16-061_4RM_Boston_routine_2024-03-20#5"
+          ],
+          "fields": {
+            "owner": "State Highway Agency",
+            "nbi_structure_number": "B160614RMDOTNBI",
+            "date_of_finding": "2024-03-20",
+            "description": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+            "photos": null,
+            "corrective_actions": null,
+            "status": "Active",
+            "estimated_completion_date": null,
+            "completion_date": null,
+            "nhs": true
+          },
+          "body_markdown": "DRAFT prepared by Follow-Through for engineer review. Not sent. AI-assisted: no (template).\n\n23 CFR 650.313(q)(2)(ii) monthly status report fields. This bridge is on the NHS: if the finding warrants closure, or involves a fracture-critical member rated 3 or less, FHWA must be notified within 24 hours (650.313(q)(2)(i)). Engineer to confirm.",
+          "status": "DRAFT",
+          "created_by": "template",
+          "created_at": "2026-12-05T12:00:00+00:00",
+          "extra": {}
+        },
+        {
+          "draft_id": "DRAFT-WO-1",
+          "kind": "WORK_ORDER",
+          "structure_number": "B160614RMDOTNBI",
+          "title": "Work order: structural steel repair, contract required",
+          "finding_ids": [
+            "B-16-061_4RM_Boston_routine_2024-03-20#5",
+            "B-16-061_4RM_Boston_routine_2024-03-20#2"
+          ],
+          "fields": {
+            "WORK_ORDER_ID": "DRAFT-WO-1",
+            "STRUCTURE_NUMBER_008": "B160614RMDOTNBI",
+            "BDEPT": "B-16-061",
+            "TOWN": "Boston",
+            "DATE_OPENED": "2026-12-05",
+            "WORK_TYPE": "Structural steel repair (contract)",
+            "CATEGORY": "Repair",
+            "CREW": "D6-CONTRACTOR",
+            "EST_HOURS": null,
+            "STATUS": "Draft, awaiting approval"
+          },
+          "body_markdown": "DRAFT prepared by Follow-Through for engineer review. Not sent. AI-assisted: no (template).\n\nRepair fascia beam 1 bottom flange and web (report 2024-03-20, page 1, item 5) and the bottom-flange section loss near the bearings first reported in 2022 (item 2). State crews cannot do structural steel repair, so this goes to the district contractor. Note: 'Structural steel repair (contract)' is not in the existing WORK_TYPE list.",
+          "status": "DRAFT",
+          "created_by": "template",
+          "created_at": "2026-12-05T12:00:00+00:00",
+          "extra": {}
+        },
+        {
+          "draft_id": "DRAFT-WO-2",
+          "kind": "WORK_ORDER",
+          "structure_number": "B160614RMDOTNBI",
+          "title": "Work order: railing repair",
+          "finding_ids": [
+            "B-16-061_4RM_Boston_routine_2024-03-20#1"
+          ],
+          "fields": {
+            "WORK_ORDER_ID": "DRAFT-WO-2",
+            "STRUCTURE_NUMBER_008": "B160614RMDOTNBI",
+            "BDEPT": "B-16-061",
+            "TOWN": "Boston",
+            "DATE_OPENED": "2026-12-05",
+            "WORK_TYPE": "Repair guardrail / bridge railing after collision",
+            "CATEGORY": "Repair",
+            "CREW": "D6-BRG1",
+            "EST_HOURS": 14.2,
+            "STATUS": "Draft, awaiting approval"
+          },
+          "body_markdown": "DRAFT prepared by Follow-Through for engineer review. Not sent. AI-assisted: no (template).\n\nTighten loose railing posts and repair the collision-damaged section (596 LF reported in 2022 and again in 2024). Estimated hours are the median of 150 past railing work orders.",
+          "status": "DRAFT",
+          "created_by": "template",
+          "created_at": "2026-12-05T12:00:00+00:00",
+          "extra": {}
+        }
+      ],
+      "status_counts": {
+        "REPEATED_WORK_LOGGED": 1,
+        "REPEATED_NOT_DONE": 2,
+        "NEW": 2
+      },
+      "attention": "POSSIBLE_CRITICAL",
+      "sort_key": [
+        0,
+        -2,
+        -66035
+      ],
+      "extra": {}
+    }
+  ],
+  "extra": {}
+}

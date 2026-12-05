@@ -221,6 +221,14 @@ export function FtScreen() {
     document.getElementById("ft-detail-scroll")?.scrollTo({ top: 0 })
   }
 
+  function goHome() {
+    setFilter("all")
+    setSearch("")
+    setAsk(null)
+    setDraft(null)
+    select(null)
+  }
+
   function decide(d: Draft, body: string, action: "APPROVED_NOT_SENT" | "REJECTED", reason?: string) {
     const entry: LogEntry = {
       at: new Date().toISOString(),
@@ -299,7 +307,7 @@ export function FtScreen() {
         className="order-2 flex min-h-0 flex-1 flex-col border-r bg-background md:order-1 md:flex-none"
       >
         <header className="flex h-[49px] shrink-0 items-center gap-1 border-b px-4">
-          <Link href="/bridges" aria-label="Bridges" className="flex min-w-0">
+          <Link href="/bridges" aria-label="All bridges" onClick={goHome} className="flex min-w-0">
             <Wordmark />
           </Link>
           {open ? null : <div className="ml-auto flex shrink-0 items-center">{headerButtons}</div>}
@@ -424,7 +432,7 @@ export function FtScreen() {
               <ArrowLeftIcon aria-hidden="true" /> All bridges
             </Button>
             <span className="mx-1 hidden h-5 w-px bg-border sm:block md:hidden" />
-            <Link href="/bridges" aria-label="Bridges" className="hidden sm:flex md:hidden">
+            <Link href="/bridges" aria-label="All bridges" onClick={goHome} className="hidden sm:flex md:hidden">
               <Wordmark />
             </Link>
             <div className="ml-auto flex shrink-0 items-center">{headerButtons}</div>

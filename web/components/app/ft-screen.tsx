@@ -12,6 +12,7 @@ import { AttentionDot } from "@/components/app/ft-bits"
 import { FtChat } from "@/components/app/ft-chat"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
+import { FtHindsight } from "@/components/app/ft-hindsight"
 import { FtQueue, matchesFilter, type QueueFilter } from "@/components/app/ft-queue"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -28,6 +29,7 @@ import {
   decisionLabel,
   draftSources,
   findingIndex,
+  hindsightOf,
   latestDecisions,
   loadDataset,
   logToCsv,
@@ -103,6 +105,7 @@ export function FtScreen() {
   const [draft, setDraft] = useState<Draft | null>(null)
   const [logOpen, setLogOpen] = useState(false)
   const [chatOpen, setChatOpen] = useState(false)
+  const [dismissed, setDismissed] = useState<ReadonlySet<string>>(new Set())
   const { log, save } = useApprovals()
 
   useEffect(() => {
@@ -123,6 +126,7 @@ export function FtScreen() {
   const decisions = useMemo(() => latestDecisions(entries), [entries])
   const view = all.find((v) => v.bridge.structure_number === selected)
   const open = !!view
+  const card = view && !dismissed.has(view.bridge.structure_number) ? hindsightOf(view) : null
   const visible = new Set(list.map((v) => v.bridge.structure_number))
 
   function select(sn: string | null) {
@@ -289,6 +293,16 @@ export function FtScreen() {
         >
           {view ? <FtDetail key={view.bridge.structure_number} view={view} decisions={decisions} onOpenDraft={setDraft} onClose={() => select(null)} /> : null}
         </aside>
+
+        {view && card ? (
+          <FtHindsight
+            key={view.bridge.structure_number}
+            card={card}
+            name={nameOf(view)}
+            onClose={() => setDismissed(new Set([...dismissed, view.bridge.structure_number]))}
+            className="absolute bottom-3 left-[476px] z-10 hidden w-[min(460px,calc(100%-560px))] min-w-[360px] lg:flex"
+          />
+        ) : null}
 
         <div className="absolute right-3 bottom-3 z-30 hidden md:block">
           <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} />

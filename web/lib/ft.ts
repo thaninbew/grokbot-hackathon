@@ -276,3 +276,19 @@ export function monthYear(iso: string | null | undefined): string {
 
 /** Bridge numbers like B-16-061 inside free text (chat answers) → structure numbers. */
 export const BDEPT_RE = /\b([A-Z]-\d{2}-\d{3})\b/g
+
+// ---------------- Hindsight card (BridgeView.extra.hindsight, built by followthrough/hindsight.py) ----------------
+
+export type HindsightCard = {
+  timeline: TimelineEvent[]
+  act_today: boolean
+  headline: string | null
+  urgent: { inspector_words: string | null; source: SourceRef | null } | null
+  text: string | null
+  audit_record_id: string | null
+  model: string | null
+}
+
+export function hindsightOf(v: BridgeView): HindsightCard | null {
+  return (v.extra?.hindsight as HindsightCard | undefined) ?? null
+}

@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-05T18:29:07+00:00",
+    "generated_at": "2026-12-05T18:43:38+00:00",
     "contract_version": "0.3.0",
     "is_fixture": false,
     "reports_read": 90,
@@ -3625,15 +3625,15 @@
         },
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
+          "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#3",
           "evidence": [
             {
               "label": "SIMULATED",
               "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
               "page": 1,
               "row_id": null,
-              "quote": "Paint system failed; active corrosion at fascia beams",
+              "quote": "Diaphragm connections with rusted-through bolts",
               "note": null,
               "extra": {}
             }
@@ -3644,15 +3644,15 @@
         },
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#3",
+          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
           "evidence": [
             {
               "label": "SIMULATED",
               "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
               "page": 1,
               "row_id": null,
-              "quote": "Diaphragm connections with rusted-through bolts",
+              "quote": "Paint system failed; active corrosion at fascia beams",
               "note": null,
               "extra": {}
             }
@@ -6309,6 +6309,25 @@
       "flags": [
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "Beams/girders: \"Section loss on bottom flanges near bearings\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#3",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Section loss on bottom flanges near bearings",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "explanation": null,
+          "audit_record_id": null,
+          "extra": {}
+        },
+        {
+          "code": "POSSIBLE_CRITICAL_FINDING",
           "plain_text": "Bearings: \"Bearings frozen and tipped; masonry plate corroded\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
           "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#4",
           "evidence": [
@@ -6344,11 +6363,20 @@
           "explanation": null,
           "audit_record_id": null,
           "extra": {}
-        },
+        }
+      ],
+      "next_steps": [
         {
-          "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Beams/girders: \"Section loss on bottom flanges near bearings\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#3",
+          "step_no": 1,
+          "action": "Call the District Bridge Inspection Engineer about the beams/girders today.",
+          "reason": "The 2025-02-07 report says \"Section loss on bottom flanges near bearings\".",
+          "finding_ids": [
+            "C-20-004_0F1_Conway_routine_2025-02-07#3"
+          ],
+          "draft_ids": [
+            "DRAFT-CDL-C-20-004-2",
+            "DRAFT-FHWA-C-20-004-2"
+          ],
           "evidence": [
             {
               "label": "SIMULATED",
@@ -6356,34 +6384,6 @@
               "page": 1,
               "row_id": null,
               "quote": "Section loss on bottom flanges near bearings",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "explanation": null,
-          "audit_record_id": null,
-          "extra": {}
-        }
-      ],
-      "next_steps": [
-        {
-          "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the bearings today.",
-          "reason": "The 2025-02-07 report says \"Bearings frozen and tipped; masonry plate corroded\".",
-          "finding_ids": [
-            "C-20-004_0F1_Conway_routine_2025-02-07#4"
-          ],
-          "draft_ids": [
-            "DRAFT-CDL-C-20-004-3",
-            "DRAFT-FHWA-C-20-004-3"
-          ],
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Bearings frozen and tipped; masonry plate corroded",
               "note": null,
               "extra": {}
             }
@@ -9809,6 +9809,42 @@
           "src": "/photos/B-16-061_4RM.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-04-20",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-12-30",
+              "kind": "related",
+              "text": "Emergency shoring / temporary repair (WO-B-000762)"
+            },
+            {
+              "date": "2024-03-20",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": true,
+          "headline": "A main steel beam has rusted through near a support.",
+          "urgent": {
+            "inspector_words": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+              "note": null,
+              "extra": {}
+            }
+          },
+          "text": "Inspectors found a main steel beam rusted through near a support in March 2024, after rusting was first reported in April 2022; only emergency shoring followed in December 2022, and no permanent repair is logged.",
+          "audit_record_id": "llm-5817e6d0290b",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -11068,6 +11104,37 @@
           "src": "/photos/W-09-009_BU0.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-11-27",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-11-13",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": true,
+          "headline": "The bottom of the culvert pipe has rusted through, and holes are forming in the ground under the road.",
+          "urgent": {
+            "inspector_words": "Invert rusted through over 12 LF; voids forming in the roadway embankment above. Condition has dropped sharply since the 2023 inspection.",
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Invert rusted through over 12 LF; voids forming in the roadway embankment above. Condition has dropped sharply since the 2023 inspection.",
+              "note": null,
+              "extra": {}
+            }
+          },
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -14286,6 +14353,31 @@
           "src": "/photos/C-10-003_03H.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-06-15",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-01-20",
+              "kind": "related",
+              "text": "Clean and lubricate bearings (WO-B-002629)"
+            },
+            {
+              "date": "2024-07-01",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -16242,6 +16334,31 @@
           "src": "/photos/S-03-002_02B.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-10-13",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-04-05",
+              "kind": "related",
+              "text": "Sweep deck and remove debris at joints (WO-B-002957)"
+            },
+            {
+              "date": "2024-10-11",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -18421,6 +18538,26 @@
           "src": "/photos/A-13-014_0FN.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-08-19",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-07-25",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2021",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -20958,6 +21095,26 @@
           "src": "/photos/A-13-027_0FP.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-06-28",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-07-08",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2021",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -22369,6 +22526,26 @@
           "src": "/photos/P-10-060_079.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2023-01-18",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2025-01-18",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "1 problem not fixed since 2023",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -25029,6 +25206,26 @@
           "src": "/photos/B-16-181_4EN.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-08-11",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-07-16",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -27706,6 +27903,26 @@
           "src": "/photos/B-16-044_4TE.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2019-11-17",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2021-11-06",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2019",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -30629,6 +30846,26 @@
           "src": "/photos/C-01-039_4DN.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-05-13",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-06-03",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -33048,6 +33285,31 @@
           "src": "/photos/B-16-129_4VM.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2018-05-11",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2020-04-18",
+              "text": "Reported again",
+              "kind": "report"
+            },
+            {
+              "date": "2025-10-24",
+              "text": "Repair guardrail / bridge railing after collision: scheduled (WO-B-000395)",
+              "kind": "pending"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2018",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -35628,6 +35890,26 @@
           "src": "/photos/B-16-080_4RQ.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2019-11-15",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2021-11-23",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "1 problem not fixed since 2019",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -38893,6 +39175,36 @@
           "src": "/photos/B-16-365_4FD.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-06-02",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-05-19",
+              "kind": "related",
+              "text": "Remove debris at piers / upstream face (WO-B-000183)"
+            },
+            {
+              "date": "2023-03-24",
+              "kind": "related",
+              "text": "Remove debris at piers / upstream face (WO-B-000179)"
+            },
+            {
+              "date": "2023-06-20",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2021",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -41990,6 +42302,26 @@
           "src": "/photos/C-15-003_042.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-07-31",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-08-17",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2021",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -44536,6 +44868,26 @@
           "src": "/photos/B-16-068_3GW.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2019-11-20",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2021-11-01",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2019",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -46897,6 +47249,26 @@
           "src": "/photos/S-17-039_4E6.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-06-07",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-05-11",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -49118,6 +49490,26 @@
           "src": "/photos/P-10-065_0B3.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-09-17",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-09-18",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -51232,6 +51624,31 @@
           "src": "/photos/S-17-012_AE7.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-11-10",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-10-09",
+              "text": "Seal deck cracks: open (WO-B-001180)",
+              "kind": "pending"
+            },
+            {
+              "date": "2023-10-17",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2021",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -53430,6 +53847,26 @@
           "src": "/photos/N-05-009_0A1.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-10-21",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-11-12",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "1 problem not fixed since 2021",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -55593,6 +56030,26 @@
           "src": "/photos/C-18-036_0GE.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-08-12",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-08-14",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -57620,6 +58077,26 @@
           "src": "/photos/B-16-016_37R.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-02-10",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-02-21",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -59264,6 +59741,26 @@
           "src": "/photos/B-16-596_5VR.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-05-22",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-05-25",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -61269,6 +61766,26 @@
           "src": "/photos/B-16-611_8Y3.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2020-08-31",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-09-17",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2020",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -62782,6 +63299,26 @@
           "src": "/photos/B-16-645_7LF.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-02-18",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-02-16",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2021",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -64707,6 +65244,26 @@
           "src": "/photos/B-16-385_4VW.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2020-10-20",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-09-20",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2020",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -65810,6 +66367,26 @@
           "src": "/photos/W-22-007_AUH.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-06-24",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-06-15",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -67809,6 +68386,26 @@
           "src": "/photos/B-16-097_4VE.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2020-08-27",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-09-18",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2020",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },
@@ -69726,6 +70323,31 @@
           "src": "/photos/H-05-010_010.jpg",
           "kind": "satellite",
           "credit": "Satellite view: Esri, Maxar, Earthstar Geographics"
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-01-23",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-02-13",
+              "text": "Reported again",
+              "kind": "report"
+            },
+            {
+              "date": "2026-10-11",
+              "text": "Seal deck cracks: open (WO-B-002761)",
+              "kind": "pending"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2022",
+          "urgent": null,
+          "text": null,
+          "audit_record_id": null,
+          "model": null
         }
       }
     },

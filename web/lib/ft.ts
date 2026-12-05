@@ -1,4 +1,4 @@
-// Follow-Through view helpers over the generated contract (lib/contract.ts).
+// Hindsight view helpers over the generated contract (lib/contract.ts).
 import { useCallback, useEffect, useState } from "react"
 
 import type {
@@ -21,11 +21,11 @@ export const ATTENTION: Record<Attention, { flag: Flag | "new"; label: string }>
 }
 
 export const STATUS: Record<FindingStatus, { label: string; tone: "critical" | "warning" | "success" | "outline" | "secondary" }> = {
-  WORSENED: { label: "Worse", tone: "critical" },
-  REPEATED_NOT_DONE: { label: "Not done", tone: "warning" },
-  REPEATED_WORK_LOGGED: { label: "Fixed? Still there", tone: "warning" },
+  WORSENED: { label: "Getting worse", tone: "warning" },
+  REPEATED_NOT_DONE: { label: "Not fixed", tone: "warning" },
+  REPEATED_WORK_LOGGED: { label: "Repaired, but back", tone: "warning" },
   NEW: { label: "New", tone: "outline" },
-  NO_PRIOR_REPORT: { label: "No prior report", tone: "secondary" },
+  NO_PRIOR_REPORT: { label: "Nothing to compare", tone: "secondary" },
   RESOLVED: { label: "Resolved", tone: "success" },
 }
 
@@ -119,7 +119,7 @@ export type LogEntry = {
   body: string
 }
 
-const KEY = "ft-approvals-v1"
+const KEY = "ft-approvals-v1" // key kept so earlier approvals survive the rename
 
 export function useApprovals() {
   const [log, setLog] = useState<LogEntry[]>([])
@@ -153,7 +153,20 @@ export function logToCsv(log: LogEntry[]): string {
 
 export type Tone = "critical" | "warning" | "outline" | "secondary" | "success"
 
+export type TimelineEvent = { date: string | null; text: string; kind: "report" | "work" | "related" | "pending" }
+
 export type PlainProblem = {
+  status: FindingStatus
+  first_reported: string | null
+  waiting: string | null
+  fixed_since_first: boolean
+  repair_after_inspection: boolean
+  last_work: { date: string; id: string; work_type: string } | null
+  pending: { date: string; id: string; work_type: string; status: string }[]
+  history: string
+  timeline: TimelineEvent[]
+  severity: string | null
+  urgency: string | null
   finding_id: string
   problem: string
   why: string
@@ -180,7 +193,12 @@ export type PlainPlanRow = {
   draft_ids: string[]
 }
 
+export type PlainStat = { icon: "alert" | "history" | "clock" | "banknote"; value: string; label: string; tone: Tone | null }
+
 export type Plain = {
+  stats: PlainStat[]
+  no_follow_through_since: string | null
+  unfixed_count: number
   name: string
   facts: string[]
   inspected: string
@@ -207,3 +225,12 @@ export function photoOf(v: BridgeView): Photo | null {
 export function nameOf(v: BridgeView): string {
   return plainOf(v)?.name ?? v.bridge.facility_carried ?? v.bridge.bdept
 }
+
+export function monthYear(iso: string | null | undefined): string {
+  if (!iso) return ""
+  const m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(iso.slice(5, 7)) - 1]
+  return `${m} ${iso.slice(0, 4)}`
+}
+
+/** Bridge numbers like B-16-061 inside free text (chat answers) → structure numbers. */
+export const BDEPT_RE = /\b([A-Z]-\d{2}-\d{3})\b/g

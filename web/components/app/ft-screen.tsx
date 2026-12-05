@@ -6,7 +6,9 @@ import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 
+import { Wordmark } from "@/components/app/ft-brand"
 import { AttentionDot } from "@/components/app/ft-bits"
+import { FtChat } from "@/components/app/ft-chat"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
 import { FtQueue, matchesFilter, type QueueFilter } from "@/components/app/ft-queue"
@@ -18,8 +20,10 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { Skeleton } from "@/components/ui/skeleton"
 import type { BridgeView, Dataset, Draft } from "@/lib/contract"
 import { loadDataset, logToCsv, nameOf, plainOf, useApprovals, type LogEntry } from "@/lib/ft"
+import { cn } from "@/lib/utils"
 
 const HOME: [number, number] = [-71.9, 42.38]
+const DETAIL_W = 460 // px, keep in sync with md:w-[460px] below
 
 function FlyTo({ view }: { view: BridgeView | undefined }) {
   const { map } = useMap()
@@ -27,8 +31,10 @@ function FlyTo({ view }: { view: BridgeView | undefined }) {
   const lat = view?.bridge.lat
   useEffect(() => {
     if (!map) return
-    if (lon != null && lat != null) map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 13), duration: 800 })
-    else map.flyTo({ center: HOME, zoom: 7.6, duration: 800 })
+    const wide = window.matchMedia("(min-width: 768px)").matches
+    if (lon != null && lat != null)
+      map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 13), duration: 800, padding: { left: wide ? DETAIL_W : 0, top: 0, right: 0, bottom: 0 } })
+    else map.flyTo({ center: HOME, zoom: 7.6, duration: 800, padding: { left: 0, top: 0, right: 0, bottom: 0 } })
   }, [map, lon, lat])
   return null
 }
@@ -49,6 +55,7 @@ export function FtScreen() {
   const [selected, setSelected] = useState<string | null>(null)
   const [draft, setDraft] = useState<Draft | null>(null)
   const [logOpen, setLogOpen] = useState(false)
+  const [chatOpen, setChatOpen] = useState(false)
   const { log, save, approved } = useApprovals()
 
   useEffect(() => {
@@ -70,11 +77,12 @@ export function FtScreen() {
     )
   }, [all, filter, search])
   const view = all.find((v) => v.bridge.structure_number === selected)
+  const open = !!view
   const visible = new Set(list.map((v) => v.bridge.structure_number))
 
   function select(sn: string | null) {
     setSelected(sn)
-    document.getElementById("ft-panel")?.scrollTo({ top: 0 })
+    document.getElementById("ft-detail-scroll")?.scrollTo({ top: 0 })
   }
 
   function approve(d: Draft, body: string) {
@@ -101,28 +109,30 @@ export function FtScreen() {
     const blob = new Blob([logToCsv(log)], { type: "text/csv" })
     const a = document.createElement("a")
     a.href = URL.createObjectURL(blob)
-    a.download = "follow-through-approvals.csv"
+    a.download = "hindsight-approvals.csv"
     a.click()
   }
 
   return (
     <div className="flex h-svh flex-col md:flex-row">
-      {/* left: text */}
+      {/* left: queue, shrinks to a rail when a bridge is open */}
       <section
-        id="ft-panel"
         aria-label="Bridges"
-        className="order-2 flex min-h-0 flex-1 flex-col bg-background md:order-1 md:w-[440px] md:flex-none md:border-r lg:w-[480px]"
+        className={cn(
+          "order-2 flex min-h-0 flex-1 flex-col border-r bg-background transition-[width] duration-200 ease-[var(--ease-standard)] md:order-1 md:flex-none",
+          open ? "md:w-[200px]" : "md:w-[360px]"
+        )}
       >
-        <header className="flex items-center gap-2 border-b px-4 py-2.5">
-          <Link href="/" className="flex flex-col">
-            <span className="text-sm font-semibold tracking-tight">Follow-Through</span>
-            <span className="text-xs text-muted-foreground">Inspection fixes, tracked until done</span>
+        <header className={cn("flex items-center gap-1 border-b py-2.5", open ? "px-2.5" : "px-4")}>
+          <Link href="/" aria-label="Hindsight home" className="flex min-w-0">
+            <Wordmark compact={open} />
           </Link>
-          <div className="ml-auto flex items-center gap-1">
-            <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)}>
-              <HistoryIcon aria-hidden="true" /> Approvals{approved.size ? ` (${approved.size})` : ""}
+          <div className="ml-auto flex items-center">
+            <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)} aria-label="Approvals" title="Approvals">
+              <HistoryIcon aria-hidden="true" />
+              {approved.size ? approved.size : null}
             </Button>
-            <ThemeToggle />
+            {open ? null : <ThemeToggle />}
           </div>
         </header>
 
@@ -132,21 +142,13 @@ export function FtScreen() {
             <AlertDescription>Run the pipeline build, then reload.</AlertDescription>
           </Alert>
         ) : !data ? (
-          <div className="flex flex-col gap-3 p-5">
-            <Skeleton className="h-7 w-48" />
+          <div className="flex flex-col gap-3 p-4">
+            <Skeleton className="h-7 w-40" />
             <Skeleton className="h-16 w-full" />
             {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-14 w-full" />
+              <Skeleton key={i} className="h-12 w-full" />
             ))}
           </div>
-        ) : view ? (
-          <FtDetail
-            key={view.bridge.structure_number}
-            view={view}
-            approved={approved}
-            onOpenDraft={setDraft}
-            onBack={() => select(null)}
-          />
         ) : (
           <FtQueue
             all={all}
@@ -156,13 +158,15 @@ export function FtScreen() {
             onFilter={setFilter}
             search={search}
             onSearch={setSearch}
+            selected={selected}
             onSelect={select}
+            compact={open}
           />
         )}
       </section>
 
-      {/* right: map */}
-      <div className="relative order-1 h-56 shrink-0 md:order-2 md:h-auto md:flex-1">
+      {/* right: map, with the detail panel sliding out over its left edge */}
+      <div className="relative order-1 h-52 shrink-0 overflow-hidden md:order-2 md:h-auto md:flex-1">
         <Map center={HOME} zoom={7.6} theme={resolvedTheme === "dark" ? "dark" : "light"}>
           {all.map((v) =>
             v.bridge.lon != null && v.bridge.lat != null ? (
@@ -172,7 +176,7 @@ export function FtScreen() {
                 latitude={v.bridge.lat}
                 onClick={() => select(v.bridge.structure_number)}
               >
-                <MarkerContent className={visible.has(v.bridge.structure_number) || view ? "" : "opacity-25"}>
+                <MarkerContent className={visible.has(v.bridge.structure_number) || open ? "" : "opacity-25"}>
                   <AttentionDot attention={v.attention ?? "NONE"} selected={v.bridge.structure_number === selected} />
                 </MarkerContent>
                 <MarkerTooltip>
@@ -184,9 +188,10 @@ export function FtScreen() {
             ) : null
           )}
           <FlyTo view={view} />
-          <MapControls position="bottom-right" showZoom />
+          <MapControls position="top-right" showZoom />
         </Map>
-        <div className="glass absolute bottom-3 left-3 z-10 hidden items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium md:flex">
+
+        <div className="glass absolute right-14 top-3 z-10 hidden items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium lg:flex">
           {LEGEND.map((l) => (
             <span key={l.a} className="flex items-center gap-1.5">
               <AttentionDot attention={l.a} />
@@ -194,6 +199,32 @@ export function FtScreen() {
             </span>
           ))}
         </div>
+
+        {/* detail panel (desktop) */}
+        <aside
+          aria-label="Bridge details"
+          aria-hidden={!open}
+          className={cn(
+            "absolute inset-y-0 left-0 z-20 hidden w-[460px] flex-col border-r bg-background shadow-2xl transition-transform duration-200 ease-[var(--ease-standard)] md:flex",
+            open ? "translate-x-0" : "pointer-events-none -translate-x-full"
+          )}
+        >
+          {view ? <FtDetail key={view.bridge.structure_number} view={view} approved={approved} onOpenDraft={setDraft} onClose={() => select(null)} /> : null}
+        </aside>
+
+        <div className="absolute right-3 bottom-3 z-30 hidden md:block">
+          <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} />
+        </div>
+      </div>
+
+      {/* detail (phones): full-screen overlay */}
+      {open && view ? (
+        <div className="fixed inset-0 z-40 flex flex-col bg-background md:hidden">
+          <FtDetail key={`m-${view.bridge.structure_number}`} view={view} approved={approved} onOpenDraft={setDraft} onClose={() => select(null)} />
+        </div>
+      ) : null}
+      <div className="fixed right-3 bottom-3 z-50 md:hidden">
+        <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} />
       </div>
 
       <FtDraftSheet
@@ -204,7 +235,7 @@ export function FtScreen() {
       />
 
       <Sheet open={logOpen} onOpenChange={setLogOpen}>
-        <SheetContent className="flex w-full flex-col sm:max-w-md">
+        <SheetContent className="flex flex-col data-[side=right]:w-full data-[side=right]:sm:max-w-md">
           <SheetHeader>
             <SheetTitle>Approvals</SheetTitle>
             <SheetDescription>Saved in this browser. Nothing is sent.</SheetDescription>

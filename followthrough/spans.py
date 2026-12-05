@@ -18,11 +18,14 @@ import re
 from followthrough.config import BRIDGES_DIR, ROOT, WEB_PUBLIC
 
 OSM_WAYS = ROOT / "data" / "external" / "osm" / "overpass_bridge_ways.json"
+OSM_CONTEXT = ROOT / "data" / "external" / "osm" / "overpass_span_context.json"
 OSM_SOURCE = "OpenStreetMap contributors (ODbL), via Overpass API"
 AROUND_M = 80
 MATCH_M = 30
 TRIM_RATIO = 1.25
-NEAR_M = 15
+NEAR_M = 5
+NOT_VEHICLE = {"footway", "cycleway", "path", "pedestrian", "steps", "bridleway", "track", "service", "corridor"}
+RAMP = re.compile(r"\b(RAMP|RMPS?|RP|OFRP|OFFRAMP|ONRAMP)\b|/RP\b|\bRP\d")
 STOP = {"HWY", "ST", "RD", "AVE", "WB", "EB", "NB", "SB", "RP", "RT", "MT", "THE", "OF", "N", "S", "E", "W", "&"}
 
 
@@ -83,12 +86,45 @@ def _words(text: str) -> set[str]:
     return {w for w in re.findall(r"[A-Z]+", text.upper()) if len(w) > 2 and w not in STOP}
 
 
+def _abbreviates(short: str, word: str) -> bool:
+    if not short or not word or short[0] != word[0]:
+        return False
+    it = iter(word)
+    return all(c in it for c in short)
+
+
+def _name_match(facility: str, name: str) -> bool:
+    fw = [w for w in re.findall(r"[A-Z]+", facility.upper()) if w not in STOP and len(w) > 2]
+    fw += [a + b for a, b in zip(fw, fw[1:])]
+    nw = re.findall(r"[A-Z]+", name.upper())
+    nw += ["".join(nw)]
+    return any(_abbreviates(f, n) for f in fw for n in nw)
+
+
 def _matches(facility: str, tags: dict) -> str | None:
     if _routes(facility) & _routes(f" {tags.get('ref', '')}"):
         return "route"
-    if _words(facility) & _words(tags.get("name", "")):
+    if tags.get("name") and _name_match(facility, tags["name"]):
         return "name"
     return None
+
+
+def _eligible(facility: str, tags: dict) -> bool:
+    kind = tags.get("highway", "")
+    if kind in NOT_VEHICLE:
+        return False
+    ramp = bool(RAMP.search(facility.upper()))
+    if ramp and "&" in facility:
+        return True
+    return ramp == kind.endswith("_link")
+
+
+def _feature_seen(feature: str, context: dict | None) -> bool:
+    f = feature.upper()
+    need = "water" if f.startswith("WATER") else "rail" if re.search(r"\bRR\b|MBTA|AMTRAK|AMTRK|CSX|\bTR\b", f) else None
+    if need is None:
+        return True
+    return bool(context) and any(x["kind"] == need for x in context["features"])
 
 
 def _nbi_lengths() -> dict[str, float]:
@@ -100,6 +136,10 @@ def _nbi_lengths() -> dict[str, float]:
             except (KeyError, ValueError):
                 continue
     return out
+
+
+def _context() -> dict:
+    return json.loads(OSM_CONTEXT.read_text(encoding="utf-8"))["bridges"]
 
 
 def _osm_ways() -> list[dict]:
@@ -114,14 +154,23 @@ def build_spans() -> dict:
         for w in _osm_ways()
     ]
     lengths = _nbi_lengths()
+    context = _context()
     spans = {}
+    rejected = {}
     for b in bridges:
         p = (b["lon"], b["lat"])
         near = sorted(
             ({**w, "d": _dist_to_line(p, w["line"]), "by": _matches(b["facility_carried"] or "", w["tags"])} for w in ways),
             key=lambda w: (w["by"] is None, w["d"]),
         )
-        near = [w for w in near if w["d"] <= MATCH_M and (w["by"] or w["d"] <= NEAR_M)]
+        facility = b["facility_carried"] or ""
+        near = [
+            w
+            for w in near
+            if w["d"] <= MATCH_M
+            and _eligible(facility, w["tags"])
+            and (w["by"] or (w["d"] <= NEAR_M and not w["tags"].get("name")))
+        ]
         if not near:
             continue
         best = near[0]
@@ -152,6 +201,10 @@ def build_spans() -> dict:
         drawn = line
         if nbi_len and osm_len > nbi_len * TRIM_RATIO:
             drawn = _trim(line, p, nbi_len)
+        ctx = context.get(b["structure_number"])
+        if not _feature_seen(b["feature_intersected"] or "", ctx if ctx and ctx["way_ids"] == ids else None):
+            rejected[b["structure_number"]] = "crossed feature not found under the OSM way"
+            continue
         spans[b["structure_number"]] = {
             "bdept": b["bdept"],
             "lines": [[list(pt) for pt in drawn]],
@@ -165,7 +218,16 @@ def build_spans() -> dict:
             "drawn_length_m": round(_length(drawn), 1),
             "trimmed_to_nbi_length": drawn is not line,
         }
-    return {"source": OSM_SOURCE, "around_m": AROUND_M, "spans": spans}
+    by_way: dict[int, list[str]] = {}
+    for sn, m in spans.items():
+        for i in m["osm_way_ids"]:
+            by_way.setdefault(i, []).append(sn)
+    for sns in by_way.values():
+        if len(sns) > 1:
+            for sn in sns:
+                if spans.pop(sn, None):
+                    rejected[sn] = "OSM way also matches another bridge"
+    return {"source": OSM_SOURCE, "around_m": AROUND_M, "spans": spans, "rejected": rejected}
 
 
 def write_spans() -> dict:

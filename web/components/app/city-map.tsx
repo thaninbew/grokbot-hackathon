@@ -14,11 +14,11 @@ type Rgb = [number, number, number]
 type Tier = { token: string; px: number; radius: number; alpha: number }
 
 const TIER: Record<Attention, Tier> = {
-  POSSIBLE_CRITICAL: { token: "--critical", px: 110, radius: 7, alpha: 255 },
-  WORSENED: { token: "--warning", px: 60, radius: 6, alpha: 240 },
-  NOT_DONE: { token: "--warning", px: 60, radius: 6, alpha: 240 },
-  NEW: { token: "--muted-foreground", px: 18, radius: 4.5, alpha: 150 },
-  NONE: { token: "--success", px: 12, radius: 4.5, alpha: 150 },
+  POSSIBLE_CRITICAL: { token: "--critical", px: 110, radius: 9, alpha: 255 },
+  WORSENED: { token: "--warning", px: 60, radius: 7.5, alpha: 240 },
+  NOT_DONE: { token: "--warning", px: 60, radius: 7.5, alpha: 240 },
+  NEW: { token: "--muted-foreground", px: 18, radius: 6, alpha: 150 },
+  NONE: { token: "--success", px: 12, radius: 6, alpha: 150 },
 }
 
 export type ViewMode = "2d" | "3d"
@@ -128,7 +128,7 @@ export function CityLayers({
 
   useEffect(() => {
     if (!map) return
-    const o = new MapboxOverlay({ interleaved: false, layers: [] })
+    const o = new MapboxOverlay({ interleaved: false, layers: [], pickingRadius: 10 })
     overlay.current = o
     map.addControl(o)
     const onZoom = () => setZoom(map.getZoom())
@@ -201,7 +201,7 @@ export function CityLayers({
           id: "bridge-halo",
           data: placed.filter(isSel),
           getPosition: (v) => [v.bridge.lon as number, v.bridge.lat as number],
-          getRadius: 16,
+          getRadius: 20,
           radiusUnits: "pixels",
           stroked: true,
           filled: true,
@@ -211,10 +211,10 @@ export function CityLayers({
           getLineWidth: 2,
         }),
         ...(markers ?? [
-          { id: "low", radius: 4.5, rows: placed.filter((v) => !isSel(v) && TIER[attentionOf(v)].radius < 6) },
-          { id: "watch", radius: 6, rows: placed.filter((v) => !isSel(v) && TIER[attentionOf(v)].radius === 6) },
-          { id: "critical", radius: 7, rows: placed.filter((v) => !isSel(v) && TIER[attentionOf(v)].radius > 6) },
-          { id: "selected", radius: 10, rows: placed.filter(isSel) },
+          { id: "low", radius: 6, rows: placed.filter((v) => !isSel(v) && TIER[attentionOf(v)].radius === 6) },
+          { id: "watch", radius: 7.5, rows: placed.filter((v) => !isSel(v) && TIER[attentionOf(v)].radius === 7.5) },
+          { id: "critical", radius: 9, rows: placed.filter((v) => !isSel(v) && TIER[attentionOf(v)].radius === 9) },
+          { id: "selected", radius: 12, rows: placed.filter(isSel) },
         ].map(
           (g) =>
             new ColumnLayer<BridgeView>({

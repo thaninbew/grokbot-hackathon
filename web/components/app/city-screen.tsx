@@ -44,6 +44,11 @@ function Camera({ view, bridges, mode, onBack }: { view: BridgeView | undefined;
     }
   }, [map, isLoaded, lon, lat, bridges, mode])
   useEffect(() => {
+    if (!map) return
+    map.scrollZoom.setZoomRate(1 / 55)
+    map.scrollZoom.setWheelZoomRate(1 / 250)
+  }, [map])
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onBack()
     }

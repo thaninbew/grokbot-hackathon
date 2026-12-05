@@ -60,7 +60,7 @@ cd web && pnpm install && pnpm dev                            # http://localhost
 
 - [x] Contract, fixture, pipeline: parse, compare, flags, funding, prices, crews, drafts and next steps.
 - [x] Web `/bridges` screen: queue, map, detail tabs (Next / Findings / Plan / Drafts), draft sheet with Approve + Undo, approvals log with CSV export.
-- [x] Web `/city` screen: deck.gl 3D columns on the MapLibre map (`city-map.tsx`, `city-screen.tsx`), queue or detail on the left half, 2D/3D switch, click flies in and highlights the bridge's OSM span (`bridge_spans.json`, 52 of 60; matched within 30 m by route or name, trimmed to NBI item 49 length).
+- [x] Web `/city` screen: deck.gl 3D columns on the MapLibre map (`city-map.tsx`, `city-screen.tsx`), queue or detail on the left half, 2D/3D switch, click flies in and highlights the bridge's OSM span (`bridge_spans.json`, 41 of 60). A span is drawn only when an OSM vehicle bridge way within 30 m matches the route or street name (ramps must match OSM `*_link` ways), water or rail named in FEATURE_INTERSECTED is found under it, and no other bridge claims the same way; it is trimmed to NBI item 49 length. Every other bridge keeps its dot.
 - Known: `pnpm check:contrast` fails on `main` too (`--info-fg` token missing in `globals.css`); `tsc` flags `LayoutProps` until `next build` generates route types.
 - Later (see `PROMPT.md` section 13): prioritization model; "why was this overlooked" explanations; OCR of the scanned PDFs; the real town reports; statewide scale; storm overlay; LLM wording with a no-new-numbers guard.
 

@@ -255,7 +255,7 @@ function ComparisonRow({ c, idx, wos, prevDate, curDate }: { c: Comparison; idx:
 
 /** Full-screen bridge page. The right column reserves space at the top for the map card, which the screen
  * positions over `#ft-map-slot` (same size: MAP_CARD below). */
-export const MAP_CARD = { w: 380, h: 260 }
+export const MAP_CARD = { w: 340, h: 240 }
 
 export function FtDetail({
   view: v,
@@ -285,17 +285,17 @@ export function FtDetail({
   const photoFigure = photo ? (
     <figure className="relative overflow-hidden rounded-2xl border">
       {/* eslint-disable-next-line @next/next/no-img-element -- static local file */}
-      <img src={photo.src} alt={`Satellite view of ${p?.name ?? "the bridge"}`} width={640} height={360} className="aspect-[16/10] w-full object-cover" />
+      <img src={photo.src} alt={`Satellite view of ${p?.name ?? "the bridge"}`} width={640} height={360} className="aspect-[16/9] w-full object-cover" />
       <figcaption className="absolute right-2 bottom-2 rounded bg-black/55 px-1.5 py-0.5 text-[0.625rem] text-white">{photo.credit}</figcaption>
     </figure>
   ) : null
 
   return (
-    <div className="mx-auto grid w-full max-w-[1180px] gap-10 px-5 py-8 md:px-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <div className="mx-auto grid w-full max-w-[1180px] gap-10 px-5 py-8 md:px-10 xl:grid-cols-[minmax(0,1fr)_340px]">
       {/* main column */}
       <div className="flex min-w-0 flex-col">
         <div className="flex flex-col gap-5 pb-8">
-          <div className="lg:hidden">{photoFigure}</div>
+          <div className="xl:hidden">{photoFigure}</div>
           <div className="flex flex-col gap-1.5">
             <h1 className="text-3xl leading-tight font-semibold tracking-tight md:text-4xl">{p?.name}</h1>
             {p && p.name !== p.official_name ? <p className="text-sm text-muted-foreground">{p.official_name}</p> : null}
@@ -483,33 +483,37 @@ export function FtDetail({
       </div>
 
       {/* side column: the map card sits over #ft-map-slot */}
-      <aside className="hidden flex-col gap-4 lg:sticky lg:top-8 lg:flex lg:self-start">
-        <div id="ft-map-slot" style={{ height: MAP_CARD.h }} className="rounded-2xl bg-muted" aria-hidden="true" />
-        {photoFigure}
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-2xl bg-foreground/[0.04] p-4 text-sm">
-          <dt className="text-muted-foreground">Latest inspection</dt>
-          <dd>{p?.inspected}</dd>
-          <dt className="text-muted-foreground">Previous</dt>
-          <dd>{monthYear(v.prior_report?.inspection_date) || "None on file"}</dd>
-          <dt className="text-muted-foreground">Owner</dt>
-          <dd>{v.bridge.owner ?? "Not in the data"}</dd>
-          <dt className="text-muted-foreground">Funding</dt>
-          <dd>
-            <Badge variant={fundTone}>{p?.funding.label}</Badge>
-          </dd>
-        </dl>
-        {p?.funding.detail ? (
-          <p className="text-xs text-muted-foreground">
-            STIP project {p.funding.project_id}: {p.funding.detail}
-          </p>
-        ) : null}
-        {reportHref ? (
-          <Button asChild variant="outline">
-            <a href={reportHref} target="_blank" rel="noreferrer">
-              <FileTextIcon aria-hidden="true" /> Open the inspection report
-            </a>
-          </Button>
-        ) : null}
+      {/* side column: the map card sits over #ft-map-slot. The column is capped at the screen height (leaving
+          room for the chat button); whatever does not fit under the map scrolls inside it. */}
+      <aside className="hidden flex-col gap-4 xl:sticky xl:top-8 xl:flex xl:max-h-[calc(100svh-49px-8.5rem)] xl:self-start">
+        <div id="ft-map-slot" style={{ height: MAP_CARD.h }} className="shrink-0 rounded-2xl bg-muted" aria-hidden="true" />
+        <div className="-mr-2 flex min-h-0 flex-col gap-4 overflow-y-auto pr-2 [scrollbar-width:thin] [&>*]:shrink-0">
+          {photoFigure}
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-2xl bg-foreground/[0.04] p-4 text-sm">
+            <dt className="text-muted-foreground">Latest inspection</dt>
+            <dd>{p?.inspected}</dd>
+            <dt className="text-muted-foreground">Previous</dt>
+            <dd>{monthYear(v.prior_report?.inspection_date) || "None on file"}</dd>
+            <dt className="text-muted-foreground">Owner</dt>
+            <dd>{v.bridge.owner ?? "Not in the data"}</dd>
+            <dt className="text-muted-foreground">Funding</dt>
+            <dd>
+              <Badge variant={fundTone}>{p?.funding.label}</Badge>
+            </dd>
+          </dl>
+          {p?.funding.detail ? (
+            <p className="text-xs text-muted-foreground">
+              STIP project {p.funding.project_id}: {p.funding.detail}
+            </p>
+          ) : null}
+          {reportHref ? (
+            <Button asChild variant="outline">
+              <a href={reportHref} target="_blank" rel="noreferrer">
+                <FileTextIcon aria-hidden="true" /> Open the inspection report
+              </a>
+            </Button>
+          ) : null}
+        </div>
       </aside>
     </div>
   )

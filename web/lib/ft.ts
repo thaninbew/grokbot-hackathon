@@ -13,11 +13,11 @@ import type {
 import type { Flag } from "@/lib/bridges"
 
 export const ATTENTION: Record<Attention, { flag: Flag | "new"; label: string }> = {
-  POSSIBLE_CRITICAL: { flag: "critical", label: "Critical?" },
-  WORSENED: { flag: "watch", label: "Worse" },
-  NOT_DONE: { flag: "watch", label: "Not done" },
-  NEW: { flag: "new", label: "New" },
-  NONE: { flag: "cleared", label: "Clear" },
+  POSSIBLE_CRITICAL: { flag: "critical", label: "Urgent" },
+  WORSENED: { flag: "watch", label: "Getting worse" },
+  NOT_DONE: { flag: "watch", label: "Not fixed" },
+  NEW: { flag: "new", label: "To schedule" },
+  NONE: { flag: "cleared", label: "Minor only" },
 }
 
 export const STATUS: Record<FindingStatus, { label: string; tone: "critical" | "warning" | "success" | "outline" | "secondary" }> = {
@@ -45,6 +45,13 @@ export const DRAFT_KIND: Record<Draft["kind"], string> = {
   WORK_ORDER: "Work order",
 }
 
+export const DRAFT_ACTION: Record<Draft["kind"], string> = {
+  CRITICAL_DEFICIENCY_LOG: "Review critical log",
+  FHWA_STATUS_REPORT: "Review FHWA report",
+  FOLLOW_UP_NOTICE: "Review follow-up notice",
+  WORK_ORDER: "Review work order",
+}
+
 export async function loadDataset(): Promise<Dataset> {
   const res = await fetch("/data/dataset.json")
   if (!res.ok) throw new Error(`dataset.json: ${res.status}`)
@@ -70,10 +77,30 @@ export function sourceHref(s: SourceRef | null | undefined): string | null {
   return null
 }
 
+const FRIENDLY_FILES: Record<string, string> = {
+  "DERIVED_unit_costs.csv": "MassDOT bid prices",
+  "SIMULATED_work_orders.csv": "Work orders",
+  "DERIVED_rating_history.csv": "Federal bridge records",
+  "DERIVED_bridges.csv": "Federal bridge records",
+  "SIMULATED_crews_calendar.csv": "Crew calendar",
+}
+
+export const LABEL_TEXT: Record<SourceRef["label"], string> = {
+  REAL: "Public",
+  DERIVED: "Public",
+  SIMULATED: "Sample data",
+  COMPUTED: "Calculated",
+}
+
 export function sourceText(s: SourceRef): string {
-  const file = s.file.startsWith("http") ? (s.note ?? "Source") : s.file.split("/").pop()
-  const where = s.page ? ` p.${s.page}` : s.row_id ? ` · ${s.row_id}` : ""
-  return `${file}${where}`
+  if (s.file.startsWith("http")) return s.note?.includes("STIP") ? "State funding plan (STIP)" : (s.note ?? "Source")
+  const name = s.file.split("/").pop() ?? s.file
+  if (name.endsWith(".pdf")) {
+    const date = name.match(/(\d{4})-(\d{2})-\d{2}/)
+    const when = date ? ` (${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(date[2]) - 1]} ${date[1]})` : ""
+    return `Inspection report${when}${s.page ? `, page ${s.page}` : ""}`
+  }
+  return `${FRIENDLY_FILES[name] ?? name}${s.row_id ? `, ${s.row_id}` : ""}`
 }
 
 export function money(n: number | null | undefined): string {
@@ -120,4 +147,63 @@ export function logToCsv(log: LogEntry[]): string {
   const esc = (s: string) => `"${s.replaceAll('"', '""')}"`
   const rows = log.map((e) => [e.at, e.draft_id, e.bdept, e.title, e.action, e.body].map(esc).join(","))
   return ["at,draft_id,bridge,title,action,body", ...rows].join("\n")
+}
+
+// ---------------- plain-language layer (BridgeView.extra.plain, built by followthrough/plain.py) ----------------
+
+export type Tone = "critical" | "warning" | "outline" | "secondary" | "success"
+
+export type PlainProblem = {
+  finding_id: string
+  problem: string
+  why: string
+  tag: string
+  tone: Tone
+  minor: boolean
+  inspector_words: string | null
+  element: string | null
+  source: SourceRef | null
+}
+
+export type PlainStep = { when: string; text: string; why: string; draft_ids: string[] }
+
+export type PlainPlanRow = {
+  fix: string
+  work_type: string
+  who: string
+  when: string
+  cost: string
+  cost_detail: string
+  notes: string[]
+  finding_ids: string[]
+  tone: Tone
+  draft_ids: string[]
+}
+
+export type Plain = {
+  name: string
+  facts: string[]
+  inspected: string
+  headline: string
+  summary: string[]
+  problems: PlainProblem[]
+  steps: PlainStep[]
+  plan: PlainPlanRow[]
+  plan_total: { low: number; high: number; priced: number; of: number; text: string } | null
+  funding: { status: "in_plan" | "maybe" | "not_in_plan"; label: string; text: string; project_id: string | null; detail: string | null }
+  counts: { open: number; urgent: number; repeated: number; minor: number }
+}
+
+export type Photo = { src: string; kind: string; credit: string }
+
+export function plainOf(v: BridgeView): Plain | null {
+  return (v.extra?.plain as Plain | undefined) ?? null
+}
+
+export function photoOf(v: BridgeView): Photo | null {
+  return (v.extra?.photo as Photo | undefined) ?? null
+}
+
+export function nameOf(v: BridgeView): string {
+  return plainOf(v)?.name ?? v.bridge.facility_carried ?? v.bridge.bdept
 }

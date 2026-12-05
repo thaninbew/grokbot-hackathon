@@ -6,7 +6,9 @@ import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 
+import { Wordmark } from "@/components/app/ft-brand"
 import { AttentionDot } from "@/components/app/ft-bits"
+import { FtChat } from "@/components/app/ft-chat"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
 import { FtQueue, matchesFilter, type QueueFilter } from "@/components/app/ft-queue"
@@ -17,24 +19,62 @@ import { Map, MapControls, MapMarker, MarkerContent, MarkerTooltip, useMap } fro
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { BridgeView, Dataset, Draft } from "@/lib/contract"
-import { draftSources, findingIndex, loadDataset, logToCsv, useApprovals, type LogEntry } from "@/lib/ft"
+import { draftSources, findingIndex, loadDataset, logToCsv, nameOf, plainOf, useApprovals, type LogEntry } from "@/lib/ft"
+import { cn } from "@/lib/utils"
 
-function FlyTo({ lon, lat }: { lon?: number | null; lat?: number | null }) {
+const HOME: [number, number] = [-71.9, 42.38]
+
+// Search: every typed word must appear somewhere; filler words are ignored, and common nicknames work
+// ("pike bridge" finds the I-90 bridges, "b16061" finds B-16-061).
+const FILLER = new Set(["bridge", "bridges", "the", "over", "on", "in", "at", "of", "a"])
+const NICKNAMES: [RegExp, string][] = [
+  [/\bi-? ?90\b/i, "mass pike masspike turnpike interstate 90 i90"],
+  [/\bi-? ?93\b/i, "interstate 93 i93 expressway central artery"],
+  [/\bstorrow\b/i, "storrow drive"],
+  [/\bmbta|amtrak|railroad|red line|orange line\b/i, "train rail tracks t"],
+  [/\briver|brook|creek|channel\b/i, "water stream"],
+]
+
+function searchWords(q: string): string[] {
+  return q
+    .toLowerCase()
+    .split(/[\s,]+/)
+    .filter((w) => w && !FILLER.has(w))
+}
+
+const hayCache = new WeakMap<BridgeView, string>()
+function haystack(v: BridgeView): string {
+  let h = hayCache.get(v)
+  if (h) return h
+  const b = v.bridge
+  h = `${nameOf(v)} ${b.bdept} ${b.bdept.replaceAll("-", "")} ${b.facility_carried} ${b.feature_intersected} ${b.town}`
+  for (const [re, extra] of NICKNAMES) if (re.test(h)) h += ` ${extra}`
+  h = h.toLowerCase()
+  hayCache.set(v, h)
+  return h
+}
+const DETAIL_W = 460 // px, keep in sync with md:w-[460px] below
+
+function FlyTo({ view }: { view: BridgeView | undefined }) {
   const { map } = useMap()
+  const lon = view?.bridge.lon
+  const lat = view?.bridge.lat
   useEffect(() => {
-    if (map && lon != null && lat != null) map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 11), duration: 800 })
+    if (!map) return
+    const wide = window.matchMedia("(min-width: 768px)").matches
+    if (lon != null && lat != null)
+      map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 13), duration: 800, padding: { left: wide ? DETAIL_W : 0, top: 0, right: 0, bottom: 0 } })
+    else map.flyTo({ center: HOME, zoom: 7.6, duration: 800, padding: { left: 0, top: 0, right: 0, bottom: 0 } })
   }, [map, lon, lat])
   return null
 }
 
-function Stat({ n, label, tone }: { n: number | string | null | undefined; label: string; tone?: string }) {
-  return (
-    <div className="flex items-baseline gap-1.5 px-2">
-      <span className={`font-mono text-base font-semibold ${tone ?? ""}`}>{n ?? "—"}</span>
-      <span className="text-xs text-muted-foreground">{label}</span>
-    </div>
-  )
-}
+const LEGEND = [
+  { a: "POSSIBLE_CRITICAL", label: "Urgent" },
+  { a: "NOT_DONE", label: "Not fixed" },
+  { a: "NEW", label: "To schedule" },
+  { a: "NONE", label: "Minor only" },
+] as const
 
 export function FtScreen() {
   const { resolvedTheme } = useTheme()
@@ -45,32 +85,28 @@ export function FtScreen() {
   const [selected, setSelected] = useState<string | null>(null)
   const [draft, setDraft] = useState<Draft | null>(null)
   const [logOpen, setLogOpen] = useState(false)
+  const [chatOpen, setChatOpen] = useState(false)
   const { log, save, approved } = useApprovals()
 
   useEffect(() => {
     loadDataset()
-      .then((d) => {
-        setData(d)
-        const all = d.bridges ?? []
-        const demo = all.find((v) => v.bridge.bdept === "B-16-061") ?? all[0]
-        setSelected(demo?.bridge.structure_number ?? null)
-      })
+      .then(setData)
       .catch((e) => setError(String(e)))
   }, [])
 
+  const all = useMemo(() => data?.bridges ?? [], [data])
   const list = useMemo(() => {
-    const s = search.trim().toLowerCase()
-    return (data?.bridges ?? []).filter(
-      (v) =>
-        matchesFilter(v, filter) &&
-        (!s ||
-          `${v.bridge.bdept} ${v.bridge.facility_carried} ${v.bridge.feature_intersected} ${v.bridge.town}`
-            .toLowerCase()
-            .includes(s))
-    )
-  }, [data, filter, search])
-  const view: BridgeView | undefined = data?.bridges?.find((v) => v.bridge.structure_number === selected)
+    const words = searchWords(search)
+    return all.filter((v) => matchesFilter(v, filter) && (!words.length || words.every((w) => haystack(v).includes(w))))
+  }, [all, filter, search])
+  const view = all.find((v) => v.bridge.structure_number === selected)
+  const open = !!view
   const visible = new Set(list.map((v) => v.bridge.structure_number))
+
+  function select(sn: string | null) {
+    setSelected(sn)
+    document.getElementById("ft-detail-scroll")?.scrollTo({ top: 0 })
+  }
 
   function approve(d: Draft, body: string) {
     const entry: LogEntry = {
@@ -97,95 +133,123 @@ export function FtScreen() {
     const blob = new Blob([logToCsv(log)], { type: "text/csv" })
     const a = document.createElement("a")
     a.href = URL.createObjectURL(blob)
-    a.download = "follow-through-approvals.csv"
+    a.download = "hindsight-approvals.csv"
     a.click()
   }
 
-  const s = data?.summary
-
   return (
-    <div className="relative isolate flex min-h-svh flex-col gap-3 p-3 md:block md:h-svh md:overflow-hidden md:p-0">
-      <div className="relative h-72 overflow-hidden rounded-2xl border md:absolute md:inset-0 md:h-auto md:rounded-none md:border-0">
-        <Map center={[-71.9, 42.38]} zoom={7.6} theme={resolvedTheme === "dark" ? "dark" : "light"}>
-          {(data?.bridges ?? []).map((v) =>
+    <div className="flex h-svh flex-col md:flex-row">
+      {/* left: queue, shrinks to a rail when a bridge is open */}
+      <section
+        aria-label="Bridges"
+        className={cn(
+          "order-2 flex min-h-0 flex-1 flex-col border-r bg-background transition-[width] duration-200 ease-[var(--ease-standard)] md:order-1 md:flex-none",
+          open ? "md:w-[200px]" : "md:w-[360px]"
+        )}
+      >
+        <header className={cn("flex items-center gap-1 border-b py-2.5", open ? "px-2.5" : "px-4")}>
+          <Link href="/" aria-label="Hindsight home" className="flex min-w-0">
+            <Wordmark compact={open} />
+          </Link>
+          <div className="ml-auto flex items-center">
+            <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)} aria-label="Approvals" title="Approvals">
+              <HistoryIcon aria-hidden="true" />
+              {approved.size ? approved.size : null}
+            </Button>
+            {open ? null : <ThemeToggle />}
+          </div>
+        </header>
+
+        {error ? (
+          <Alert variant="destructive" className="m-4 w-auto">
+            <AlertTitle>No data yet</AlertTitle>
+            <AlertDescription>Run the pipeline build, then reload.</AlertDescription>
+          </Alert>
+        ) : !data ? (
+          <div className="flex flex-col gap-3 p-4">
+            <Skeleton className="h-7 w-40" />
+            <Skeleton className="h-16 w-full" />
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-12 w-full" />
+            ))}
+          </div>
+        ) : (
+          <FtQueue
+            all={all}
+            bridges={list}
+            summary={data.summary}
+            filter={filter}
+            onFilter={setFilter}
+            search={search}
+            onSearch={setSearch}
+            selected={selected}
+            onSelect={select}
+            compact={open}
+          />
+        )}
+      </section>
+
+      {/* right: map, with the detail panel sliding out over its left edge */}
+      <div className="relative order-1 h-52 shrink-0 overflow-hidden md:order-2 md:h-auto md:flex-1">
+        <Map center={HOME} zoom={7.6} theme={resolvedTheme === "dark" ? "dark" : "light"}>
+          {all.map((v) =>
             v.bridge.lon != null && v.bridge.lat != null ? (
               <MapMarker
                 key={v.bridge.structure_number}
                 longitude={v.bridge.lon}
                 latitude={v.bridge.lat}
-                onClick={() => setSelected(v.bridge.structure_number)}
+                onClick={() => select(v.bridge.structure_number)}
               >
-                <MarkerContent className={visible.has(v.bridge.structure_number) ? "" : "opacity-25"}>
+                <MarkerContent className={visible.has(v.bridge.structure_number) || open ? "" : "opacity-25"}>
                   <AttentionDot attention={v.attention ?? "NONE"} selected={v.bridge.structure_number === selected} />
                 </MarkerContent>
                 <MarkerTooltip>
-                  {v.bridge.bdept} · {v.bridge.facility_carried}
+                  <span className="font-medium">{nameOf(v)}</span>
+                  <br />
+                  <span className="text-muted-foreground">{plainOf(v)?.headline}</span>
                 </MarkerTooltip>
               </MapMarker>
             ) : null
           )}
-          <FlyTo lon={view?.bridge.lon} lat={view?.bridge.lat} />
-          <MapControls position="bottom-right" showZoom className="bottom-3 md:right-[27rem]" />
+          <FlyTo view={view} />
+          <MapControls position="top-right" showZoom />
         </Map>
-      </div>
 
-      {/* top bar: headline numbers (the third floating panel) */}
-      <header className="glass z-10 flex flex-wrap items-center gap-1 rounded-xl p-1.5 md:absolute md:top-3 md:right-[27rem] md:left-[372px]">
-        <Link href="/" className="px-2 text-sm font-semibold tracking-tight">
-          Follow-Through
-        </Link>
-        {s ? (
-          <>
-            <Stat n={s.possible_critical} label="critical?" tone="text-critical-fg" />
-            <Stat n={s.recommended_not_done} label="not done" tone="text-warning-fg" />
-            <Stat n={s.worsened} label="worse" />
-            <Stat n={`${s.poor_bridges_unfunded}/${s.poor_bridges_total}`} label="Poor, no STIP" />
-            <Stat n={s.reports_read} label="reports" />
-          </>
-        ) : (
-          <Skeleton className="h-6 w-72" />
-        )}
-        <div className="ml-auto flex items-center gap-1">
-          <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)}>
-            <HistoryIcon aria-hidden="true" /> Log {approved.size ? `(${approved.size})` : ""}
-          </Button>
-          <ThemeToggle />
-        </div>
-      </header>
-
-      {error ? (
-        <Alert variant="destructive" className="z-10 md:absolute md:top-20 md:left-3 md:w-[348px]">
-          <AlertTitle>No dataset</AlertTitle>
-          <AlertDescription>Run the pipeline build, then reload.</AlertDescription>
-        </Alert>
-      ) : !data ? (
-        <div className="glass z-10 flex flex-col gap-2 rounded-2xl p-4 md:absolute md:top-3 md:bottom-3 md:left-3 md:w-[348px]">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-10 w-full" />
+        <div className="glass absolute right-14 top-3 z-10 hidden items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium lg:flex">
+          {LEGEND.map((l) => (
+            <span key={l.a} className="flex items-center gap-1.5">
+              <AttentionDot attention={l.a} />
+              {l.label}
+            </span>
           ))}
         </div>
-      ) : (
-        <FtQueue
-          bridges={list}
-          filter={filter}
-          onFilter={setFilter}
-          search={search}
-          onSearch={setSearch}
-          selected={selected}
-          onSelect={setSelected}
-          className="h-96 md:absolute md:top-3 md:bottom-3 md:left-3 md:h-auto md:w-[348px]"
-        />
-      )}
 
-      {view ? (
-        <FtDetail
-          key={view.bridge.structure_number}
-          view={view}
-          approved={approved}
-          onOpenDraft={setDraft}
-          className="min-h-[36rem] md:absolute md:top-3 md:right-3 md:bottom-3 md:min-h-0 md:w-[25.5rem]"
-        />
+        {/* detail panel (desktop) */}
+        <aside
+          aria-label="Bridge details"
+          aria-hidden={!open}
+          className={cn(
+            "absolute inset-y-0 left-0 z-20 hidden w-[460px] flex-col border-r bg-background shadow-2xl transition-transform duration-200 ease-[var(--ease-standard)] md:flex",
+            open ? "translate-x-0" : "pointer-events-none -translate-x-full"
+          )}
+        >
+          {view ? <FtDetail key={view.bridge.structure_number} view={view} approved={approved} onOpenDraft={setDraft} onClose={() => select(null)} /> : null}
+        </aside>
+
+        <div className="absolute right-3 bottom-3 z-30 hidden md:block">
+          <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} />
+        </div>
+      </div>
+
+      {/* detail (phones): full-screen overlay */}
+      {open && view ? (
+        <div className="fixed inset-0 z-40 flex flex-col bg-background md:hidden">
+          <FtDetail key={`m-${view.bridge.structure_number}`} view={view} approved={approved} onOpenDraft={setDraft} onClose={() => select(null)} />
+        </div>
       ) : null}
+      <div className="fixed right-3 bottom-3 z-50 md:hidden">
+        <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} />
+      </div>
 
       <FtDraftSheet
         draft={draft}
@@ -196,10 +260,10 @@ export function FtScreen() {
       />
 
       <Sheet open={logOpen} onOpenChange={setLogOpen}>
-        <SheetContent className="flex w-full flex-col sm:max-w-md">
+        <SheetContent className="flex flex-col data-[side=right]:w-full data-[side=right]:sm:max-w-md">
           <SheetHeader>
             <SheetTitle>Approvals</SheetTitle>
-            <SheetDescription>Stored in this browser. Nothing is sent.</SheetDescription>
+            <SheetDescription>Saved in this browser. Nothing is sent.</SheetDescription>
           </SheetHeader>
           <div className="min-h-0 flex-1 overflow-y-auto px-4">
             {log.length === 0 ? (

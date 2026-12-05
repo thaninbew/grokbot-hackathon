@@ -56,6 +56,23 @@ dump_json(ds, "data/processed/dataset.json")
 - `Severity` and `Urgency` follow the report legend. Each has a `.rank` for comparisons.
 - `FlagCode`, `DraftKind`, `DraftStatus`, `ReviewAction`, `FundingMatchType`, `SourceLabel`, `Condition`, `InspectionType`, `ParseMethod`.
 
+### Changes in 0.2.0
+
+- New `FlagCode.URGENCY_SEVERITY_MISMATCH`: a finding coded Minor or Moderate but Immediate. It no longer counts as possibly critical; it is flagged for a check instead.
+
+### Fields kept in `BridgeView.extra`
+
+- `extra.plain` (built by `followthrough/plain.py`): the general-audience layer the `/bridges` screen shows first. It holds:
+  - `name`, `facts`, `inspected`, `headline` and `summary[]`;
+  - `stats[]` (`icon`, `value`, `label`, `tone`), `no_follow_through_since` and `unfixed_count`;
+  - `problems[]`: `problem`, `why`, `tag`, `tone`, `minor`, `inspector_words`, `source`, `status`, `first_reported`, `waiting`, `fixed_since_first`, `repair_after_inspection`, `last_work`, `pending[]`, `history`, `timeline[]`;
+  - `steps[]`: `when`, `text`, `why`, `draft_ids`;
+  - `plan[]`: `fix`, `who`, `when`, `cost`, `cost_detail`, `notes`, `draft_ids`;
+  - `plan_total`, `funding` and `counts`.
+
+  The TypeScript shape is `Plain` in `web/lib/ft.ts`.
+- `extra.photo`: `{src, kind: "satellite", credit}`, where `src` is `/photos/<BDEPT>_<BIN>.jpg` (from `followthrough/photos.py`).
+
 ## Rules while we both work on it
 
 1. **Only add, never break.** New fields get a default (`None` or an empty list). Do not rename or delete a field without telling your partner first.

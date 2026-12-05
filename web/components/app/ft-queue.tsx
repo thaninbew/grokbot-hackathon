@@ -2,118 +2,186 @@
 
 import { SearchIcon } from "lucide-react"
 
-import { AttentionBadge } from "@/components/app/ft-bits"
+import { AttentionBadge, AttentionDot } from "@/components/app/ft-bits"
+import { LabelsHelp } from "@/components/app/ft-brand"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
-import { ScrollArea } from "@/components/ui/scroll-area"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import type { BridgeView } from "@/lib/contract"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import type { BridgeView, DashboardSummary } from "@/lib/contract"
+import { nameOf, photoOf, plainOf } from "@/lib/ft"
 import { cn } from "@/lib/utils"
 
-export type QueueFilter = "all" | "critical" | "repeated" | "new"
+export type QueueFilter = "all" | "urgent" | "unfixed" | "other"
 
 export function matchesFilter(v: BridgeView, f: QueueFilter): boolean {
   if (f === "all") return true
-  if (f === "critical") return v.attention === "POSSIBLE_CRITICAL"
-  if (f === "repeated") return v.attention === "WORSENED" || v.attention === "NOT_DONE"
+  if (f === "urgent") return v.attention === "POSSIBLE_CRITICAL"
+  if (f === "unfixed") return v.attention === "WORSENED" || v.attention === "NOT_DONE"
   return v.attention === "NEW" || v.attention === "NONE"
 }
 
-function repeatedCount(v: BridgeView): number {
-  const c = v.status_counts ?? {}
-  return (c.REPEATED_NOT_DONE ?? 0) + (c.WORSENED ?? 0) + (c.REPEATED_WORK_LOGGED ?? 0)
+function Figure({ n, label, className }: { n: React.ReactNode; label: string; className?: string }) {
+  return (
+    <div className="flex flex-col">
+      <span className={cn("text-2xl font-bold tracking-tight tabular-nums", className)}>{n}</span>
+      <span className="text-[0.6875rem] leading-tight text-muted-foreground">{label}</span>
+    </div>
+  )
+}
+
+function Thumb({ v, className }: { v: BridgeView; className?: string }) {
+  const photo = photoOf(v)
+  return photo ? (
+    // eslint-disable-next-line @next/next/no-img-element -- small static local file
+    <img src={photo.src} alt="" width={64} height={44} className={cn("shrink-0 rounded-lg object-cover", className)} />
+  ) : (
+    <span className={cn("shrink-0 rounded-lg bg-muted", className)} />
+  )
 }
 
 export function FtQueue({
+  all,
   bridges,
+  summary,
   filter,
   onFilter,
   search,
   onSearch,
   selected,
   onSelect,
-  className,
+  compact,
 }: {
+  all: BridgeView[]
   bridges: BridgeView[]
+  summary: DashboardSummary
   filter: QueueFilter
   onFilter: (f: QueueFilter) => void
   search: string
   onSearch: (s: string) => void
   selected: string | null
   onSelect: (sn: string) => void
-  className?: string
+  compact: boolean
 }) {
+  const urgent = all.filter((v) => v.attention === "POSSIBLE_CRITICAL").length
+  const unfixed = all.filter((v) => v.attention === "WORSENED" || v.attention === "NOT_DONE").length
+
   return (
-    <aside aria-label="Queue" className={cn("glass z-10 flex min-h-0 flex-col rounded-2xl", className)}>
-      <div className="flex flex-col gap-3 p-4 pb-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Queue</h2>
+    <div className="flex min-h-0 flex-1 flex-col">
+      {compact ? (
+        <div className="flex items-center justify-between px-3 pt-3 pb-2">
+          <span className="text-xs font-semibold text-muted-foreground uppercase">Bridges</span>
           <span className="font-mono text-xs text-muted-foreground">{bridges.length}</span>
         </div>
-        <InputGroup className="bg-background/60">
-          <InputGroupAddon>
-            <SearchIcon aria-hidden="true" />
-          </InputGroupAddon>
-          <InputGroupInput
-            value={search}
-            onChange={(e) => onSearch(e.target.value)}
-            placeholder="Bridge, town, route"
-            aria-label="Filter bridges"
-          />
-        </InputGroup>
-        <ToggleGroup
-          type="single"
-          size="sm"
-          variant="outline"
-          value={filter}
-          onValueChange={(v) => v && onFilter(v as QueueFilter)}
-          aria-label="Filter"
-          className="w-full"
-        >
-          <ToggleGroupItem value="all" className="flex-1">All</ToggleGroupItem>
-          <ToggleGroupItem value="critical" className="flex-1">Critical</ToggleGroupItem>
-          <ToggleGroupItem value="repeated" className="flex-1">Repeated</ToggleGroupItem>
-          <ToggleGroupItem value="new" className="flex-1">Other</ToggleGroupItem>
-        </ToggleGroup>
-      </div>
-      <ScrollArea className="min-h-0 flex-1">
+      ) : (
+        <div className="flex flex-col gap-3 px-4 pt-4 pb-2">
+          <div className="flex items-end justify-between gap-2">
+            <h1 className="text-lg font-semibold tracking-tight">Bridges to review</h1>
+            <LabelsHelp className="-mr-2" />
+          </div>
+          <div className="grid grid-cols-3 gap-2 rounded-xl bg-foreground/[0.04] p-3">
+            <Figure n={urgent} label="need a call today" className="text-critical-fg" />
+            <Figure n={unfixed} label="have old problems unfixed" className="text-warning-fg" />
+            <Figure n={`${summary.poor_bridges_unfunded}/${summary.poor_bridges_total}`} label="poor bridges, no funding" />
+          </div>
+          <InputGroup>
+            <InputGroupAddon>
+              <SearchIcon aria-hidden="true" />
+            </InputGroupAddon>
+            <InputGroupInput
+              value={search}
+              onChange={(e) => onSearch(e.target.value)}
+              placeholder="Street, town or bridge number"
+              aria-label="Search bridges"
+            />
+          </InputGroup>
+          <ToggleGroup
+            type="single"
+            size="sm"
+            variant="outline"
+            value={filter}
+            onValueChange={(v) => v && onFilter(v as QueueFilter)}
+            aria-label="Show"
+            className="w-full"
+          >
+            <ToggleGroupItem value="all" className="flex-1">All</ToggleGroupItem>
+            <ToggleGroupItem value="urgent" className="flex-1">Urgent</ToggleGroupItem>
+            <ToggleGroupItem value="unfixed" className="flex-1">Not fixed</ToggleGroupItem>
+            <ToggleGroupItem value="other" className="flex-1">Other</ToggleGroupItem>
+          </ToggleGroup>
+        </div>
+      )}
+
+      <div className="min-h-0 flex-1 overflow-y-auto">
         {bridges.length === 0 ? (
-          <p className="px-4 py-6 text-center text-sm text-muted-foreground">No bridges match.</p>
+          <div className="flex flex-col items-center gap-2 px-4 py-10 text-center">
+            <p className="text-sm text-muted-foreground">No bridges match.</p>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                onSearch("")
+                onFilter("all")
+              }}
+            >
+              Show all
+            </Button>
+          </div>
         ) : (
-          <ul role="listbox" aria-label="Bridges" className="flex flex-col gap-0.5 px-2 pb-2">
-            {bridges.map((v, i) => {
-              const b = v.bridge
-              const rep = repeatedCount(v)
+          <ul aria-label="Bridges" className={cn("flex flex-col pb-4", compact ? "gap-0.5 px-1.5" : "px-2")}>
+            {bridges.map((v) => {
+              const sn = v.bridge.structure_number
+              const isSel = sn === selected
+              if (compact) {
+                return (
+                  <li key={sn}>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          onClick={() => onSelect(sn)}
+                          aria-current={isSel}
+                          className={cn(
+                            "h-auto w-full items-center justify-start gap-2 rounded-lg px-1.5 py-1.5 text-left font-normal whitespace-normal",
+                            isSel && "bg-foreground/[0.08]"
+                          )}
+                        >
+                          <span className="relative">
+                            <Thumb v={v} className="h-9 w-12" />
+                            <span className="absolute -top-1 -right-1">
+                              <AttentionDot attention={v.attention ?? "NONE"} />
+                            </span>
+                          </span>
+                          <span className="line-clamp-2 min-w-0 flex-1 text-xs leading-tight font-medium">{nameOf(v)}</span>
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent side="right">{plainOf(v)?.headline}</TooltipContent>
+                    </Tooltip>
+                  </li>
+                )
+              }
               return (
-                <li key={b.structure_number} role="option" aria-selected={b.structure_number === selected}>
+                <li key={sn}>
                   <Button
                     variant="ghost"
-                    onClick={() => onSelect(b.structure_number)}
-                    className={cn(
-                      "h-auto w-full items-start justify-start gap-3 rounded-xl px-2.5 py-2 text-left font-normal",
-                      b.structure_number === selected && "bg-foreground/[0.06]"
-                    )}
+                    onClick={() => onSelect(sn)}
+                    className="h-auto w-full items-center justify-start gap-3 rounded-xl px-2 py-2 text-left font-normal whitespace-normal"
                   >
-                    <span className="w-5 pt-px font-mono text-xs text-muted-foreground">{i + 1}</span>
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate text-[0.8125rem] font-semibold">{b.facility_carried}</span>
-                      <span className="truncate text-xs text-muted-foreground">
-                        <span className="font-mono">{b.bdept}</span> · {b.town}
+                    <Thumb v={v} className="h-11 w-16" />
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="truncate text-[0.8125rem] font-semibold">{nameOf(v)}</span>
+                      <span className="line-clamp-1 text-xs text-muted-foreground">
+                        {v.bridge.town} · {plainOf(v)?.headline}
                       </span>
                     </span>
-                    <span className="flex flex-col items-end gap-1">
-                      <AttentionBadge attention={v.attention ?? "NONE"} />
-                      {rep > 0 ? (
-                        <span className="font-mono text-xs text-muted-foreground">{rep} repeated</span>
-                      ) : null}
-                    </span>
+                    <AttentionBadge attention={v.attention ?? "NONE"} className="shrink-0" />
                   </Button>
                 </li>
               )
             })}
           </ul>
         )}
-      </ScrollArea>
-    </aside>
+      </div>
+    </div>
   )
 }

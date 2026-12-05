@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Hindsight</title>
+  <rect width="64" height="64" rx="15" fill="#18181B"/>
+  <!-- bridge arch that doubles as an upper eyelid -->
+  <path d="M10 37 C 18 17, 46 17, 54 37" stroke="#FAFAFA" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- deck -->
+  <path d="M7 37 H57" stroke="#FAFAFA" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- reflection in the water: the lower eyelid, looking back -->
+  <path d="M17 45 C 24 51, 40 51, 47 45" stroke="#FAFAFA" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <!-- pupil -->
+  <circle cx="32" cy="29.5" r="7" fill="#FAFAFA"/>
+  <circle cx="34" cy="28" r="2.8" fill="#18181B"/>
+</svg>

@@ -1,4 +1,4 @@
-"""Download the inputs: a sparse clone of the organizer data and the STIP workbook.
+"""Download the inputs: a sparse clone of the organizer data, the STIP workbook and bridge photos.
 
     python -m followthrough fetch
 """
@@ -44,6 +44,8 @@ def fetch_stip() -> None:
 def main() -> None:
     fetch_org_data()
     fetch_stip()
+    from followthrough.photos import main as fetch_photos
+    fetch_photos()
 
 
 if __name__ == "__main__":

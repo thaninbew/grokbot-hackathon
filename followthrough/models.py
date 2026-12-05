@@ -32,7 +32,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Type, TypeVar, Union, get_args, get_origin, get_type_hints
 
-CONTRACT_VERSION = "0.1.0"
+CONTRACT_VERSION = "0.2.0"
 
 
 # ---------------------------------------------------------------------------
@@ -146,6 +146,7 @@ class FlagCode(str, Enum):
     NEEDS_OCR = "NEEDS_OCR"
     PARSE_INCOMPLETE = "PARSE_INCOMPLETE"
     NO_RULE_FOR_FINDING = "NO_RULE_FOR_FINDING"
+    URGENCY_SEVERITY_MISMATCH = "URGENCY_SEVERITY_MISMATCH"  # e.g. a Minor finding coded Immediate (0.2.0)
 
 
 class DraftKind(str, Enum):

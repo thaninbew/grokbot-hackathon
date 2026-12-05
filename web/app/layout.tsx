@@ -6,8 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Bridge Triage",
-  description: "Inspection triage for Massachusetts bridges",
+  title: "Hindsight",
+  description: "Every bridge inspection recommendation, tracked until it is fixed.",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

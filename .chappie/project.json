@@ -3,15 +3,34 @@
   "previewProfiles": {
     "web": {
       "workingDirectory": "web",
-      "setupCommand": ["pnpm", "install", "--frozen-lockfile"],
-      "startCommand": ["sh", "-c", "pnpm build && exec pnpm start -H 127.0.0.1 -p \"$1\"", "sh", "{port}"],
-      "healthCheck": {"path": "/design", "expectedStatus": 200, "timeoutSeconds": 240},
+      "setupCommand": [
+        "sh",
+        "-c",
+        "pnpm install --frozen-lockfile && pnpm build"
+      ],
+      "startCommand": [
+        "pnpm",
+        "start",
+        "-H",
+        "127.0.0.1",
+        "-p",
+        "{port}"
+      ],
+      "healthCheck": {
+        "path": "/design",
+        "expectedStatus": 200,
+        "timeoutSeconds": 60
+      },
       "openPath": "/design",
       "exposure": {
         "provider": "tailscale",
         "pathNamespace": "previews",
         "basePathEnvironment": "PUBLIC_BASE_PATH",
-        "identityPolicy": {"trustedUsers": ["thaninbew@github"]}
+        "identityPolicy": {
+          "trustedUsers": [
+            "thaninbew@github"
+          ]
+        }
       }
     }
   }

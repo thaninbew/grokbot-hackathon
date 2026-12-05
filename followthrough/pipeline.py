@@ -9,9 +9,13 @@ from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
 from followthrough import CONTRACT_VERSION
+from followthrough import priority
+from followthrough.audit import build_log, load_ledger, write_log
 from followthrough.compare import classify, compare_bridge, counts
 from followthrough.config import CURRENT_DIR, PRIOR_DIR, PROCESSED, SCANNED_DIR, WEB_PUBLIC, today
 from followthrough.drafts import OPEN_STATUSES, attention_for, build_drafts, next_steps_for
+from followthrough.explain import explain_views
+from followthrough.hindsight import hindsight_views
 from followthrough.flags import flags_for, history_for_report
 from followthrough.integrations import CrewPlanner, funding_for, index_stip, price_for
 from followthrough.load import (
@@ -22,6 +26,9 @@ from followthrough.models import (
     FundingMatchType, Report, dump_json, rating_int,
 )
 from followthrough.parse_report import parse_report
+from followthrough.names import load_names
+from followthrough.photos import photo_info
+from followthrough.plain import build_plain, load_plain
 
 
 def _key(report: Report, bridges: dict) -> Optional[str]:
@@ -42,6 +49,9 @@ def build() -> Dataset:
     stip_idx = index_stip(stip)
     now_day = today()
     planner = CrewPlanner(crews, work_orders, rules, now_day)
+    plain_cfg = load_plain()
+    osm_names = load_names()
+    records_start = min(w.date_opened for w in work_orders if w.date_opened)
 
     current_reports = [parse_report(p) for p in sorted(CURRENT_DIR.glob("*.pdf"))]
     prior_reports = [parse_report(p) for p in sorted(PRIOR_DIR.glob("*.pdf"))]
@@ -101,7 +111,13 @@ def build() -> Dataset:
             next_steps=steps, drafts=drafts, status_counts=counts(comparisons), attention=attention,
             sort_key=[attention.order, -max_urg, -(bridge.adt or 0)],
         ))
-    views.sort(key=lambda v: v.sort_key)
+        views[-1].extra["plain"] = build_plain(views[-1], findings, work_types, plain_cfg, now_day, rules, records_start, osm_names.get(bridge.bdept))
+        photo = photo_info(f"{bridge.bdept}_{bridge.bin}")
+        if photo:
+            views[-1].extra["photo"] = photo
+    priority.apply(views, now_day)  # tiers + score; re-sorts views (skills/bridge-priority/SKILL.md)
+    explain_views(views)
+    hindsight_views(views)
 
     # summary
     check = ExtractionCheck()
@@ -138,12 +154,16 @@ def build() -> Dataset:
                "status_totals": counts(all_cmp),
                "funding_totals": {t.value: sum(1 for v in views if v.funding and v.funding.match_type == t) for t in FundingMatchType}},
     )
+    summary.extra["nbi_watchlist"] = priority.watchlist(views)  # serious NBI records with no report on file
     return Dataset(summary=summary, bridges=views)
 
 
 def write(ds: Dataset) -> None:
     dump_json(ds, PROCESSED / "dataset.json")
     dump_json(ds, WEB_PUBLIC / "data" / "dataset.json")
+    write_log(build_log(list(load_ledger().values()),
+                        notes=["One record per LLM call, from data/audit/llm_calls.jsonl. Decisions on drafts are "
+                               "recorded in the browser approvals log."]))
     dest = WEB_PUBLIC / "reports"
     dest.mkdir(parents=True, exist_ok=True)
     for src_dir in (CURRENT_DIR, PRIOR_DIR):

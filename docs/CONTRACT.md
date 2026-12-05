@@ -56,6 +56,23 @@ dump_json(ds, "data/processed/dataset.json")
 - `Severity` and `Urgency` follow the report legend. Each has a `.rank` for comparisons.
 - `FlagCode`, `DraftKind`, `DraftStatus`, `ReviewAction`, `FundingMatchType`, `SourceLabel`, `Condition`, `InspectionType`, `ParseMethod`.
 
+### Changes in 0.2.0
+
+- New `FlagCode.URGENCY_SEVERITY_MISMATCH`: a finding coded Minor or Moderate but Immediate. It no longer counts as possibly critical; it is flagged for a check instead.
+
+### Fields kept in `BridgeView.extra`
+
+- `extra.plain` (built by `followthrough/plain.py`): the general-audience layer the `/bridges` screen shows first. It holds:
+  - `name`, `facts`, `inspected`, `headline` and `summary[]`;
+  - `stats[]` (`icon`, `value`, `label`, `tone`), `no_follow_through_since` and `unfixed_count`;
+  - `problems[]`: `problem`, `why`, `tag`, `tone`, `minor`, `inspector_words`, `source`, `status`, `first_reported`, `waiting`, `fixed_since_first`, `repair_after_inspection`, `last_work`, `pending[]`, `history`, `timeline[]`;
+  - `steps[]`: `when`, `text`, `why`, `draft_ids`;
+  - `plan[]`: `fix`, `who`, `when`, `cost`, `cost_detail`, `notes`, `draft_ids`;
+  - `plan_total`, `funding` and `counts`.
+
+  The TypeScript shape is `Plain` in `web/lib/ft.ts`.
+- `extra.photo`: `{src, kind: "satellite", credit}`, where `src` is `/photos/<BDEPT>_<BIN>.jpg` (from `followthrough/photos.py`).
+
 ## Rules while we both work on it
 
 1. **Only add, never break.** New fields get a default (`None` or an empty list). Do not rename or delete a field without telling your partner first.
@@ -92,3 +109,7 @@ What the fixture contains, all checked against the files:
 - **Prices:** railing comes to about $22,000 to $26,000 at the guardrail TL-3 unit price. Steel is about $40 to $69 per pound, with no total because the report counts members, not pounds.
 - **Crews:** state crews cannot do steel work, and the contractor is booked through 2027-02-28.
 - **Extraction check:** all 6 of the report ratings match the NBI history.
+
+## LLM-written fields
+
+Any field Claude writes goes through `followthrough.llm.ask_claude` and sets `written_by` / `created_by` to `llm:<model>` (for example `llm:claude-haiku-5-5`). When it returns `None`, keep the template text or leave the value `None`.

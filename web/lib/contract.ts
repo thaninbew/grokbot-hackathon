@@ -1,6 +1,6 @@
 // AUTO-GENERATED from followthrough/models.py by `python -m followthrough.contract_export`.
 // Do not edit by hand. Change models.py and re-run the export.
-export const CONTRACT_VERSION = "0.1.0";
+export const CONTRACT_VERSION = "0.3.0";
 
 export type SourceLabel = "REAL" | "DERIVED" | "SIMULATED" | "COMPUTED";
 
@@ -20,13 +20,15 @@ export type Attention = "POSSIBLE_CRITICAL" | "WORSENED" | "NOT_DONE" | "NEW" | 
 
 export type FundingMatchType = "NAMED" | "POSSIBLY_RELATED" | "NONE";
 
-export type FlagCode = "POSSIBLE_CRITICAL_FINDING" | "RATING_FINDING_MISMATCH" | "CRITICAL_NOT_IMMEDIATE" | "INSPECTOR_NOTED_INCONSISTENCY" | "WORK_DONE_PROBLEM_PERSISTS" | "EXTRACTED_RATING_DIFFERS_FROM_NBI" | "NEEDS_OCR" | "PARSE_INCOMPLETE" | "NO_RULE_FOR_FINDING";
+export type FlagCode = "POSSIBLE_CRITICAL_FINDING" | "RATING_FINDING_MISMATCH" | "CRITICAL_NOT_IMMEDIATE" | "INSPECTOR_NOTED_INCONSISTENCY" | "WORK_DONE_PROBLEM_PERSISTS" | "EXTRACTED_RATING_DIFFERS_FROM_NBI" | "NEEDS_OCR" | "PARSE_INCOMPLETE" | "NO_RULE_FOR_FINDING" | "URGENCY_SEVERITY_MISMATCH";
 
 export type DraftKind = "WORK_ORDER" | "CRITICAL_DEFICIENCY_LOG" | "FHWA_STATUS_REPORT" | "FOLLOW_UP_NOTICE";
 
 export type DraftStatus = "DRAFT" | "APPROVED_NOT_SENT" | "REJECTED";
 
 export type ReviewAction = "APPROVE" | "EDIT" | "REJECT";
+
+export type LlmDecision = "PENDING" | "APPROVED" | "EDITED" | "REJECTED";
 
 export interface SourceRef {
   label: SourceLabel;
@@ -239,6 +241,8 @@ export interface Flag {
   plain_text: string;
   finding_id?: string | null;
   evidence?: Array<SourceRef>;
+  explanation?: string | null;
+  audit_record_id?: string | null;
   extra?: Record<string, unknown>;
 }
 
@@ -250,6 +254,7 @@ export interface NextStep {
   draft_ids?: Array<string>;
   evidence?: Array<SourceRef>;
   written_by?: string;
+  audit_record_id?: string | null;
   extra?: Record<string, unknown>;
 }
 
@@ -264,6 +269,7 @@ export interface Draft {
   status?: DraftStatus;
   created_by?: string;
   created_at?: string | null;
+  audit_record_id?: string | null;
   extra?: Record<string, unknown>;
 }
 
@@ -275,6 +281,58 @@ export interface ApprovalLogEntry {
   action: ReviewAction;
   note?: string | null;
   draft_hash?: string | null;
+  extra?: Record<string, unknown>;
+}
+
+export interface LlmUsage {
+  input_tokens?: number | null;
+  output_tokens?: number | null;
+  thinking_tokens?: number | null;
+  cache_read_tokens?: number | null;
+}
+
+export interface LlmHumanDecision {
+  decision?: LlmDecision;
+  by?: string | null;
+  at?: string | null;
+  note?: string | null;
+}
+
+export interface LlmAuditRecord {
+  record_id: string;
+  created_at: string;
+  provider: string;
+  model: string;
+  purpose: string;
+  effort?: string | null;
+  structure_numbers?: Array<string>;
+  bdepts?: Array<string>;
+  finding_ids?: Array<string>;
+  draft_ids?: Array<string>;
+  target?: string | null;
+  system_prompt?: string | null;
+  user_prompt?: string | null;
+  prompt_sha256?: string | null;
+  prompt_chars?: number | null;
+  prompt_truncated?: boolean;
+  sources?: Array<SourceRef>;
+  output_text?: string | null;
+  output_json?: Record<string, unknown> | null;
+  usage?: LlmUsage;
+  cost_usd?: number | null;
+  latency_ms?: number | null;
+  cache_hit?: boolean;
+  error?: string | null;
+  decision?: LlmHumanDecision;
+  is_sample?: boolean;
+  extra?: Record<string, unknown>;
+}
+
+export interface LlmAuditLog {
+  generated_at: string;
+  contract_version?: string;
+  records?: Array<LlmAuditRecord>;
+  notes?: Array<string>;
   extra?: Record<string, unknown>;
 }
 

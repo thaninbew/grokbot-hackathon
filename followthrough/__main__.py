@@ -1,4 +1,4 @@
-"""CLI: python -m followthrough [fetch|build|check|spans|all]"""
+"""CLI: python -m followthrough [fetch|photos|names|build|check|spans|all]"""
 
 from __future__ import annotations
 
@@ -29,6 +29,12 @@ def main(argv=None) -> None:
     if cmd in ("fetch", "all"):
         from followthrough.fetch import main as fetch
         fetch()
+    if cmd == "names":
+        from followthrough.names import main as names
+        names()
+    if cmd == "photos":
+        from followthrough.photos import main as photos
+        photos()
     if cmd in ("build", "all"):
         from followthrough.pipeline import build, write
         write(build())

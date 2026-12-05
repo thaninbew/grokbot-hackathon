@@ -17,6 +17,14 @@ const eslintConfig = defineConfig([
           selector: `JSXOpeningElement[name.name='${tag}']`,
           message: `Use the shadcn component from components/ui instead of a raw <${tag}> (DESIGN_RULES.md rule 4).`,
         })),
+        {
+          selector: "CallExpression[callee.name='fetch'] > Literal.arguments[value=/^\\//]",
+          message: "Wrap root paths in withBasePath() from @/lib/utils so they work under a basePath.",
+        },
+        {
+          selector: "JSXAttribute[name.name=/^(src|href)$/] > Literal[value=/^\\/[^/]+\\.[a-z0-9]+/]",
+          message: "Wrap root file paths in withBasePath() from @/lib/utils so they work under a basePath.",
+        },
       ],
     },
   },

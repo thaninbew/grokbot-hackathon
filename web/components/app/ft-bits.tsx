@@ -3,7 +3,7 @@ import { CircleCheckIcon, CircleDotIcon, EyeIcon, FileTextIcon, LinkIcon, Triang
 import { Badge } from "@/components/ui/badge"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { Attention, FindingStatus, SourceRef } from "@/lib/contract"
-import { ATTENTION, STATUS, sourceHref, sourceText } from "@/lib/ft"
+import { ATTENTION, LABEL_TEXT, STATUS, sourceHref, sourceText } from "@/lib/ft"
 import { cn } from "@/lib/utils"
 
 const ATT_STYLE = {
@@ -21,6 +21,22 @@ export function AttentionBadge({ attention, className }: { attention: Attention;
       <Icon data-icon="inline-start" aria-hidden="true" />
       {a.label}
     </Badge>
+  )
+}
+
+const TIER_VARIANT = { P0: "critical", P1: "warning", P2: "outline", P3: "secondary" } as const
+
+// Priority tier from followthrough/priority.py (extra.priority). Tooltip shows the rule that fired.
+export function TierChip({ priority }: { priority?: { tier?: string; reason?: string } | null }) {
+  const t = priority?.tier as keyof typeof TIER_VARIANT | undefined
+  if (!t || !(t in TIER_VARIANT)) return null
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Badge variant={TIER_VARIANT[t]} className="font-mono">{t}</Badge>
+      </TooltipTrigger>
+      <TooltipContent>{priority?.reason ? `${t} because ${priority.reason}` : t}</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -52,7 +68,7 @@ export function SourceLink({ source, className }: { source: SourceRef; className
     <span className={cn("inline-flex max-w-full min-w-0 items-center gap-1 text-xs text-muted-foreground", className)}>
       {href?.startsWith("http") ? <LinkIcon className="size-3" aria-hidden="true" /> : <FileTextIcon className="size-3" aria-hidden="true" />}
       <span className="min-w-0 truncate underline-offset-2 hover:underline">{text}</span>
-      <span className="shrink-0 rounded bg-muted px-1 font-mono text-[0.625rem] uppercase">{source.label}</span>
+      <span className="shrink-0 rounded bg-muted px-1 text-2xs">{LABEL_TEXT[source.label]}</span>
     </span>
   )
   return (

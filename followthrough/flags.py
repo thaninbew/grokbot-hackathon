@@ -29,7 +29,14 @@ def history_for_report(points: List[RatingHistoryPoint], inspection_date: Option
 
 def is_possible_critical(f: Finding) -> bool:
     text = (f.description or "").lower()
-    return f.severity == Severity.CRITICAL or f.urgency == Urgency.IMMEDIATE or any(w in text for w in CRITICAL_WORDS)
+    if f.severity == Severity.CRITICAL or any(w in text for w in CRITICAL_WORDS):
+        return True
+    # Immediate urgency counts unless the severity says Minor/Moderate; that combination is flagged instead.
+    return f.urgency == Urgency.IMMEDIATE and not is_urgency_mismatch(f)
+
+
+def is_urgency_mismatch(f: Finding) -> bool:
+    return f.urgency == Urgency.IMMEDIATE and f.severity in (Severity.MINOR, Severity.MODERATE)
 
 
 def _short(f: Finding, n: int = 70) -> str:
@@ -45,7 +52,8 @@ def _rating_word(value: Optional[str]) -> str:
 def flags_for(reports: List[Report], findings: Dict[str, Finding], comparisons: List[Comparison],
               history: List[RatingHistoryPoint], unmapped: List[Finding]) -> List[Flag]:
     out: List[Flag] = []
-    current_ids = {c.current_finding_id for c in comparisons if c.current_finding_id}
+    # dict.fromkeys keeps report order; a set made the flag and next-step order change between builds
+    current_ids = list(dict.fromkeys(c.current_finding_id for c in comparisons if c.current_finding_id))
     rep_by_id = {r.report_id: r for r in reports}
     for fid in current_ids:
         f = findings[fid]
@@ -67,6 +75,10 @@ def flags_for(reports: List[Report], findings: Dict[str, Finding], comparisons: 
                 out.append(Flag(FlagCode.RATING_FINDING_MISMATCH,
                                 f"The report rates the {field} {_rating_word(getattr(rep.ratings, field))} "
                                 f"but lists a {f.severity.value} finding in it. Check the rating.", fid, ev))
+        if is_urgency_mismatch(f):
+            out.append(Flag(FlagCode.URGENCY_SEVERITY_MISMATCH,
+                            f"{f.element}: marked {f.severity.value} but urgency Immediate. Check which one is right.",
+                            fid, ev))
         if "not consistent with" in (f.description or "").lower():
             out.append(Flag(FlagCode.INSPECTOR_NOTED_INCONSISTENCY,
                             f"The inspector wrote that the {f.element.lower() if f.element else 'finding'} is not consistent "

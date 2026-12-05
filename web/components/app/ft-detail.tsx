@@ -493,7 +493,6 @@ export function FtDetail({
         </p>
       </div>
 
-      {/* side column: the map card sits over #ft-map-slot */}
       {/* side column: the map card sits over #ft-map-slot. The column is capped at the screen height (leaving
           room for the chat button); whatever does not fit under the map scrolls inside it. */}
       <aside className="hidden flex-col gap-4 xl:sticky xl:top-8 xl:flex xl:max-h-[calc(100svh-49px-8.5rem)] xl:self-start">

@@ -109,3 +109,7 @@ What the fixture contains, all checked against the files:
 - **Prices:** railing comes to about $22,000 to $26,000 at the guardrail TL-3 unit price. Steel is about $40 to $69 per pound, with no total because the report counts members, not pounds.
 - **Crews:** state crews cannot do steel work, and the contractor is booked through 2027-02-28.
 - **Extraction check:** all 6 of the report ratings match the NBI history.
+
+## LLM-written fields
+
+Any field Claude writes goes through `followthrough.llm.ask_claude` and sets `written_by` / `created_by` to `llm:<model>` (for example `llm:claude-haiku-5-5`). When it returns `None`, keep the template text or leave the value `None`.

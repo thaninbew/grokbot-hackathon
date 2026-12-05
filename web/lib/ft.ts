@@ -52,6 +52,22 @@ export const DRAFT_ACTION: Record<Draft["kind"], string> = {
   WORK_ORDER: "Review work order",
 }
 
+/** Who wrote a draft, from the contract's `created_by` ("template" or "llm:<model>"). */
+export function writtenBy(createdBy: string | null | undefined): { label: string; model: string | null } {
+  if (createdBy?.startsWith("llm:")) {
+    const model = createdBy.slice(4)
+    return { label: `AI: ${model}`, model }
+  }
+  return { label: "Template, no AI model", model: null }
+}
+
+export function draftSources(d: Draft, idx: Record<string, Finding>): SourceRef[] {
+  return (d.finding_ids ?? []).flatMap((id) => {
+    const s = idx[id]?.source
+    return s ? [s] : []
+  })
+}
+
 export async function loadDataset(): Promise<Dataset> {
   const res = await fetch("/data/dataset.json")
   if (!res.ok) throw new Error(`dataset.json: ${res.status}`)
@@ -117,6 +133,7 @@ export type LogEntry = {
   title: string
   action: "APPROVED_NOT_SENT" | "UNDONE"
   body: string
+  written_by?: string
 }
 
 const KEY = "ft-approvals-v1" // key kept so earlier approvals survive the rename
@@ -145,8 +162,8 @@ export function useApprovals() {
 
 export function logToCsv(log: LogEntry[]): string {
   const esc = (s: string) => `"${s.replaceAll('"', '""')}"`
-  const rows = log.map((e) => [e.at, e.draft_id, e.bdept, e.title, e.action, e.body].map(esc).join(","))
-  return ["at,draft_id,bridge,title,action,body", ...rows].join("\n")
+  const rows = log.map((e) => [e.at, e.draft_id, e.bdept, e.title, e.action, e.written_by ?? "", e.body].map(esc).join(","))
+  return ["at,draft_id,bridge,title,action,written_by,body", ...rows].join("\n")
 }
 
 // ---------------- plain-language layer (BridgeView.extra.plain, built by followthrough/plain.py) ----------------

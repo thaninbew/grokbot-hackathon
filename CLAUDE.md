@@ -1,6 +1,8 @@
 @AGENTS.md
 
-# Follow-Through (Grok Bot Hackathon, Bridges track)
+# Hindsight (Grok Bot Hackathon, Bridges track)
+
+The product is called **Hindsight**; the Python package keeps its original name, `followthrough`.
 
 "Every inspection recommendation, tracked until it's fixed." This is a tool for a MassDOT district bridge engineer. It reads each bridge's newest inspection report and compares it with the previous report and the work orders. That shows what is new, what got worse, and what was recommended but never done. It adds funding (STIP), MassDOT bid prices and crew availability, then drafts the next steps and paperwork. An engineer approves every draft.
 
@@ -13,7 +15,7 @@
   - `flags.py`: plain-language consistency flags, plus the NBI history lookup (`history_for_report`, which matches on NBI Item 90 as MMYY).
   - `integrations.py`: STIP funding match, bid-price ranges and the crew planner.
   - `drafts.py`: next steps, drafts and the `Attention` level.
-  - `plain.py`: general-audience layer in `BridgeView.extra.plain` (friendly name, summary, problems, steps, plan, funding). Wording comes from `config/plain_language.json`.
+  - `plain.py`: general-audience layer in `BridgeView.extra.plain`: friendly name, stats, summary, problems with history, steps, plan and funding. Wording comes from `config/plain_language.json`. `history_for()` gives each problem its first-report date, waiting time, matching repairs (between the two inspections, or after the latest one) and a timeline. Repair records run from Dec 2021 to Nov 2026.
   - `photos.py`: satellite photo per bridge (Esri World Imagery export), saved to `web/public/photos/<BDEPT>_<BIN>.jpg` and committed.
   - `pipeline.py`: builds `data/processed/dataset.json` and copies it to `web/public/data/dataset.json`. It also copies the report PDFs to `web/public/reports/`.
 - `config/rules.json`: reviewable rules that map findings to a work type, pay items and crew capability. Edit this file, not the code, to change a mapping.
@@ -21,7 +23,8 @@
 - `README.md`: the plain-language explanation of the workflow for judges and teammates. Keep it in sync when the comparison logic changes.
 - `web/`: the Next.js 16 + shadcn app, and the only UI. Read `web/AGENTS.md` and `web/DESIGN_RULES.md` before any UI work.
   - `/` is the landing page and `/design` is the design system (both from a teammate).
-  - The Follow-Through screen is `/bridges` (`web/app/bridges/page.tsx` and `web/components/app/ft-*.tsx`).
+  - The Hindsight screen is `/bridges` (`web/app/bridges/page.tsx` and `web/components/app/ft-*.tsx`). Brand assets: `web/public/hindsight.svg` and `web/app/icon.svg`.
+  - The chat endpoint is `web/app/api/chat/route.ts`. It runs on `claude-sonnet-5-5` with `output_config.effort: "low"` and needs `CLAUDE_API_KEY` in `web/.env.local` (gitignored; template in `web/.env.example`). Do not add `export const runtime`: it breaks under `cacheComponents`.
   - Its data comes from `fetch("/data/dataset.json")`, typed by `web/lib/contract.ts`, which is generated.
 - `data/raw/`: gitignored sparse clone of `Enlaye/Grokathon`. `data/external/stip/` holds the committed STIP workbook. `data/processed/` is gitignored.
 
@@ -34,7 +37,7 @@ uv venv --python 3.9 && uv pip install pypdf openpyxl        # once
 FT_TODAY=2026-12-05 .venv/bin/python -m followthrough build   # parse 90 reports -> dataset.json (+ web copy)
 .venv/bin/python -m followthrough check                       # print the headline numbers
 .venv/bin/python -m unittest discover tests -v                # contract + pipeline tests
-cd web && pnpm install && pnpm dev                            # http://localhost:3000/bridges
+cd web && pnpm install && pnpm dev                            # http://localhost:3000/bridges (chat needs web/.env.local)
 ```
 
 `FT_TODAY` pins the pipeline date, which crew start dates and winter rules depend on. The demo uses 2026-12-05.
@@ -65,22 +68,31 @@ cd web && pnpm install && pnpm dev                            # http://localhost
 - [x] Contract, fixture, pipeline: parse, compare, flags, funding, prices, crews, drafts and next steps.
 - [x] Web `/bridges` screen, v1: queue, map, detail tabs, draft sheet with Approve + Undo, approvals log with CSV export.
 - [x] v2 (`feat/simpler-ui`): text panel on the left (queue → detail with Back), map on the right, plain-language summary, satellite photos, contract 0.2.0 (`URGENCY_SEVERITY_MISMATCH`).
+- [x] v3 (`feat/hindsight`): Hindsight name and logo, compact queue rail plus a slide-out detail panel, follow-through history per problem, document-style drafts, the Ask Hindsight chat, and the "How labels work" popover.
 - Known: `pnpm check:contrast` fails on `main` too (`--info-fg` token missing in `globals.css`); `tsc` flags `LayoutProps` until `next build` generates route types.
 - Later (see `PROMPT.md` section 13): prioritization model; "why was this overlooked" explanations; OCR of the scanned PDFs; the real town reports; statewide scale; storm overlay; LLM wording with a no-new-numbers guard.
 
 ## Web screen map (`/bridges`)
 
-- Layout: a left text panel (440–480 px, solid background) and the map filling the right side. On phones the map sits on top (h-56) and the panel below. The only glass panel is the map legend.
-- `ft-screen.tsx`: loads `/data/dataset.json`. The left panel shows `FtQueue` until a bridge is picked, then `FtDetail` (its "All bridges" button returns). Picking flies the map to the bridge, and marker tooltips show the name plus the headline.
-- `ft-queue.tsx`: title, three figures (urgent / unfixed / poor and unfunded), search, filters All / Urgent / Not fixed / Other, and rows with a photo thumbnail, friendly name, town, headline and badge.
+- Layout (desktop):
+  - The queue sits on the left: 360 px wide, shrinking to a 200 px rail when a bridge is open.
+  - The map fills the rest of the screen.
+  - The detail panel (460 px) slides out over the map's left edge (200 ms transition), and `FlyTo` pads the map by 460 px so the bridge stays visible.
+  - The legend sits top-right, and the chat button and panel bottom-right.
+- Layout (phones): the map is on top, the queue below; the detail panel opens full-screen.
+- `ft-screen.tsx`: data loading, layout, map, approvals log.
+- `ft-queue.tsx`: full mode (figures, search, filters, **How labels work** from `ft-brand.tsx`) and `compact` rail mode (thumbnail with status dot and name; the headline appears in a tooltip).
 - `ft-detail.tsx`, in reading order:
-  1. photo, name, facts;
-  2. a red "Needs attention today" alert when urgent;
-  3. the summary sentences;
-  4. **What to do next** (numbered steps with draft buttons);
-  5. **What needs fixing** (plain problems; minor items in an accordion);
-  6. **The plan** (repair, who, earliest start, cost; total; funding);
-  7. an accordion **Details for engineers** (rating chart, raw comparisons, all drafts).
-- `ft-draft-sheet.tsx`: editable draft text, Copy, Approve. `lib/ft.ts` has labels, friendly source names, the `Plain` types and the localStorage approvals log.
-- Attention labels: `POSSIBLE_CRITICAL` → red "Urgent"; `WORSENED` → amber "Getting worse"; `NOT_DONE` → amber "Not fixed"; `NEW` → neutral "To schedule"; `NONE` → green "Minor only".
-- Copy rule for this screen (overrides the "no helper paragraphs" design rule at the user's request): plain sentences for a general audience; jargon only inside "Details for engineers".
+  1. photo, name and facts;
+  2. a red alert when urgent;
+  3. a 2×2 stat grid: open problems, **no follow-through since**, longest wait, funding;
+  4. the summary;
+  5. **What to do next**;
+  6. **What needs fixing**: tag, waiting time, problem, why it matters, history line and timeline;
+  7. **The plan**;
+  8. the accordion **How Hindsight decided (for engineers)**: an explanation, before/repairs/after rows, the rating chart with the Poor line, data checks and all drafts.
+- `ft-draft-sheet.tsx` + `ft-doc.tsx`: drafts render as a document. `ft-doc.tsx` parses the markdown dialect written by `drafts.py` (`#`, `##`, `>`, `- [ ]`, `- `, `1. `, `| k | v |`, `*note*`, `____` blanks). Edit/Preview toggle, Copy, Approve.
+- `ft-chat.tsx`: streaming chat. Bridge numbers in answers become links that open that bridge.
+- Attention labels: `POSSIBLE_CRITICAL` → red "Urgent"; `WORSENED` → amber "Getting worse"; `NOT_DONE` → amber "Not fixed"; `NEW` → neutral "To schedule"; `NONE` → green "Minor only". Per-problem tags also include "Check the report" (Minor/Moderate but Immediate) and "Repair logged since" (a repair logged after the latest inspection).
+- Copy rule for this screen (overrides the "no helper paragraphs" design rule at the user's request): plain sentences for a general audience; jargon only inside the engineers accordion.
+- Workspace: the OneDrive copy of this repo got sync-conflicted between machines. Work from `~/Code/grokbot-hackathon`, outside OneDrive.

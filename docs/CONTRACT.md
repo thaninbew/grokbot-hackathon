@@ -64,7 +64,8 @@ dump_json(ds, "data/processed/dataset.json")
 
 - `extra.plain` (built by `followthrough/plain.py`): the general-audience layer the `/bridges` screen shows first. It holds:
   - `name`, `facts`, `inspected`, `headline` and `summary[]`;
-  - `problems[]`: `problem`, `why`, `tag`, `tone`, `minor`, `inspector_words`, `source`;
+  - `stats[]` (`icon`, `value`, `label`, `tone`), `no_follow_through_since` and `unfixed_count`;
+  - `problems[]`: `problem`, `why`, `tag`, `tone`, `minor`, `inspector_words`, `source`, `status`, `first_reported`, `waiting`, `fixed_since_first`, `repair_after_inspection`, `last_work`, `pending[]`, `history`, `timeline[]`;
   - `steps[]`: `when`, `text`, `why`, `draft_ids`;
   - `plan[]`: `fix`, `who`, `when`, `cost`, `cost_detail`, `notes`, `draft_ids`;
   - `plan_total`, `funding` and `counts`.

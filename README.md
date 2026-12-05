@@ -1,4 +1,4 @@
-# Follow-Through: Grok Bot Hackathon, Bridges track
+# Hindsight: Grok Bot Hackathon, Bridges track
 
 **Every inspection recommendation, tracked until it's fixed.**
 
@@ -6,13 +6,13 @@ Built for the [Grok Bot Hackathon: Massachusetts Infrastructure](https://github.
 
 Every bridge in Massachusetts is inspected at least every two years. Each inspection report lists problems, such as rusting beams, cracked concrete or torn joint seals, and says how soon each one should be fixed. The trouble is what happens next. Reports pile up as PDFs, repairs are tracked somewhere else, and nobody lines the two up. The same problem can be written down in 2022, written down again in 2024, and still not be fixed.
 
-Follow-Through does that lining-up automatically. For each bridge it answers three questions in plain language:
+Hindsight does that lining-up automatically. For each bridge it answers three questions in plain language:
 
 1. **What needs fixing?** The problems in the newest report, and which of them are old, getting worse, or urgent.
 2. **What should happen next?** Who to call, which crew or contractor can do the repair and when, and roughly what it costs.
 3. **Is there money for it?** Whether the state's 5-year funding plan already includes the bridge.
 
-It also drafts the paperwork (work orders, critical-finding notices and federal status reports). An engineer reviews and approves every draft; nothing is ever sent automatically.
+It also drafts the paperwork (work orders, critical-finding notices and federal status reports). An engineer reviews and approves every draft; nothing is ever sent automatically. An **Ask Hindsight** chat answers plain-English questions about the bridges.
 
 ---
 
@@ -55,7 +55,15 @@ Each problem then gets one label:
 
 ### Step 3: Check the repair records
 
-The program looks through the work-order log for repairs made between the two inspection dates. A rules file, [`config/rules.json`](config/rules.json), says which kind of repair fixes which kind of problem. For example, "paint failed, steel rusting" is fixed by "Spot-paint corroded steel", and "railing posts loose" by "Repair guardrail / bridge railing". Matching on the repair type is what lets it tell "not fixed" apart from "repaired, but back".
+The program looks through the work-order log (records run from December 2021 to November 2026) for repairs made between the two inspection dates, and also since. A rules file, [`config/rules.json`](config/rules.json), says which kind of repair fixes which kind of problem. For example, "paint failed, steel rusting" is fixed by "Spot-paint corroded steel", and "railing posts loose" by "Repair guardrail / bridge railing". Matching on the repair type is what lets it tell "not fixed" apart from "repaired, but back".
+
+For each problem it then records:
+
+- **when it was first reported** (the earlier report's date if the problem was already there);
+- **whether any matching repair was logged since**, including repairs logged *after* the latest inspection (shown as "Repair logged since", because the next inspection still has to confirm it worked);
+- **how long it has been waiting**, from first report to today.
+
+For the bridge as a whole, the earliest first-report date among old problems that still have no repair becomes the headline **"No follow-through since"** year. On I-90 over Parsons St (B-16-061) that is April 2022: two problems from that inspection were still there in March 2024, and no repair of that kind has been logged in the 4 years 7 months since.
 
 ### Step 4: Add who, when, how much, and funding
 
@@ -79,15 +87,25 @@ From templates, the program fills in:
 
 An engineer opens a draft, can edit it, and presses **Approve**, which records "approved, not sent".
 
-### How the order of bridges is decided
+### How labels and order are decided
 
-Bridges are listed most urgent first: possibly critical problems, then problems getting worse, then problems left unfixed, then new ones. Ties go to the bridge carrying more traffic.
+Each bridge shows the most serious label among its problems. Bridges are listed in this order, and ties go to the bridge carrying more traffic.
+
+| Bridge label | When a bridge gets it |
+|---|---|
+| **Urgent** (red) | At least one problem is *possibly critical*: the inspector rated it **Critical**, used alarm words such as "load path compromised", "voids forming", "rusted through" or "undermining up to", or asked for **Immediate** action. One exception: a problem marked Minor or Moderate but Immediate is flagged **Check the report** instead, because the two codes contradict each other (one bridge had graffiti coded Immediate). |
+| **Getting worse** (amber) | A problem from the last report is now more serious, more urgent, more than 10% bigger, or that part of the bridge got a lower condition rating. |
+| **Not fixed** (amber) | A problem from the last report is still there, unchanged, with no matching repair logged in between. The same label covers "Repaired, but back": a matching repair was logged, yet the problem was reported again. |
+| **To schedule** (grey) | Only new problems, and at least one of them should be fixed in the next maintenance cycle or sooner ("Prioritize" urgency or higher). |
+| **Minor only** (green) | Only routine upkeep items. |
+
+Urgent beats Getting worse, which beats Not fixed. So a bridge with one urgent problem and three unfixed ones shows **Urgent**, and its page lists every problem with its own label. The app explains these rules under **How labels work**.
 
 ---
 
 ## Is this AI?
 
-**No. There is no AI model anywhere in the current workflow, and no API key is needed.** Every step is ordinary code following written rules:
+**The workflow itself uses no AI.** Every step that produces a label, date, cost or draft is ordinary code following written rules. The only AI is the optional **Ask Hindsight** chat (see below), which reads those results; it never creates them.
 
 | Step | How it is done |
 |---|---|
@@ -107,6 +125,16 @@ This was a deliberate choice. When the tool says a problem was "not fixed since 
 - suggesting a repair type when no rule covers a finding.
 
 AI output would be labelled and checked against the source, and the code would refuse any text that contains numbers not found in the data.
+
+### The Ask Hindsight chat
+
+The chat uses **Claude Sonnet 5.5 at low effort** (fast, inexpensive answers). It runs through the app's own server route, `web/app/api/chat/route.ts`, so the API key never reaches the browser.
+
+- **What it knows.** Each question is sent with a compact summary of all 60 bridges: name, label, condition, traffic, funding, headline and problems. If a bridge is open, its full page goes too: problems with their history, next steps, plan and recent work orders.
+- **Rules it follows.** Answer only from that data, and say so when something isn't there. Copy numbers exactly. Name the bridge number every time, so the app can turn it into a link to that bridge. Use plain language.
+- **What it can't do.** It cannot change data, approve drafts or send anything.
+
+To enable it, put `CLAUDE_API_KEY=...` in `web/.env.local` (see `web/.env.example`). Without a key, the rest of the app works normally and the chat says it is unavailable.
 
 ---
 
@@ -135,7 +163,7 @@ uv venv --python 3.9 && uv pip install pypdf openpyxl
 # rebuild the data (a built copy is already committed)
 FT_TODAY=2026-12-05 .venv/bin/python -m followthrough build
 
-# run the app
+# run the app (add CLAUDE_API_KEY to web/.env.local for the chat)
 cd web && pnpm install && pnpm dev               # open http://localhost:3000/bridges
 ```
 
@@ -143,8 +171,8 @@ Tests: `.venv/bin/python -m unittest discover tests -v`
 
 ## Repository map
 
-- [`followthrough/`](followthrough/): the pipeline (`parse_report` → `compare` → `integrations` → `plain` / `drafts` → `pipeline`).
+- [`followthrough/`](followthrough/): the pipeline (the package keeps its original name) (`parse_report` → `compare` → `integrations` → `plain` / `drafts` → `pipeline`).
 - [`config/`](config/): the rules and the plain-language table. Edit these, not the code.
-- [`web/`](web/): the Next.js app; the screen is `/bridges`.
+- [`web/`](web/): the Next.js app. The screen is `/bridges`; the chat endpoint is `/api/chat`.
 - [`followthrough/models.py`](followthrough/models.py) and [`docs/CONTRACT.md`](docs/CONTRACT.md): the shared data contract.
 - [`CLAUDE.md`](CLAUDE.md): notes for contributors and coding agents.

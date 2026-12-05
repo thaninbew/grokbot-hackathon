@@ -4,11 +4,24 @@ import type { PickingInfo } from "@deck.gl/core"
 import { ColumnLayer, ScatterplotLayer } from "@deck.gl/layers"
 import { MapboxOverlay } from "@deck.gl/mapbox"
 import type { Map as MapLibreMap } from "maplibre-gl"
+import { LocateFixedIcon, RotateCcwIcon, RotateCwIcon } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
 
+import { Button } from "@/components/ui/button"
 import { useMap } from "@/components/ui/map"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { Attention, BridgeView } from "@/lib/contract"
-import { ATTENTION, type BridgeSpans } from "@/lib/ft"
+import { withBasePath } from "@/lib/utils"
+
+export type BridgeSpans = Record<string, { lines: [number, number][][] }>
+
+export async function loadSpans(): Promise<BridgeSpans> {
+  const res = await fetch(withBasePath("/data/bridge_spans.json"))
+  if (!res.ok) return {}
+  const body: { spans?: BridgeSpans } = await res.json()
+  return body.spans ?? {}
+}
 
 type Rgb = [number, number, number]
 type Tier = { token: string; px: number; radius: number; alpha: number }
@@ -74,13 +87,20 @@ function Buildings() {
       firstSymbol
     )
   }, [map, isLoaded, resolvedTheme])
+  useEffect(
+    () => () => {
+      if (map?.getLayer(BUILDINGS)) map.removeLayer(BUILDINGS)
+    },
+    [map]
+  )
   return null
 }
 
 const SPAN = "city-bridge-span"
 
-function BridgeSpan({ lines, token }: { lines: [number, number][][] | undefined; token: string | null }) {
+export function BridgeSpan({ lines, attention }: { lines: [number, number][][] | undefined; attention: Attention | null }) {
   const { map, isLoaded } = useMap()
+  const token = attention ? TIER[attention].token : null
   useEffect(() => {
     if (!map || !isLoaded || !lines?.length || !token) return
     const color = getComputedStyle(document.documentElement).getPropertyValue(token).trim()
@@ -113,18 +133,21 @@ export function CityLayers({
   onSelect,
   mode,
   spans,
+  dimmed,
+  label,
 }: {
   bridges: BridgeView[]
   spans: BridgeSpans
   mode: ViewMode
   selected: string | null
   onSelect: (sn: string) => void
+  dimmed: (v: BridgeView) => boolean
+  label: (v: BridgeView) => string
 }) {
   const { map, isLoaded, resolvedTheme } = useMap()
   const overlay = useRef<MapboxOverlay | null>(null)
   const [zoom, setZoom] = useState(() => map?.getZoom() ?? 8)
   const [colors, setColors] = useState<Record<string, Rgb> | null>(null)
-  const fitted = useRef(false)
 
   useEffect(() => {
     if (!map) return
@@ -148,12 +171,6 @@ export function CityLayers({
     setColors(next)
   }, [isLoaded, resolvedTheme])
 
-  useEffect(() => {
-    if (!map || !isLoaded || fitted.current || !bridges.length) return
-    fitted.current = true
-    fitAll(map, bridges, 0, mode)
-  }, [map, isLoaded, bridges, mode])
-
   const placed = useMemo(
     () =>
       bridges
@@ -168,7 +185,8 @@ export function CityLayers({
     const isSel = (v: BridgeView) => v.bridge.structure_number === selected
     const fill = (v: BridgeView): [number, number, number, number] => {
       const t = TIER[attentionOf(v)]
-      return [...colors[t.token], isSel(v) ? (spans[v.bridge.structure_number] ? 70 : 255) : t.alpha]
+      if (isSel(v)) return [...colors[t.token], spans[v.bridge.structure_number] ? 70 : 255]
+      return [...colors[t.token], dimmed(v) ? 50 : t.alpha]
     }
     const onClick = (info: PickingInfo<BridgeView>) => {
       if (info.object) onSelect(info.object.bridge.structure_number)
@@ -191,7 +209,7 @@ export function CityLayers({
               autoHighlight: true,
               highlightColor: [...colors["--foreground"], 60],
               onClick,
-              updateTriggers: { getFillColor: [selected, colors], getRadius: selected },
+              updateTriggers: { getFillColor: [selected, colors, dimmed], getRadius: selected },
             }),
           ]
         : null
@@ -226,14 +244,14 @@ export function CityLayers({
               radiusUnits: "pixels",
               radius: g.radius,
               getPosition: (v) => [v.bridge.lon as number, v.bridge.lat as number],
-              getElevation: (v) => TIER[attentionOf(v)].px * (isSel(v) ? 1.3 : 1),
+              getElevation: (v) => (isSel(v) && spans[v.bridge.structure_number] ? 24 : TIER[attentionOf(v)].px * (isSel(v) ? 1.3 : 1)),
               elevationScale: metersPerPx,
               getFillColor: fill,
               material: { ambient: 0.55, diffuse: 0.55, shininess: 24, specularColor: [255, 255, 255] },
               autoHighlight: true,
               highlightColor: [...colors["--foreground"], 60],
               onClick,
-              updateTriggers: { getFillColor: [selected, colors], getElevation: selected },
+              updateTriggers: { getFillColor: [selected, colors, dimmed], getElevation: [selected, spans] },
             })
         )),
       ],
@@ -241,22 +259,45 @@ export function CityLayers({
       getTooltip: ({ object }: PickingInfo<BridgeView>) =>
         object
           ? {
-              text: `${object.bridge.bdept} · ${object.bridge.facility_carried}\n${ATTENTION[attentionOf(object)].label}`,
+              text: label(object),
               className: "glass rounded-lg px-2 py-1 text-xs",
               style: { backgroundColor: "var(--glass)", color: "var(--foreground)", fontFamily: "inherit", fontSize: "12px" },
             }
           : null,
     })
-  }, [placed, selected, colors, zoom, onSelect, mode, spans])
+  }, [placed, selected, colors, zoom, onSelect, mode, spans, dimmed, label])
 
-  const sel = placed.find((v) => v.bridge.structure_number === selected)
+  return <Buildings />
+}
+
+export function ViewControls({ mode, onMode, bridges }: { mode: ViewMode; onMode: (m: ViewMode) => void; bridges: BridgeView[] }) {
+  const { map } = useMap()
+  useEffect(() => {
+    if (!map) return
+    map.scrollZoom.setZoomRate(1 / 55)
+    map.scrollZoom.setWheelZoomRate(1 / 250)
+  }, [map])
+  const actions = [
+    { label: "Rotate left", Icon: RotateCcwIcon, run: () => map?.easeTo({ bearing: map.getBearing() - 45, duration: 500 }) },
+    { label: "Rotate right", Icon: RotateCwIcon, run: () => map?.easeTo({ bearing: map.getBearing() + 45, duration: 500 }) },
+    { label: "Center on all bridges", Icon: LocateFixedIcon, run: () => map && fitAll(map, bridges, 900, mode) },
+  ]
   return (
-    <>
-      <Buildings />
-      <BridgeSpan
-        lines={selected ? spans[selected]?.lines : undefined}
-        token={sel ? TIER[attentionOf(sel)].token : null}
-      />
-    </>
+    <div className="glass absolute bottom-3 left-3 z-10 flex items-center gap-1 rounded-xl p-1">
+      <ToggleGroup type="single" size="sm" value={mode} onValueChange={(v) => v && onMode(v as ViewMode)} aria-label="Map view">
+        <ToggleGroupItem value="2d" className="px-2.5 font-mono text-xs">2D</ToggleGroupItem>
+        <ToggleGroupItem value="3d" className="px-2.5 font-mono text-xs">3D</ToggleGroupItem>
+      </ToggleGroup>
+      {actions.map(({ label, Icon, run }) => (
+        <Tooltip key={label}>
+          <TooltipTrigger asChild>
+            <Button variant="ghost" size="icon-sm" aria-label={label} onClick={run}>
+              <Icon aria-hidden="true" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{label}</TooltipContent>
+        </Tooltip>
+      ))}
+    </div>
   )
 }

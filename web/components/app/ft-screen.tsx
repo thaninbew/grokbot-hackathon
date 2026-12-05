@@ -4,7 +4,6 @@ import { DownloadIcon, HistoryIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
-import { toast } from "sonner"
 
 import { AttentionDot } from "@/components/app/ft-bits"
 import { FtDetail } from "@/components/app/ft-detail"
@@ -17,7 +16,7 @@ import { Map, MapControls, MapMarker, MarkerContent, MarkerTooltip, useMap } fro
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { BridgeView, Dataset, Draft } from "@/lib/contract"
-import { loadDataset, logToCsv, useApprovals, type LogEntry } from "@/lib/ft"
+import { approveDraft, loadDataset, logToCsv, useApprovals } from "@/lib/ft"
 
 function FlyTo({ lon, lat }: { lon?: number | null; lat?: number | null }) {
   const { map } = useMap()
@@ -73,23 +72,7 @@ export function FtScreen() {
   const visible = new Set(list.map((v) => v.bridge.structure_number))
 
   function approve(d: Draft, body: string) {
-    const entry: LogEntry = {
-      at: new Date().toISOString(),
-      draft_id: d.draft_id,
-      bdept: view?.bridge.bdept ?? d.structure_number,
-      title: d.title,
-      action: "APPROVED_NOT_SENT",
-      body,
-    }
-    const next = [...log, entry]
-    save(next)
-    toast("Approved, not sent", {
-      description: d.title,
-      action: {
-        label: "Undo",
-        onClick: () => save([...next, { ...entry, at: new Date().toISOString(), action: "UNDONE" }]),
-      },
-    })
+    approveDraft(log, save, d, body, view?.bridge.bdept ?? d.structure_number)
   }
 
   function exportCsv() {

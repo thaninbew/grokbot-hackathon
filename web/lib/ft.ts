@@ -1,5 +1,6 @@
 // Follow-Through view helpers over the generated contract (lib/contract.ts).
 import { useCallback, useEffect, useState } from "react"
+import { toast } from "sonner"
 
 import type {
   Attention,
@@ -114,6 +115,19 @@ export function useApprovals() {
     else approved.delete(e.draft_id)
   }
   return { log, save, approved }
+}
+
+export function approveDraft(log: LogEntry[], save: (next: LogEntry[]) => void, d: Draft, body: string, bdept: string) {
+  const entry: LogEntry = { at: new Date().toISOString(), draft_id: d.draft_id, bdept, title: d.title, action: "APPROVED_NOT_SENT", body }
+  const next = [...log, entry]
+  save(next)
+  toast("Approved, not sent", {
+    description: d.title,
+    action: {
+      label: "Undo",
+      onClick: () => save([...next, { ...entry, at: new Date().toISOString(), action: "UNDONE" }]),
+    },
+  })
 }
 
 export function logToCsv(log: LogEntry[]): string {

@@ -91,11 +91,13 @@ export function FtDetail({
   approved,
   onOpenDraft,
   className,
+  flat,
 }: {
   view: BridgeView
   approved: Set<string>
   onOpenDraft: (d: Draft) => void
   className?: string
+  flat?: boolean
 }) {
   const b = v.bridge
   const idx = findingIndex(v)
@@ -111,7 +113,7 @@ export function FtDetail({
   const fundingTone = v.funding?.match_type === "NAMED" ? "success" : v.funding?.match_type === "POSSIBLY_RELATED" ? "warning" : "critical"
 
   return (
-    <aside aria-label="Bridge detail" className={cn("glass z-10 flex min-h-0 flex-col rounded-2xl", className)}>
+    <aside aria-label="Bridge detail" className={cn("z-10 flex min-h-0 flex-col", flat ? "bg-background" : "glass rounded-2xl", className)}>
       <div className="flex flex-col gap-3 p-4 pb-2">
         <div className="flex items-center gap-2">
           <AttentionBadge attention={v.attention ?? "NONE"} />

@@ -33,6 +33,7 @@ export function FtQueue({
   selected,
   onSelect,
   className,
+  flat,
 }: {
   bridges: BridgeView[]
   filter: QueueFilter
@@ -42,9 +43,10 @@ export function FtQueue({
   selected: string | null
   onSelect: (sn: string) => void
   className?: string
+  flat?: boolean
 }) {
   return (
-    <aside aria-label="Queue" className={cn("glass z-10 flex min-h-0 flex-col rounded-2xl", className)}>
+    <aside aria-label="Queue" className={cn("z-10 flex min-h-0 flex-col", flat ? "bg-background" : "glass rounded-2xl", className)}>
       <div className="flex flex-col gap-3 p-4 pb-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold">Queue</h2>

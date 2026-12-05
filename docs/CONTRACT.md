@@ -5,7 +5,14 @@ The contract is `followthrough/models.py`. Everything that **produces** data wri
 - **Pipeline person:** parser, comparison, funding, prices, crews, drafts. Their output is `data/processed/dataset.json`.
 - **Dashboard person:** builds against `data/fixtures/B-16-061.json` now, then points the app at `data/processed/dataset.json` once the pipeline writes it. The shape is the same, so nothing in the UI should need to change.
 
-It uses only the Python standard library and works on Python 3.9 or newer. For a JavaScript or TypeScript front end, use `contract/types.ts` or `contract/followthrough.schema.json`. Both are generated from the same file.
+It uses only the Python standard library and works on Python 3.9 or newer.
+
+**For the Next.js app in `web/`:**
+- `python -m followthrough.contract_export` writes `web/lib/contract.ts`, with the same types as `contract/types.ts`, and copies the fixtures into `web/lib/fixtures/`.
+- In the app: `import type { Dataset } from "@/lib/contract"` and `import fixture from "@/lib/fixtures/B-16-061.json"`, then `const ds = fixture as Dataset`.
+- When the pipeline writes `data/processed/dataset.json`, copy it next to the fixture, or serve it from `web/public/data/`.
+- Suggested mapping onto the queue's existing flags: `POSSIBLE_CRITICAL` becomes critical, `WORSENED` and `NOT_DONE` become watch, and `NEW` and `NONE` become cleared.
+ For a JavaScript or TypeScript front end, use `contract/types.ts` or `contract/followthrough.schema.json`. Both are generated from the same file.
 
 ## Quick start
 

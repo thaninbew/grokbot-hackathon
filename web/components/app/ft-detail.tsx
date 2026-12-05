@@ -17,13 +17,14 @@ import {
 } from "lucide-react"
 import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts"
 
+import { AiNote } from "@/components/app/audit-trail"
 import { SourceLink, StatusBadge } from "@/components/app/ft-bits"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
-import type { BridgeView, Comparison, Draft, Finding, WorkOrder } from "@/lib/contract"
+import type { BridgeView, Comparison, Draft, Finding, Flag, WorkOrder } from "@/lib/contract"
 import {
   DRAFT_ACTION,
   DRAFT_KIND,
@@ -108,7 +109,19 @@ function Timeline({ p }: { p: PlainProblem }) {
   )
 }
 
-function ProblemRow({ p }: { p: PlainProblem }) {
+function FlagNotes({ flags }: { flags: Flag[] }) {
+  const explained = flags.filter((fl) => fl.explanation)
+  if (!explained.length) return null
+  return (
+    <div className="flex flex-col gap-1.5">
+      {explained.map((fl, i) => (
+        <AiNote key={i} text={fl.explanation ?? ""} recordId={fl.audit_record_id} />
+      ))}
+    </div>
+  )
+}
+
+function ProblemRow({ p, flags }: { p: PlainProblem; flags: Flag[] }) {
   const repeated = p.status !== "NEW" && p.status !== "NO_PRIOR_REPORT"
   return (
     <li className="flex flex-col gap-1.5 py-4 first:pt-0 last:pb-0">
@@ -125,6 +138,7 @@ function ProblemRow({ p }: { p: PlainProblem }) {
       </div>
       <p className="text-[0.9375rem] leading-snug font-medium">{p.problem}</p>
       {p.why ? <p className="text-sm text-muted-foreground">{p.why}</p> : null}
+      <FlagNotes flags={flags.filter((fl) => fl.finding_id === p.finding_id)} />
       <p className="flex gap-1.5 text-[0.8125rem] leading-snug">
         <HistoryIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <span>{p.history}</span>
@@ -275,6 +289,7 @@ export function FtDetail({
   const urgent = p?.problems.find((x) => x.tone === "critical")
   const comparisons = [...(v.comparisons ?? [])].sort((a, z) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(z.status))
   const checks = (v.flags ?? []).filter((f) => ["EXTRACTED_RATING_DIFFERS_FROM_NBI", "RATING_FINDING_MISMATCH", "INSPECTOR_NOTED_INCONSISTENCY", "URGENCY_SEVERITY_MISMATCH", "NO_RULE_FOR_FINDING"].includes(f.code))
+  const flags = v.flags ?? []
   const fundTone = p?.funding.status === "in_plan" ? "success" : p?.funding.status === "maybe" ? "warning" : "critical"
 
   return (
@@ -373,7 +388,7 @@ export function FtDetail({
           ) : (
             <ul className="flex flex-col divide-y">
               {major.map((x) => (
-                <ProblemRow key={x.finding_id} p={x} />
+                <ProblemRow key={x.finding_id} p={x} flags={flags} />
               ))}
             </ul>
           )}
@@ -386,7 +401,7 @@ export function FtDetail({
                 <AccordionContent>
                   <ul className="flex flex-col divide-y">
                     {minor.map((x) => (
-                      <ProblemRow key={x.finding_id} p={x} />
+                      <ProblemRow key={x.finding_id} p={x} flags={flags} />
                     ))}
                   </ul>
                 </AccordionContent>
@@ -474,11 +489,14 @@ export function FtDetail({
                 <div className="flex flex-col gap-1.5">
                   <p className="text-sm font-medium">Data checks</p>
                   <p className="text-xs text-muted-foreground">Places where the paperwork disagrees with itself or with federal records.</p>
-                  <ul className="flex flex-col gap-1">
+                  <ul className="flex flex-col gap-1.5">
                     {checks.map((f, i) => (
-                      <li key={i} className="flex gap-1.5 text-xs leading-snug">
-                        <TriangleAlertIcon className="mt-0.5 size-3 shrink-0 text-warning-fg" aria-hidden="true" />
-                        {f.plain_text}
+                      <li key={i} className="flex flex-col gap-1">
+                        <span className="flex gap-1.5 text-xs leading-snug">
+                          <TriangleAlertIcon className="mt-0.5 size-3 shrink-0 text-warning-fg" aria-hidden="true" />
+                          {f.plain_text}
+                        </span>
+                        {!f.finding_id && f.explanation ? <AiNote text={f.explanation} recordId={f.audit_record_id} /> : null}
                       </li>
                     ))}
                   </ul>

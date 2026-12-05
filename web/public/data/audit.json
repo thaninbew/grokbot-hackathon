@@ -1,0 +1,444 @@
+{
+  "generated_at": "2026-12-05T18:29:08+00:00",
+  "contract_version": "0.3.0",
+  "records": [
+    {
+      "record_id": "llm-3e6b81e95322",
+      "created_at": "2026-12-05T18:15:33+00:00",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "purpose": "explain flag",
+      "effort": "low",
+      "structure_numbers": [
+        "B161173HFDOT634"
+      ],
+      "bdepts": [
+        "B-16-117"
+      ],
+      "finding_ids": [],
+      "draft_ids": [],
+      "target": "flag:B161173HFDOT634:1",
+      "system_prompt": "You explain one warning flag from a bridge inspection review to a MassDOT district bridge engineer.\nUse only the facts in the message. Do not add any number, date, quantity or rating that is not in the message.\nWrite at most two short sentences in plain words: what the flag means and why it matters for this bridge.\nQuote the evidence text you relied on, exactly as given.",
+      "user_prompt": "Bridge: B-16-117 (HWY BELLEVUE ST over RR MBTA, Boston)\nFlag code: EXTRACTED_RATING_DIFFERS_FROM_NBI\nFlag text: The 2023-12-03 special report rates the substructure 4; the NBI record for that inspection says 6.\nEvidence:\n- B-16-117_3HF_Boston_special_2023-12-03.pdf: (no quote)",
+      "prompt_sha256": "ba2f83af313d4846b556d4bfe5a74b364b5b7e020b9c73d2d7323620a9100132",
+      "prompt_chars": 650,
+      "prompt_truncated": false,
+      "sources": [
+        {
+          "label": "SIMULATED",
+          "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-117_3HF_Boston_special_2023-12-03.pdf",
+          "page": null,
+          "row_id": null,
+          "quote": null,
+          "note": null,
+          "extra": {}
+        }
+      ],
+      "output_text": null,
+      "output_json": {
+        "explanation": "The flag means the substructure condition rating in the 2023-12-03 special report (4) does not match the rating entered in the NBI record for that same inspection (6). This matters because the two records disagree on how poor the substructure is, so the official NBI value may understate the condition and should be checked against the special report.",
+        "quotes": [
+          "The 2023-12-03 special report rates the substructure 4; the NBI record for that inspection says 6."
+        ]
+      },
+      "usage": {
+        "input_tokens": 504,
+        "output_tokens": 144,
+        "thinking_tokens": null,
+        "cache_read_tokens": 0
+      },
+      "cost_usd": 0.000122,
+      "latency_ms": 1351,
+      "cache_hit": false,
+      "error": null,
+      "decision": {
+        "decision": "PENDING",
+        "by": null,
+        "at": null,
+        "note": null
+      },
+      "is_sample": false,
+      "extra": {}
+    },
+    {
+      "record_id": "llm-e26b7458670a",
+      "created_at": "2026-12-05T18:15:31+00:00",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "purpose": "explain flag",
+      "effort": "low",
+      "structure_numbers": [
+        "B161173HFDOT634"
+      ],
+      "bdepts": [
+        "B-16-117"
+      ],
+      "finding_ids": [
+        "B-16-117_3HF_Boston_special_2023-12-03#1"
+      ],
+      "draft_ids": [],
+      "target": "flag:B161173HFDOT634:0",
+      "system_prompt": "You explain one warning flag from a bridge inspection review to a MassDOT district bridge engineer.\nUse only the facts in the message. Do not add any number, date, quantity or rating that is not in the message.\nWrite at most two short sentences in plain words: what the flag means and why it matters for this bridge.\nQuote the evidence text you relied on, exactly as given.",
+      "user_prompt": "Bridge: B-16-117 (HWY BELLEVUE ST over RR MBTA, Boston)\nFlag code: INSPECTOR_NOTED_INCONSISTENCY\nFlag text: The inspector wrote that the piers is not consistent with the routine report rating.\nFinding: Piers: Pier 1 cap: large spall with exposed and section-lost rebar; bearing seat cracked. Not consistent with routine report rating. (severity Severe, urgency ASAP)\nEvidence:\n- B-16-117_3HF_Boston_special_2023-12-03.pdf, page 1: Pier 1 cap: large spall with exposed and section-lost rebar; bearing seat cracked. Not consistent with routine report rating.",
+      "prompt_sha256": "c974b7bec2a3c278d67bac032a183fadacbf605f66944cffed119d48b557fc34",
+      "prompt_chars": 929,
+      "prompt_truncated": false,
+      "sources": [
+        {
+          "label": "SIMULATED",
+          "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-117_3HF_Boston_special_2023-12-03.pdf",
+          "page": 1,
+          "row_id": null,
+          "quote": "Pier 1 cap: large spall with exposed and section-lost rebar; bearing seat cracked. Not consistent with routine report rating.",
+          "note": null,
+          "extra": {}
+        }
+      ],
+      "output_text": null,
+      "output_json": {
+        "explanation": "The flag means the inspector found the pier condition does not match the routine report rating for the piers. This matters because the Pier 1 cap has a large spall with exposed, section-lost rebar and a cracked bearing seat, which is rated Severe with ASAP urgency, so the official rating may understate the problem and needs prompt review.",
+        "quotes": [
+          "Pier 1 cap: large spall with exposed and section-lost rebar; bearing seat cracked. Not consistent with routine report rating.",
+          "Finding: Piers: Pier 1 cap: large spall with exposed and section-lost rebar; bearing seat cracked. Not consistent with routine report rating. (severity Severe, urgency ASAP)"
+        ]
+      },
+      "usage": {
+        "input_tokens": 605,
+        "output_tokens": 241,
+        "thinking_tokens": null,
+        "cache_read_tokens": 0
+      },
+      "cost_usd": 0.000181,
+      "latency_ms": 2027,
+      "cache_hit": false,
+      "error": null,
+      "decision": {
+        "decision": "PENDING",
+        "by": null,
+        "at": null,
+        "note": null
+      },
+      "is_sample": false,
+      "extra": {}
+    },
+    {
+      "record_id": "llm-ddd912e8b33d",
+      "created_at": "2026-12-05T18:15:29+00:00",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "purpose": "explain flag",
+      "effort": "low",
+      "structure_numbers": [
+        "B160614RMDOTNBI"
+      ],
+      "bdepts": [
+        "B-16-061"
+      ],
+      "finding_ids": [
+        "B-16-061_4RM_Boston_routine_2024-03-20#1"
+      ],
+      "draft_ids": [],
+      "target": "flag:B160614RMDOTNBI:3",
+      "system_prompt": "You explain one warning flag from a bridge inspection review to a MassDOT district bridge engineer.\nUse only the facts in the message. Do not add any number, date, quantity or rating that is not in the message.\nWrite at most two short sentences in plain words: what the flag means and why it matters for this bridge.\nQuote the evidence text you relied on, exactly as given.",
+      "user_prompt": "Bridge: B-16-061 (I 90 WB over HWY PARSONS ST, Boston)\nFlag code: WORK_DONE_PROBLEM_PERSISTS\nFlag text: Railing: work was logged after the last inspection, but the problem is reported again.\nFinding: Railing: Railing posts loose; section collision-damaged (severity Minor, urgency Schedule)\nEvidence:\n- B-16-061_4RM_Boston_routine_2024-03-20.pdf, page 1: Railing posts loose; section collision-damaged",
+      "prompt_sha256": "6e4f84daed20b76d07529682609a3a317ec59ae7bc19592cd037b56b6f368d86",
+      "prompt_chars": 774,
+      "prompt_truncated": false,
+      "sources": [
+        {
+          "label": "SIMULATED",
+          "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+          "page": 1,
+          "row_id": null,
+          "quote": "Railing posts loose; section collision-damaged",
+          "note": null,
+          "extra": {}
+        }
+      ],
+      "output_text": null,
+      "output_json": {
+        "explanation": "The system flagged that repair work was logged after the last inspection, yet the railing problem was reported again. This means the earlier fix may not have worked, so the railing still needs attention for this bridge.",
+        "quotes": [
+          "Railing: work was logged after the last inspection, but the problem is reported again.",
+          "Railing posts loose; section collision-damaged"
+        ]
+      },
+      "usage": {
+        "input_tokens": 541,
+        "output_tokens": 118,
+        "thinking_tokens": null,
+        "cache_read_tokens": 0
+      },
+      "cost_usd": 0.000113,
+      "latency_ms": 1266,
+      "cache_hit": false,
+      "error": null,
+      "decision": {
+        "decision": "PENDING",
+        "by": null,
+        "at": null,
+        "note": null
+      },
+      "is_sample": false,
+      "extra": {}
+    },
+    {
+      "record_id": "llm-064c10dd1c68",
+      "created_at": "2026-12-05T18:15:28+00:00",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "purpose": "explain flag",
+      "effort": "low",
+      "structure_numbers": [
+        "B160614RMDOTNBI"
+      ],
+      "bdepts": [
+        "B-16-061"
+      ],
+      "finding_ids": [
+        "B-16-061_4RM_Boston_routine_2024-03-20#5"
+      ],
+      "draft_ids": [],
+      "target": "flag:B160614RMDOTNBI:2",
+      "system_prompt": "You explain one warning flag from a bridge inspection review to a MassDOT district bridge engineer.\nUse only the facts in the message. Do not add any number, date, quantity or rating that is not in the message.\nWrite at most two short sentences in plain words: what the flag means and why it matters for this bridge.\nQuote the evidence text you relied on, exactly as given.",
+      "user_prompt": "Bridge: B-16-061 (I 90 WB over HWY PARSONS ST, Boston)\nFlag code: RATING_FINDING_MISMATCH\nFlag text: The report rates the superstructure 5 (Fair) but lists a Critical finding in it. Check the rating.\nFinding: Beams/girders: Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised. (severity Critical, urgency ASAP)\nEvidence:\n- B-16-061_4RM_Boston_routine_2024-03-20.pdf, page 1: Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+      "prompt_sha256": "a39c4c3c9d6197d2234342820dbbda56bdf844b3aa02fa03622a8198b7265bcb",
+      "prompt_chars": 932,
+      "prompt_truncated": false,
+      "sources": [
+        {
+          "label": "SIMULATED",
+          "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+          "page": 1,
+          "row_id": null,
+          "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+          "note": null,
+          "extra": {}
+        }
+      ],
+      "output_text": null,
+      "output_json": {
+        "explanation": "The flag means the report's superstructure condition rating of 5 (Fair) does not agree with a Critical finding listed in the superstructure. This matters because a Fair rating understates the problem on fascia beam 1, where the finding describes a compromised load path, so the rating needs to be checked.",
+        "quotes": [
+          "The report rates the superstructure 5 (Fair) but lists a Critical finding in it. Check the rating.",
+          "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised."
+        ]
+      },
+      "usage": {
+        "input_tokens": 609,
+        "output_tokens": 193,
+        "thinking_tokens": null,
+        "cache_read_tokens": 0
+      },
+      "cost_usd": 0.000157,
+      "latency_ms": 1260,
+      "cache_hit": false,
+      "error": null,
+      "decision": {
+        "decision": "PENDING",
+        "by": null,
+        "at": null,
+        "note": null
+      },
+      "is_sample": false,
+      "extra": {}
+    },
+    {
+      "record_id": "llm-0f1082e9cb9a",
+      "created_at": "2026-12-05T18:15:27+00:00",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "purpose": "explain flag",
+      "effort": "low",
+      "structure_numbers": [
+        "B160614RMDOTNBI"
+      ],
+      "bdepts": [
+        "B-16-061"
+      ],
+      "finding_ids": [
+        "B-16-061_4RM_Boston_routine_2024-03-20#5"
+      ],
+      "draft_ids": [],
+      "target": "flag:B160614RMDOTNBI:1",
+      "system_prompt": "You explain one warning flag from a bridge inspection review to a MassDOT district bridge engineer.\nUse only the facts in the message. Do not add any number, date, quantity or rating that is not in the message.\nWrite at most two short sentences in plain words: what the flag means and why it matters for this bridge.\nQuote the evidence text you relied on, exactly as given.",
+      "user_prompt": "Bridge: B-16-061 (I 90 WB over HWY PARSONS ST, Boston)\nFlag code: CRITICAL_NOT_IMMEDIATE\nFlag text: Beams/girders: marked Critical but urgency is ASAP. The MassDOT handbook says critical deficiencies need Immediate action.\nFinding: Beams/girders: Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised. (severity Critical, urgency ASAP)\nEvidence:\n- B-16-061_4RM_Boston_routine_2024-03-20.pdf, page 1: Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.\n- bih_chapter4.pdf: MassDOT Bridge Inspection Handbook ch. 4, s. 4.5.8 and urgency codes",
+      "prompt_sha256": "0d29975f666a3930f91a067182f8c0e8432c9ee662d185c14563002487f2c9db",
+      "prompt_chars": 1044,
+      "prompt_truncated": false,
+      "sources": [
+        {
+          "label": "SIMULATED",
+          "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+          "page": 1,
+          "row_id": null,
+          "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+          "note": null,
+          "extra": {}
+        },
+        {
+          "label": "REAL",
+          "file": "data/bridges/rules/PUBLIC_massdot_inspection_handbook/bih_chapter4.pdf",
+          "page": null,
+          "row_id": null,
+          "quote": null,
+          "note": "MassDOT Bridge Inspection Handbook ch. 4, s. 4.5.8 and urgency codes",
+          "extra": {}
+        }
+      ],
+      "output_text": null,
+      "output_json": {
+        "explanation": "The flag means the finding is rated Critical in severity, but its recommended urgency is ASAP instead of Immediate, which the MassDOT handbook says critical deficiencies require. This matters because the fascia beam shows 100% section loss of its bottom flange over 3 ft with a perforated web, and the load path is compromised, so the urgency mismatch could delay action on a serious structural hazard.",
+        "quotes": [
+          "Beams/girders: marked Critical but urgency is ASAP. The MassDOT handbook says critical deficiencies need Immediate action.",
+          "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+          "(severity Critical, urgency ASAP)"
+        ]
+      },
+      "usage": {
+        "input_tokens": 676,
+        "output_tokens": 258,
+        "thinking_tokens": null,
+        "cache_read_tokens": 0
+      },
+      "cost_usd": 0.000197,
+      "latency_ms": 1650,
+      "cache_hit": false,
+      "error": null,
+      "decision": {
+        "decision": "PENDING",
+        "by": null,
+        "at": null,
+        "note": null
+      },
+      "is_sample": false,
+      "extra": {}
+    },
+    {
+      "record_id": "llm-ee8cb5f7d479",
+      "created_at": "2026-12-05T18:15:25+00:00",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "purpose": "explain flag",
+      "effort": "low",
+      "structure_numbers": [
+        "B160614RMDOTNBI"
+      ],
+      "bdepts": [
+        "B-16-061"
+      ],
+      "finding_ids": [
+        "B-16-061_4RM_Boston_routine_2024-03-20#5"
+      ],
+      "draft_ids": [],
+      "target": "flag:B160614RMDOTNBI:0",
+      "system_prompt": "You explain one warning flag from a bridge inspection review to a MassDOT district bridge engineer.\nUse only the facts in the message. Do not add any number, date, quantity or rating that is not in the message.\nWrite at most two short sentences in plain words: what the flag means and why it matters for this bridge.\nQuote the evidence text you relied on, exactly as given.",
+      "user_prompt": "Bridge: B-16-061 (I 90 WB over HWY PARSONS ST, Boston)\nFlag code: POSSIBLE_CRITICAL_FINDING\nFlag text: Beams/girders: \"Fascia beam 1: 100% section loss of bottom flange over 3 ft near...\" (Critical, ASAP). An engineer should decide whether this is a critical deficiency.\nFinding: Beams/girders: Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised. (severity Critical, urgency ASAP)\nEvidence:\n- B-16-061_4RM_Boston_routine_2024-03-20.pdf, page 1: Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+      "prompt_sha256": "2a7be319f9e57c30d94be8acfb70ad3644ce5cee3915409da5720a64171b04af",
+      "prompt_chars": 1003,
+      "prompt_truncated": false,
+      "sources": [
+        {
+          "label": "SIMULATED",
+          "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+          "page": 1,
+          "row_id": null,
+          "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+          "note": null,
+          "extra": {}
+        }
+      ],
+      "output_text": null,
+      "output_json": {
+        "explanation": "The system flagged this bridge as a possible critical finding because fascia beam 1 has lost all of its bottom flange over a 3 ft length near the south bearing, and its web is perforated. The flag is marked Critical with ASAP urgency, so an engineer must decide whether it is a critical deficiency. This matters because the report states the load path is compromised.",
+        "quotes": [
+          "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+          "An engineer should decide whether this is a critical deficiency."
+        ]
+      },
+      "usage": {
+        "input_tokens": 645,
+        "output_tokens": 198,
+        "thinking_tokens": null,
+        "cache_read_tokens": 0
+      },
+      "cost_usd": 0.000163,
+      "latency_ms": 3209,
+      "cache_hit": false,
+      "error": null,
+      "decision": {
+        "decision": "PENDING",
+        "by": null,
+        "at": null,
+        "note": null
+      },
+      "is_sample": false,
+      "extra": {}
+    },
+    {
+      "record_id": "llm-4916cf392584",
+      "created_at": "2026-12-05T18:15:22+00:00",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "purpose": "explain flag",
+      "effort": "low",
+      "structure_numbers": [
+        "A130010KBDOTNBI"
+      ],
+      "bdepts": [
+        "A-13-001"
+      ],
+      "finding_ids": [
+        "A-13-001_0KB_Ashfield_special_2026-08-07#5"
+      ],
+      "draft_ids": [],
+      "target": "flag:A130010KBDOTNBI:0",
+      "system_prompt": "You explain one warning flag from a bridge inspection review to a MassDOT district bridge engineer.\nUse only the facts in the message. Do not add any number, date, quantity or rating that is not in the message.\nWrite at most two short sentences in plain words: what the flag means and why it matters for this bridge.\nQuote the evidence text you relied on, exactly as given.",
+      "user_prompt": "Bridge: A-13-001 (ST112 ASHFIELD MT over WATER CLESSON BROOK, Ashfield)\nFlag code: POSSIBLE_CRITICAL_FINDING\nFlag text: Scour: \"Following the July 29, 2026 flood, undermining up to 2 ft deep...\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.\nFinding: Scour: Following the July 29, 2026 flood, undermining up to 2 ft deep beneath the west abutment footing; riprap displaced downstream. (severity Critical, urgency Immediate)\nEvidence:\n- A-13-001_0KB_Ashfield_special_2026-08-07.pdf, page 1: Following the July 29, 2026 flood, undermining up to 2 ft deep beneath the west abutment footing; riprap displaced downstream.",
+      "prompt_sha256": "84963a760ab4c6beaa75fc3d90dcd951dfa22233cbbca057b47fb258b3e62af1",
+      "prompt_chars": 1030,
+      "prompt_truncated": false,
+      "sources": [
+        {
+          "label": "SIMULATED",
+          "file": "data/bridges/docs/SIMULATED_inspection_reports/A-13-001_0KB_Ashfield_special_2026-08-07.pdf",
+          "page": 1,
+          "row_id": null,
+          "quote": "Following the July 29, 2026 flood, undermining up to 2 ft deep beneath the west abutment footing; riprap displaced downstream.",
+          "note": null,
+          "extra": {}
+        }
+      ],
+      "output_text": null,
+      "output_json": {
+        "explanation": "The review flagged a possible critical finding because scour after the July 29, 2026 flood may have undermined the west abutment footing up to 2 ft deep, and riprap was displaced downstream. It is marked Critical and Immediate, so an engineer must decide whether it is a critical deficiency.",
+        "quotes": [
+          "Following the July 29, 2026 flood, undermining up to 2 ft deep beneath the west abutment footing; riprap displaced downstream.",
+          "An engineer should decide whether this is a critical deficiency."
+        ]
+      },
+      "usage": {
+        "input_tokens": 653,
+        "output_tokens": 178,
+        "thinking_tokens": null,
+        "cache_read_tokens": 0
+      },
+      "cost_usd": 0.000154,
+      "latency_ms": 7003,
+      "cache_hit": false,
+      "error": null,
+      "decision": {
+        "decision": "PENDING",
+        "by": null,
+        "at": null,
+        "note": null
+      },
+      "is_sample": false,
+      "extra": {}
+    }
+  ],
+  "notes": [
+    "One record per LLM call, from data/audit/llm_calls.jsonl. Decisions on drafts are recorded in the browser approvals log."
+  ],
+  "extra": {}
+}

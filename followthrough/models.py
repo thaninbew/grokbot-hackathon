@@ -32,7 +32,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Type, TypeVar, Union, get_args, get_origin, get_type_hints
 
-CONTRACT_VERSION = "0.2.0"
+CONTRACT_VERSION = "0.3.0"
 
 
 # ---------------------------------------------------------------------------
@@ -166,6 +166,15 @@ class ReviewAction(str, Enum):
     APPROVE = "APPROVE"
     EDIT = "EDIT"
     REJECT = "REJECT"
+
+
+class LlmDecision(str, Enum):
+    """What a person decided about the text an LLM call produced."""
+
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    EDITED = "EDITED"
+    REJECTED = "REJECTED"
 
 
 # ---------------------------------------------------------------------------
@@ -453,6 +462,8 @@ class Flag:
     plain_text: str  # what a judge or engineer reads
     finding_id: Optional[str] = None
     evidence: List[SourceRef] = field(default_factory=list)
+    explanation: Optional[str] = None  # plain-language "why this matters", written by an LLM
+    audit_record_id: Optional[str] = None  # LlmAuditRecord that wrote `explanation`
     extra: Dict[str, Any] = field(default_factory=dict)
 
 
@@ -467,6 +478,7 @@ class NextStep:
     draft_ids: List[str] = field(default_factory=list)
     evidence: List[SourceRef] = field(default_factory=list)
     written_by: str = "template"  # "template" or "llm:<model>"
+    audit_record_id: Optional[str] = None  # LlmAuditRecord that wrote action/reason, if an LLM did
     extra: Dict[str, Any] = field(default_factory=dict)
 
 
@@ -484,6 +496,7 @@ class Draft:
     status: DraftStatus = DraftStatus.DRAFT
     created_by: str = "template"  # "template" or "llm:<model>"
     created_at: Optional[str] = None
+    audit_record_id: Optional[str] = None  # LlmAuditRecord that wrote body/fields, if an LLM did
     extra: Dict[str, Any] = field(default_factory=dict)
 
 
@@ -498,6 +511,70 @@ class ApprovalLogEntry:
     action: ReviewAction
     note: Optional[str] = None
     draft_hash: Optional[str] = None  # sha256 of the body that was approved
+    extra: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class LlmUsage:
+    """Token counts as the provider reported them. None when it did not report one."""
+
+    input_tokens: Optional[int] = None
+    output_tokens: Optional[int] = None
+    thinking_tokens: Optional[int] = None
+    cache_read_tokens: Optional[int] = None
+
+
+@dataclass
+class LlmHumanDecision:
+    """The person's decision on what the call produced. Mirrors the approvals log."""
+
+    decision: LlmDecision = LlmDecision.PENDING
+    by: Optional[str] = None  # role or reviewer name as entered, never inferred
+    at: Optional[str] = None  # ISO 8601 timestamp
+    note: Optional[str] = None
+
+
+@dataclass
+class LlmAuditRecord:
+    """One LLM call, provider-neutral (Claude API, grok CLI, ...). Written by followthrough/audit.py."""
+
+    record_id: str  # "llm-<12 hex>"; AI-written fields carry it as audit_record_id
+    created_at: str  # ISO 8601 with timezone
+    provider: str  # "anthropic", "xai-grok-cli", ... ; "sample" for a fixture that called no model
+    model: str
+    purpose: str  # "explain flag", "draft next step", "urgency review", ...
+    effort: Optional[str] = None  # "low", "medium", "high", ... as sent
+    structure_numbers: List[str] = field(default_factory=list)
+    bdepts: List[str] = field(default_factory=list)
+    finding_ids: List[str] = field(default_factory=list)
+    draft_ids: List[str] = field(default_factory=list)
+    target: Optional[str] = None  # what it wrote: "draft:<draft_id>", "next_step:<structure_number>:<step_no>", "flag:<structure_number>:<index>"
+    system_prompt: Optional[str] = None
+    user_prompt: Optional[str] = None  # full text, or an excerpt when prompt_truncated
+    prompt_sha256: Optional[str] = None  # of system + "\n\n" + full user prompt
+    prompt_chars: Optional[int] = None
+    prompt_truncated: bool = False
+    sources: List[SourceRef] = field(default_factory=list)  # the evidence it was shown
+    output_text: Optional[str] = None
+    output_json: Optional[Dict[str, Any]] = None  # raw structured output, as returned
+    usage: LlmUsage = field(default_factory=LlmUsage)
+    cost_usd: Optional[float] = None
+    latency_ms: Optional[int] = None
+    cache_hit: bool = False
+    error: Optional[str] = None
+    decision: LlmHumanDecision = field(default_factory=LlmHumanDecision)
+    is_sample: bool = False  # True for fixture records: no model was called
+    extra: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class LlmAuditLog:
+    """Top-level file: data/processed/audit.json, served as web/public/data/audit.json."""
+
+    generated_at: str
+    contract_version: str = CONTRACT_VERSION
+    records: List[LlmAuditRecord] = field(default_factory=list)  # newest first
+    notes: List[str] = field(default_factory=list)
     extra: Dict[str, Any] = field(default_factory=dict)
 
 

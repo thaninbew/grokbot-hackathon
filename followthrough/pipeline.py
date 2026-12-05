@@ -9,9 +9,11 @@ from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
 from followthrough import CONTRACT_VERSION
+from followthrough.audit import build_log, load_ledger, write_log
 from followthrough.compare import classify, compare_bridge, counts
 from followthrough.config import CURRENT_DIR, PRIOR_DIR, PROCESSED, SCANNED_DIR, WEB_PUBLIC, today
 from followthrough.drafts import OPEN_STATUSES, attention_for, build_drafts, next_steps_for
+from followthrough.explain import explain_views
 from followthrough.flags import flags_for, history_for_report
 from followthrough.integrations import CrewPlanner, funding_for, index_stip, price_for
 from followthrough.load import (
@@ -110,6 +112,7 @@ def build() -> Dataset:
         if photo:
             views[-1].extra["photo"] = photo
     views.sort(key=lambda v: v.sort_key)
+    explain_views(views)
 
     # summary
     check = ExtractionCheck()
@@ -152,6 +155,9 @@ def build() -> Dataset:
 def write(ds: Dataset) -> None:
     dump_json(ds, PROCESSED / "dataset.json")
     dump_json(ds, WEB_PUBLIC / "data" / "dataset.json")
+    write_log(build_log(list(load_ledger().values()),
+                        notes=["One record per LLM call, from data/audit/llm_calls.jsonl. Decisions on drafts are "
+                               "recorded in the browser approvals log."]))
     dest = WEB_PUBLIC / "reports"
     dest.mkdir(parents=True, exist_ok=True)
     for src_dir in (CURRENT_DIR, PRIOR_DIR):

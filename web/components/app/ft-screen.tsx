@@ -1,11 +1,12 @@
 "use client"
 
-import { DownloadIcon, HistoryIcon } from "lucide-react"
+import { DownloadIcon, HistoryIcon, ReceiptTextIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 
+import { AuditProvider } from "@/components/app/audit-trail"
 import { Wordmark } from "@/components/app/ft-brand"
 import { AttentionDot } from "@/components/app/ft-bits"
 import { FtChat } from "@/components/app/ft-chat"
@@ -138,6 +139,7 @@ export function FtScreen() {
   }
 
   return (
+    <AuditProvider>
     <div className="flex h-svh flex-col md:flex-row">
       {/* left: queue, shrinks to a rail when a bridge is open */}
       <section
@@ -152,6 +154,11 @@ export function FtScreen() {
             <Wordmark compact={open} />
           </Link>
           <div className="ml-auto flex items-center">
+            <Button asChild variant="ghost" size="sm" aria-label="AI Audit" title="AI Audit">
+              <Link href="/audit">
+                <ReceiptTextIcon aria-hidden="true" />
+              </Link>
+            </Button>
             <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)} aria-label="Approvals" title="Approvals">
               <HistoryIcon aria-hidden="true" />
               {approved.size ? approved.size : null}
@@ -289,5 +296,6 @@ export function FtScreen() {
         </SheetContent>
       </Sheet>
     </div>
+    </AuditProvider>
   )
 }

@@ -1,38 +1,41 @@
 "use client"
 
-import { ArrowLeftIcon, DownloadIcon, HistoryIcon, UserRoundCheckIcon } from "lucide-react"
+import { ArrowLeftIcon, DownloadIcon, HistoryIcon, ReceiptTextIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 import Link from "next/link"
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react"
 import { toast } from "sonner"
 
-import { ApproverDialog } from "@/components/app/ft-approver"
+import { AuditProvider } from "@/components/app/audit-trail"
 import { AttentionDot } from "@/components/app/ft-bits"
 import { Wordmark } from "@/components/app/ft-brand"
 import { FtChat } from "@/components/app/ft-chat"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
 import { FtQueue, matchesFilter, type QueueFilter } from "@/components/app/ft-queue"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Map, MapControls, MapMarker, MarkerContent, MarkerTooltip, useMap } from "@/components/ui/map"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { BridgeView, Dataset, Draft } from "@/lib/contract"
+import { when } from "@/lib/audit"
 import {
+  decisionLabel,
   draftSources,
   findingIndex,
+  latestDecisions,
   loadDataset,
   logToCsv,
   nameOf,
   plainOf,
   useApprovals,
-  useApprover,
-  whenText,
-  type Approver,
   type LogEntry,
 } from "@/lib/ft"
+import { CURRENT_USER, initials, reviewerLabel, sampleLog } from "@/lib/reviewers"
 import { cn } from "@/lib/utils"
 
 const HOME: [number, number] = [-71.9, 42.38]
@@ -119,11 +122,8 @@ export function FtScreen() {
   const [draft, setDraft] = useState<Draft | null>(null)
   const [logOpen, setLogOpen] = useState(false)
   const [chatOpen, setChatOpen] = useState(false)
-  const [askWho, setAskWho] = useState(false)
-  const pending = useRef<{ d: Draft; body: string } | null>(null)
   const [slot, setSlot] = useState<DOMRect | null>(null)
-  const { log, save, approved, approvals } = useApprovals()
-  const { approver, saveApprover } = useApprover()
+  const { log, save } = useApprovals()
 
   useEffect(() => {
     loadDataset()
@@ -136,6 +136,8 @@ export function FtScreen() {
     const words = searchWords(search)
     return all.filter((v) => matchesFilter(v, filter) && (!words.length || words.every((w) => haystack(v).includes(w))))
   }, [all, filter, search])
+  const entries = useMemo(() => [...(data ? sampleLog(data) : []), ...log].sort((a, b) => a.at.localeCompare(b.at)), [data, log])
+  const decisions = useMemo(() => latestDecisions(entries), [entries])
   const view = all.find((v) => v.bridge.structure_number === selected)
   const open = !!view
   const visible = new Set(list.map((v) => v.bridge.structure_number))
@@ -176,22 +178,24 @@ export function FtScreen() {
     document.getElementById("ft-detail-scroll")?.scrollTo({ top: 0 })
   }
 
-  function record(d: Draft, body: string, who: Approver) {
+  function decide(d: Draft, body: string, action: "APPROVED_NOT_SENT" | "REJECTED", reason?: string) {
     const entry: LogEntry = {
       at: new Date().toISOString(),
       draft_id: d.draft_id,
       bdept: view?.bridge.bdept ?? d.structure_number,
       title: d.title,
-      action: "APPROVED_NOT_SENT",
+      action,
       body,
       written_by: d.created_by ?? "template",
-      approved_by: who.name,
-      approver_role: who.role,
+      reviewer: CURRENT_USER.name,
+      role: CURRENT_USER.role,
+      edited: action === "APPROVED_NOT_SENT" && body.trim() !== (d.body_markdown ?? "").trim(),
+      reason,
     }
     const next = [...log, entry]
     save(next)
-    toast(`Approved by ${who.name}`, {
-      description: `${d.title} · not sent`,
+    toast(`${action === "REJECTED" ? "Rejected" : "Approved"} by ${CURRENT_USER.name}`, {
+      description: `${d.title} · ${decisionLabel(entry).toLowerCase()}`,
       action: {
         label: "Undo",
         onClick: () => save([...next, { ...entry, at: new Date().toISOString(), action: "UNDONE" }]),
@@ -199,36 +203,51 @@ export function FtScreen() {
     })
   }
 
-  function approve(d: Draft, body: string) {
-    if (!approver) {
-      pending.current = { d, body }
-      setAskWho(true)
-      return
-    }
-    record(d, body, approver)
-  }
-
   function exportCsv() {
-    const blob = new Blob([logToCsv(log)], { type: "text/csv" })
+    const blob = new Blob([logToCsv(entries)], { type: "text/csv" })
     const a = document.createElement("a")
     a.href = URL.createObjectURL(blob)
-    a.download = "hindsight-approvals.csv"
+    a.download = "hindsight-decisions.csv"
     a.click()
   }
 
-  const approvalsButton = (
-    <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)}>
-      <HistoryIcon aria-hidden="true" /> Approvals{approved.size ? ` (${approved.size})` : ""}
-    </Button>
-  )
-  const whoButton = (
-    <Button variant="ghost" size="sm" onClick={() => setAskWho(true)} title="Who is approving">
-      <UserRoundCheckIcon aria-hidden="true" />
-      <span className="max-w-40 truncate">{approver ? approver.name : "Sign in to approve"}</span>
-    </Button>
+  const headerButtons = (
+    <>
+      <Button asChild variant="ghost" size="sm" aria-label="AI Audit" title="AI Audit">
+        <Link href="/audit">
+          <ReceiptTextIcon aria-hidden="true" />
+        </Link>
+      </Button>
+      <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)} aria-label="Decisions" title="Decisions">
+        <HistoryIcon aria-hidden="true" />
+        {decisions.size ? decisions.size : null}
+      </Button>
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button variant="ghost" size="icon-sm" aria-label={`Signed in as ${CURRENT_USER.name}`} title={CURRENT_USER.name} className="rounded-full">
+            <Avatar size="sm">
+              <AvatarFallback>{initials(CURRENT_USER.name)}</AvatarFallback>
+            </Avatar>
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent align="end" className="w-64">
+          <div className="flex items-center gap-3">
+            <Avatar>
+              <AvatarFallback>{initials(CURRENT_USER.name)}</AvatarFallback>
+            </Avatar>
+            <div className="flex min-w-0 flex-col">
+              <span className="text-sm font-medium">{CURRENT_USER.name}</span>
+              <span className="text-xs text-muted-foreground">{CURRENT_USER.role}</span>
+              <span className="text-xs text-muted-foreground">{CURRENT_USER.office}</span>
+            </div>
+          </div>
+        </PopoverContent>
+      </Popover>
+    </>
   )
 
   return (
+    <AuditProvider>
     <div className="flex h-svh flex-col md:flex-row">
       {/* queue */}
       <section aria-label="Bridges" className="order-2 flex min-h-0 flex-1 flex-col border-r bg-background md:order-1 md:w-[360px] md:flex-none">
@@ -236,12 +255,7 @@ export function FtScreen() {
           <Link href="/" aria-label="Hindsight home" className="flex min-w-0">
             <Wordmark />
           </Link>
-          <div className="ml-auto flex items-center">
-            <Button variant="ghost" size="icon-sm" onClick={() => setLogOpen(true)} aria-label="Approvals" title="Approvals">
-              <HistoryIcon aria-hidden="true" />
-            </Button>
-            <ThemeToggle />
-          </div>
+          <div className="ml-auto flex shrink-0 items-center">{headerButtons}</div>
         </header>
         {error ? (
           <Alert variant="destructive" className="m-4 w-auto">
@@ -324,14 +338,10 @@ export function FtScreen() {
             <Link href="/" aria-label="Hindsight home" className="hidden sm:flex">
               <Wordmark />
             </Link>
-            <div className="ml-auto flex items-center gap-0.5">
-              <span className="hidden md:flex">{whoButton}</span>
-              <span className="hidden sm:flex">{approvalsButton}</span>
-              <ThemeToggle />
-            </div>
+            <div className="ml-auto flex shrink-0 items-center">{headerButtons}</div>
           </header>
           <div id="ft-detail-scroll" className="min-h-0 flex-1 overflow-y-auto">
-            <FtDetail key={view.bridge.structure_number} view={view} approved={approved} approvals={approvals} onOpenDraft={setDraft} />
+            <FtDetail key={view.bridge.structure_number} view={view} decisions={decisions} onOpenDraft={setDraft} />
           </div>
         </div>
       ) : null}
@@ -342,70 +352,58 @@ export function FtScreen() {
 
       <FtDraftSheet
         draft={draft}
-        approved={draft ? approved.has(draft.draft_id) : false}
-        approval={draft ? approvals[draft.draft_id] : undefined}
-        approver={approver}
+        decision={draft ? decisions.get(draft.draft_id) ?? null : null}
         sources={draft && view ? draftSources(draft, findingIndex(view)) : []}
         onClose={() => setDraft(null)}
-        onApprove={approve}
-      />
-
-      <ApproverDialog
-        open={askWho}
-        initial={approver}
-        onOpenChange={(o) => {
-          setAskWho(o)
-          if (!o) pending.current = null
-        }}
-        onSave={(a) => {
-          saveApprover(a)
-          setAskWho(false)
-          const p = pending.current
-          pending.current = null
-          if (p) record(p.d, p.body, a)
-          else toast(`Signed in as ${a.name}`, { description: a.role })
-        }}
+        onApprove={(d, body) => decide(d, body, "APPROVED_NOT_SENT")}
+        onReject={(d, body, reason) => decide(d, body, "REJECTED", reason)}
       />
 
       <Sheet open={logOpen} onOpenChange={setLogOpen}>
         <SheetContent className="flex flex-col data-[side=right]:w-full data-[side=right]:sm:max-w-md">
           <SheetHeader>
-            <SheetTitle>Approvals</SheetTitle>
-            <SheetDescription>Who signed off on what, and when. Saved in this browser. Nothing is sent.</SheetDescription>
+            <SheetTitle>Decisions</SheetTitle>
+            <SheetDescription>Who approved or rejected what, and when. Saved in this browser. Nothing is sent.</SheetDescription>
           </SheetHeader>
-          <div className="px-4">{whoButton}</div>
           <div className="min-h-0 flex-1 overflow-y-auto px-4">
-            {log.length === 0 ? (
-              <p className="py-6 text-center text-sm text-muted-foreground">No approvals yet.</p>
+            {entries.length === 0 ? (
+              <p className="py-6 text-center text-sm text-muted-foreground">No decisions yet.</p>
             ) : (
               <ul className="flex flex-col divide-y">
-                {[...log].reverse().map((e, i) => (
-                  <li key={i} className="flex flex-col gap-0.5 py-2.5">
-                    <span className="text-[0.8125rem] font-medium">{e.title}</span>
-                    <span className="text-xs">
-                      {e.action === "UNDONE" ? "Approval undone" : "Approved, not sent"}
-                      {e.approved_by ? (
-                        <>
-                          {" "}by <span className="font-medium">{e.approved_by}</span>
-                          {e.approver_role ? <span className="text-muted-foreground">, {e.approver_role}</span> : null}
-                        </>
-                      ) : null}
-                    </span>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {e.bdept} · {whenText(e.at)}
-                    </span>
+                {[...entries].reverse().map((e, i) => (
+                  <li key={i} className="flex gap-3 py-2.5">
+                    <Avatar size="sm" className="mt-0.5">
+                      <AvatarFallback>{initials(e.reviewer ?? "?")}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <div className="flex items-center gap-2">
+                        <span className="min-w-0 truncate text-[0.8125rem] font-medium">{e.title}</span>
+                        {e.sample ? <Badge variant="outline" className="shrink-0">Sample</Badge> : null}
+                      </div>
+                      <span className="text-xs">
+                        <span className={e.action === "REJECTED" ? "text-critical-fg" : e.action === "UNDONE" ? "text-muted-foreground" : "text-success-fg"}>
+                          {decisionLabel(e)}
+                        </span>{" "}
+                        <span className="text-muted-foreground">by {reviewerLabel(e)}</span>
+                      </span>
+                      {e.reason ? <span className="text-xs text-muted-foreground">“{e.reason}”</span> : null}
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {e.bdept} · {when(e.at)}
+                      </span>
+                    </div>
                   </li>
                 ))}
               </ul>
             )}
           </div>
           <div className="p-4">
-            <Button className="w-full" disabled={log.length === 0} onClick={exportCsv}>
+            <Button className="w-full" disabled={entries.length === 0} onClick={exportCsv}>
               <DownloadIcon aria-hidden="true" /> Export CSV
             </Button>
           </div>
         </SheetContent>
       </Sheet>
     </div>
+    </AuditProvider>
   )
 }

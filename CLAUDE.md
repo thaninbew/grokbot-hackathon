@@ -98,7 +98,7 @@ written_by = f"llm:{default_model()}" if out else "template"
   - Below 1024 px the right column is hidden and so is the map card.
   - The chat button sits fixed at the bottom right, solid dark so it stands out on white.
 - Layout (phones): the map is on top and the queue below; the bridge page is full-screen without a map.
-- `ft-screen.tsx`: data loading, search (word-based; `FILLER` words ignored; `NICKNAMES` plus `plain.search_terms`), map modes (`full` / `card` / `hidden` / `inline`), the bridge-page header, the approvals log and the approver dialog.
+- `ft-screen.tsx`: data loading, search (word-based; `FILLER` words ignored; `NICKNAMES` plus `plain.search_terms`), map modes (`full` / `card` / `hidden` / `inline`), the bridge-page header (AI Audit link, Decisions log, signed-in avatar) and `decide()` for approve/reject.
 - `ft-queue.tsx`: figures, search, filters and **How labels work** (from `ft-brand.tsx`). Compact mode exists but is unused now.
 - `ft-detail.tsx` (full page, two columns), in reading order:
   1. name, official NBI name, "Also known as", facts;
@@ -110,7 +110,7 @@ written_by = f"llm:{default_model()}" if out else "template"
   7. the accordion **How Hindsight decided (for engineers)**.
 
   The right column holds the map slot, the photo, quick facts (latest and previous inspection, owner, funding) and the report button.
-- Approvals carry a person. `useApprover()` in `lib/ft.ts` keeps `{name, role}` in localStorage, and `ft-approver.tsx` asks for it the first time someone approves; it stands in for a real sign-in. The name and role go into the log entry (`approved_by`, `approver_role`), the toast, the draft's "Reviewed by" stamp, the approvals sheet and the CSV.
+- Decisions carry a person. The signed-in reviewer is `CURRENT_USER` in `lib/reviewers.ts` (a stand-in for real sign-in); `sampleLog()` adds labelled sample decisions by other reviewers. Each log entry stores `reviewer`, `role`, `edited` and `reason`, which show in the toast ("Approved by …"), the draft buttons ("Critical log approved by …"), the draft's "Reviewed by" stamp, the Decisions sheet and the CSV. `latestDecisions()` gives the standing decision per draft.
 - `ft-draft-sheet.tsx` + `ft-doc.tsx`: drafts render as a document. `ft-doc.tsx` parses the markdown dialect written by `drafts.py` (`#`, `##`, `>`, `- [ ]`, `- `, `1. `, `| k | v |`, `*note*`, `____` blanks). Edit/Preview toggle, Copy, Approve.
 - `ft-chat.tsx`: streaming chat. Bridge numbers in answers become links that open that bridge.
 - Attention labels: `POSSIBLE_CRITICAL` → red "Urgent"; `WORSENED` → amber "Getting worse"; `NOT_DONE` → amber "Not fixed"; `NEW` → neutral "To schedule"; `NONE` → green "Minor only". Per-problem tags also include "Check the report" (Minor/Moderate but Immediate) and "Repair logged since" (a repair logged after the latest inspection).

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import type { BridgeView } from "@/lib/contract"
 import { BDEPT_RE, nameOf } from "@/lib/ft"
-import { cn } from "@/lib/utils"
+import { cn, withBasePath } from "@/lib/utils"
 
 type Msg = { role: "user" | "assistant"; content: string }
 
@@ -89,7 +89,7 @@ export function FtChat({
 
   const suggestions = selected
     ? [`What's wrong with ${selected.bridge.bdept}, in simple terms?`, "Why is this bridge labelled the way it is?", "What would you fix first here?"]
-    : ["Which bridges need a call today?", "Which problems have waited the longest for a repair?", "Which poor bridges have no funding?"]
+    : ["Which bridges need a call today?", "Which problems have waited the longest for a repair?", "Which poor bridges are not in the state plan?"]
 
   async function ask(q: string) {
     const question = q.trim()
@@ -99,7 +99,7 @@ export function FtChat({
     setInput("")
     setBusy(true)
     try {
-      const res = await fetch("/api/chat", {
+      const res = await fetch(withBasePath("/api/chat"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ messages: next, selected: selected?.bridge.structure_number ?? null }),

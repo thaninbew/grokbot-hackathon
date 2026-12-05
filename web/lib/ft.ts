@@ -11,6 +11,7 @@ import type {
   SourceRef,
 } from "@/lib/contract"
 import type { Flag } from "@/lib/bridges"
+import { withBasePath } from "@/lib/utils"
 
 export const ATTENTION: Record<Attention, { flag: Flag | "new"; label: string }> = {
   POSSIBLE_CRITICAL: { flag: "critical", label: "Urgent" },
@@ -69,7 +70,7 @@ export function draftSources(d: Draft, idx: Record<string, Finding>): SourceRef[
 }
 
 export async function loadDataset(): Promise<Dataset> {
-  const res = await fetch("/data/dataset.json")
+  const res = await fetch(withBasePath("/data/dataset.json"))
   if (!res.ok) throw new Error(`dataset.json: ${res.status}`)
   return res.json()
 }
@@ -88,7 +89,7 @@ export function sourceHref(s: SourceRef | null | undefined): string | null {
   if (s.file.startsWith("http")) return s.file
   if (s.file.endsWith(".pdf") && s.file.includes("SIMULATED_inspection_reports")) {
     const name = s.file.split("/").pop()
-    return `/reports/${name}${s.page ? `#page=${s.page}` : ""}`
+    return withBasePath(`/reports/${name}${s.page ? `#page=${s.page}` : ""}`)
   }
   return null
 }
@@ -131,49 +132,64 @@ export type LogEntry = {
   draft_id: string
   bdept: string
   title: string
-  action: "APPROVED_NOT_SENT" | "UNDONE"
+  action: "APPROVED_NOT_SENT" | "REJECTED" | "UNDONE"
   body: string
   written_by?: string
-  approved_by?: string
-  approver_role?: string
+  reviewer?: string
+  role?: string
+  edited?: boolean
+  reason?: string
+  sample?: boolean
 }
 
 const KEY = "ft-approvals-v1" // key kept so earlier approvals survive the rename
 
+export function readApprovalLog(): LogEntry[] {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) ?? "[]")
+  } catch {
+    return []
+  }
+}
+
 export function useApprovals() {
   const [log, setLog] = useState<LogEntry[]>([])
   useEffect(() => {
-    try {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from localStorage after mount
-      setLog(JSON.parse(localStorage.getItem(KEY) ?? "[]"))
-    } catch {
-      setLog([])
-    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from localStorage after mount
+    setLog(readApprovalLog())
   }, [])
   const save = useCallback((next: LogEntry[]) => {
     setLog(next)
     localStorage.setItem(KEY, JSON.stringify(next))
   }, [])
-  const approved = new Set<string>()
-  const approvals: Record<string, LogEntry> = {}
-  for (const e of log) {
-    if (e.action === "APPROVED_NOT_SENT") {
-      approved.add(e.draft_id)
-      approvals[e.draft_id] = e
-    } else {
-      approved.delete(e.draft_id)
-      delete approvals[e.draft_id]
-    }
+  return { log, save }
+}
+
+/** Latest standing decision per draft; an UNDONE entry clears it. */
+export function latestDecisions(entries: LogEntry[]): Map<string, LogEntry> {
+  const m = new Map<string, LogEntry>()
+  for (const e of entries) {
+    if (e.action === "UNDONE") m.delete(e.draft_id)
+    else m.set(e.draft_id, e)
   }
-  return { log, save, approved, approvals }
+  return m
+}
+
+export function decisionLabel(e: LogEntry): string {
+  if (e.action === "UNDONE") return "Undone"
+  if (e.action === "REJECTED") return "Rejected"
+  return e.edited ? "Approved with edits, not sent" : "Approved, not sent"
 }
 
 export function logToCsv(log: LogEntry[]): string {
   const esc = (s: string) => `"${s.replaceAll('"', '""')}"`
+  const head = "at,draft_id,bridge,title,action,edited,reviewer,role,reason,written_by,sample,body"
   const rows = log.map((e) =>
-    [e.at, e.draft_id, e.bdept, e.title, e.action, e.approved_by ?? "", e.approver_role ?? "", e.written_by ?? "", e.body].map(esc).join(",")
+    [e.at, e.draft_id, e.bdept, e.title, e.action, e.edited ? "yes" : "no", e.reviewer ?? "", e.role ?? "", e.reason ?? "", e.written_by ?? "", e.sample ? "yes" : "no", e.body]
+      .map(esc)
+      .join(",")
   )
-  return ["at,draft_id,bridge,title,action,approved_by,approver_role,written_by,body", ...rows].join("\n")
+  return [head, ...rows].join("\n")
 }
 
 // ---------------- plain-language layer (BridgeView.extra.plain, built by followthrough/plain.py) ----------------
@@ -249,7 +265,8 @@ export function plainOf(v: BridgeView): Plain | null {
 }
 
 export function photoOf(v: BridgeView): Photo | null {
-  return (v.extra?.photo as Photo | undefined) ?? null
+  const photo = v.extra?.photo as Photo | undefined
+  return photo ? { ...photo, src: withBasePath(photo.src) } : null
 }
 
 export function nameOf(v: BridgeView): string {
@@ -266,28 +283,6 @@ export function monthYear(iso: string | null | undefined): string {
 export const BDEPT_RE = /\b([A-Z]-\d{2}-\d{3})\b/g
 
 // ---------------- who is approving (browser only; a stand-in for real sign-in) ----------------
-
-export type Approver = { name: string; role: string }
-const APPROVER_KEY = "hindsight-approver-v1"
-
-export function useApprover() {
-  const [approver, setApprover] = useState<Approver | null>(null)
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(APPROVER_KEY)
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from localStorage after mount
-      if (raw) setApprover(JSON.parse(raw))
-    } catch {
-      /* ignore */
-    }
-  }, [])
-  const save = useCallback((a: Approver | null) => {
-    setApprover(a)
-    if (a) localStorage.setItem(APPROVER_KEY, JSON.stringify(a))
-    else localStorage.removeItem(APPROVER_KEY)
-  }, [])
-  return { approver, saveApprover: save }
-}
 
 export function whenText(iso: string): string {
   const d = new Date(iso)

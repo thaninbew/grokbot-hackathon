@@ -1,40 +1,47 @@
 "use client"
 
-import { BadgeCheckIcon, CheckIcon, CopyIcon, EyeIcon, FileCogIcon, PencilIcon, SparklesIcon } from "lucide-react"
+import { CheckIcon, CopyIcon, EyeIcon, FileCogIcon, PencilIcon, SparklesIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { AuditButton } from "@/components/app/audit-trail"
 import { SourceLink } from "@/components/app/ft-bits"
 import { Logo } from "@/components/app/ft-brand"
 import { DocView } from "@/components/app/ft-doc"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
+import { when } from "@/lib/audit"
 import type { Draft, SourceRef } from "@/lib/contract"
-import { DRAFT_KIND, whenText, writtenBy, type Approver, type LogEntry } from "@/lib/ft"
+import { DRAFT_KIND, decisionLabel, writtenBy, type LogEntry } from "@/lib/ft"
+import { reviewerLabel } from "@/lib/reviewers"
+
+type Decide = {
+  onApprove: (d: Draft, body: string) => void
+  onReject: (d: Draft, body: string, reason: string) => void
+}
 
 export function FtDraftSheet({
   draft,
-  approved,
-  approval,
-  approver,
+  decision,
   sources,
   onClose,
   onApprove,
+  onReject,
 }: {
   draft: Draft | null
-  approved: boolean
-  approval?: LogEntry
-  approver: Approver | null
+  decision: LogEntry | null
   sources: SourceRef[]
   onClose: () => void
-  onApprove: (d: Draft, body: string) => void
-}) {
+} & Decide) {
   return (
     <Sheet open={!!draft} onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="flex flex-col gap-0 bg-muted p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-2xl">
-        {draft ? <DraftBody key={draft.draft_id} draft={draft} approved={approved} approval={approval} approver={approver} sources={sources} onApprove={onApprove} /> : null}
+        {draft ? (
+          <DraftBody key={draft.draft_id} draft={draft} decision={decision} sources={sources} onApprove={onApprove} onReject={onReject} />
+        ) : null}
       </SheetContent>
     </Sheet>
   )
@@ -42,35 +49,29 @@ export function FtDraftSheet({
 
 function DraftBody({
   draft,
-  approved,
-  approval,
-  approver,
+  decision,
   sources,
   onApprove,
-}: {
-  draft: Draft
-  approved: boolean
-  approval?: LogEntry
-  approver: Approver | null
-  sources: SourceRef[]
-  onApprove: (d: Draft, body: string) => void
-}) {
+  onReject,
+}: { draft: Draft; decision: LogEntry | null; sources: SourceRef[] } & Decide) {
   const [body, setBody] = useState(draft.body_markdown ?? "")
   const [editing, setEditing] = useState(false)
+  const [rejecting, setRejecting] = useState(false)
+  const [reason, setReason] = useState("")
+  const decided = !!decision
   return (
     <>
       <div className="flex items-center gap-2 border-b bg-background px-5 py-3 pr-12">
         <SheetTitle className="text-sm font-semibold">{DRAFT_KIND[draft.kind]}</SheetTitle>
-        {approved ? (
-          <Badge variant="success">
-            <BadgeCheckIcon data-icon="inline-start" aria-hidden="true" />
-            Approved{approval?.approved_by ? ` by ${approval.approved_by}` : ""}
-          </Badge>
-        ) : (
+        {!decision ? (
           <Badge variant="secondary">Draft for review</Badge>
+        ) : decision.action === "REJECTED" ? (
+          <Badge variant="critical">Rejected</Badge>
+        ) : (
+          <Badge variant="success">{decision.edited ? "Approved with edits" : "Approved, not sent"}</Badge>
         )}
         <SheetDescription className="sr-only">{draft.title}</SheetDescription>
-        <Button variant="ghost" size="sm" className="ml-auto" onClick={() => setEditing((e) => !e)}>
+        <Button variant="ghost" size="sm" className="ml-auto" disabled={decided} onClick={() => setEditing((e) => !e)}>
           {editing ? <EyeIcon aria-hidden="true" /> : <PencilIcon aria-hidden="true" />}
           {editing ? "Preview" : "Edit"}
         </Button>
@@ -93,37 +94,52 @@ function DraftBody({
               <span className="font-mono text-[0.6875rem] text-muted-foreground">{draft.draft_id}</span>
             </div>
             <DocView markdown={body} />
-            <Stamp draft={draft} sources={sources} approval={approved ? approval : undefined} />
+            <Stamp draft={draft} sources={sources} decision={decision} />
           </article>
         )}
       </div>
 
-      <div className="flex items-center justify-end gap-2 border-t bg-background px-5 py-3">
-        <span className="mr-auto text-xs text-muted-foreground">
-          {approved && approval?.approved_by
-            ? `Signed off by ${approval.approved_by} · ${whenText(approval.at)} · not sent`
-            : approver
-              ? `You are signing as ${approver.name}. Nothing is sent.`
-              : "Nothing is sent. Approving records your name and role."}
-        </span>
-        <Button
-          variant="outline"
-          onClick={() => {
-            navigator.clipboard.writeText(body)
-            toast("Copied")
+      {rejecting && !decided ? (
+        <form
+          className="flex items-center gap-2 border-t bg-background px-5 py-3"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (reason.trim()) onReject(draft, body, reason.trim())
           }}
         >
-          <CopyIcon aria-hidden="true" /> Copy
-        </Button>
-        <Button disabled={approved} onClick={() => onApprove(draft, body)}>
-          <CheckIcon aria-hidden="true" /> {approved ? "Approved" : approver ? `Approve as ${approver.name.split(" ")[0]}` : "Approve"}
-        </Button>
-      </div>
+          <Input autoFocus value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason" aria-label="Reject reason" />
+          <Button type="button" variant="ghost" onClick={() => setRejecting(false)}>
+            Cancel
+          </Button>
+          <Button type="submit" variant="destructive" disabled={!reason.trim()}>
+            <XIcon aria-hidden="true" /> Reject
+          </Button>
+        </form>
+      ) : (
+        <div className="flex items-center justify-end gap-2 border-t bg-background px-5 py-3">
+          <span className="mr-auto text-xs text-muted-foreground">Nothing is sent. Your decision is signed with your name.</span>
+          <Button
+            variant="outline"
+            onClick={() => {
+              navigator.clipboard.writeText(body)
+              toast("Copied")
+            }}
+          >
+            <CopyIcon aria-hidden="true" /> Copy
+          </Button>
+          <Button variant="outline" disabled={decided} onClick={() => setRejecting(true)}>
+            <XIcon aria-hidden="true" /> Reject
+          </Button>
+          <Button disabled={decided} onClick={() => onApprove(draft, body)}>
+            <CheckIcon aria-hidden="true" /> {decision && decision.action !== "REJECTED" ? "Approved" : "Approve"}
+          </Button>
+        </div>
+      )}
     </>
   )
 }
 
-function Stamp({ draft, sources, approval }: { draft: Draft; sources: SourceRef[]; approval?: LogEntry }) {
+function Stamp({ draft, sources, decision }: { draft: Draft; sources: SourceRef[]; decision: LogEntry | null }) {
   const writer = writtenBy(draft.created_by)
   const WriterIcon = writer.model ? SparklesIcon : FileCogIcon
   const date = draft.created_at?.slice(0, 10)
@@ -136,26 +152,24 @@ function Stamp({ draft, sources, approval }: { draft: Draft; sources: SourceRef[
           {writer.label}
         </span>
         {date ? <span className="font-mono text-muted-foreground">{date}</span> : null}
-      </dd>
-      <dt className="text-muted-foreground">Reviewed by</dt>
-      <dd>
-        {approval?.approved_by ? (
-          <span className="inline-flex flex-wrap items-center gap-x-2">
-            <span className="inline-flex items-center gap-1 font-medium">
-              <BadgeCheckIcon className="size-3.5 text-success-fg" aria-hidden="true" />
-              {approval.approved_by}
-            </span>
-            <span className="text-muted-foreground">{approval.approver_role}</span>
-            <span className="font-mono text-muted-foreground">{whenText(approval.at)}</span>
-            <span className="text-muted-foreground">Approved, not sent</span>
-          </span>
-        ) : (
-          <span className="text-muted-foreground">Not yet reviewed</span>
-        )}
+        <AuditButton recordId={draft.audit_record_id} />
       </dd>
       <dt className="text-muted-foreground">Sources</dt>
       <dd className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
         {sources.length ? sources.map((s, i) => <SourceLink key={i} source={s} />) : <span className="text-muted-foreground">not in the data</span>}
+      </dd>
+      <dt className="text-muted-foreground">Reviewed by</dt>
+      <dd className="flex min-w-0 flex-col">
+        {decision ? (
+          <>
+            <span>
+              {reviewerLabel(decision)} <span className="text-muted-foreground">· {decisionLabel(decision)} · {when(decision.at)}</span>
+            </span>
+            {decision.reason ? <span className="text-muted-foreground">“{decision.reason}”</span> : null}
+          </>
+        ) : (
+          <span className="text-muted-foreground">Not reviewed</span>
+        )}
       </dd>
     </dl>
   )

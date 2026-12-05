@@ -89,7 +89,7 @@ From templates, the program fills in:
 - for possibly critical problems, a critical-deficiency log and the federal status report that 23 CFR 650.313(q) requires;
 - a follow-up notice when a serious problem from the last report is still there.
 
-An engineer opens a draft, can edit it, and presses **Approve**. The first time, Hindsight asks for the approver's name and role (a stand-in for a real sign-in). Every approval records who approved it, their role and when, marked "approved, not sent". That record shows in the draft's "Reviewed by" stamp and the approvals log, and it can be exported as a CSV for the audit trail.
+An engineer opens a draft, can edit it, and presses **Approve** or **Reject** (with a reason). Every decision records who made it, their role, when, and whether the text was edited, marked "not sent". That record shows on the draft's "Reviewed by" stamp, on the bridge page ("Critical log approved by Thanin K.") and in the Decisions log, which can be exported as a CSV for the audit trail. The signed-in reviewer is a fixed demo identity standing in for a real sign-in.
 
 ### How labels and order are decided
 

@@ -69,9 +69,19 @@ def cost_usd(model: str, usage: Dict[str, int]) -> Optional[float]:
     return round(total / 1e6, 6)
 
 
+_LAST_CALL: Dict[str, Any] = {}
+
+
+def last_call() -> Dict[str, Any]:
+    """The calls.jsonl record of the most recent ask_claude in this process (read by audit.py)."""
+    return dict(_LAST_CALL)
+
+
 def _log(record: Dict[str, Any]) -> None:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     record = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **record}
+    _LAST_CALL.clear()
+    _LAST_CALL.update(record)
     with (CACHE_DIR / "calls.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(record) + "\n")
 

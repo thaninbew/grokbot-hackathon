@@ -1,7 +1,7 @@
 {
   "summary": {
-    "generated_at": "2026-12-05T18:38:43+00:00",
-    "contract_version": "0.2.0",
+    "generated_at": "2026-12-05T18:59:32+00:00",
+    "contract_version": "0.3.0",
     "is_fixture": false,
     "reports_read": 90,
     "bridges_with_reports": 60,
@@ -1601,6 +1601,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The review flagged a possible critical finding because scour after the July 29, 2026 flood may have undermined the west abutment footing up to 2 ft deep, and riprap was displaced downstream. It is marked Critical and Immediate, so an engineer must decide whether it is a critical deficiency.",
+          "audit_record_id": "llm-4916cf392584",
           "extra": {}
         }
       ],
@@ -1628,6 +1630,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1650,6 +1653,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1670,6 +1674,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -1702,6 +1707,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1728,6 +1734,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1754,6 +1761,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -1789,7 +1797,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -1812,7 +1820,7 @@
           "summary": [
             "The July flood washed away soil under one end of the bridge. An engineer should look at it today.",
             "The August 7, 2026 inspection lists 5 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -2021,7 +2029,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -2109,9 +2117,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -3603,23 +3611,6 @@
       "flags": [
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Paint system failed; active corrosion at fascia beams",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "extra": {}
-        },
-        {
-          "code": "POSSIBLE_CRITICAL_FINDING",
           "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
           "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#3",
           "evidence": [
@@ -3633,6 +3624,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3650,21 +3643,14 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
-        }
-      ],
-      "next_steps": [
+        },
         {
-          "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the beams/girders today.",
-          "reason": "The 2023-09-09 report says \"Paint system failed; active corrosion at fascia beams\".",
-          "finding_ids": [
-            "N-14-007_01G_North_Adams_routine_2023-09-09#4"
-          ],
-          "draft_ids": [
-            "DRAFT-CDL-N-14-007-3",
-            "DRAFT-FHWA-N-14-007-3"
-          ],
+          "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
           "evidence": [
             {
               "label": "SIMULATED",
@@ -3676,7 +3662,36 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
+          "extra": {}
+        }
+      ],
+      "next_steps": [
+        {
+          "step_no": 1,
+          "action": "Call the District Bridge Inspection Engineer about the diaphragms today.",
+          "reason": "The 2023-09-09 report says \"Diaphragm connections with rusted-through bolts\".",
+          "finding_ids": [
+            "N-14-007_01G_North_Adams_routine_2023-09-09#3"
+          ],
+          "draft_ids": [
+            "DRAFT-CDL-N-14-007-2",
+            "DRAFT-FHWA-N-14-007-2"
+          ],
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Diaphragm connections with rusted-through bolts",
+              "note": null,
+              "extra": {}
+            }
+          ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3699,6 +3714,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3719,6 +3735,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -3751,6 +3768,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3777,6 +3795,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3807,6 +3826,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3833,6 +3853,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3863,6 +3884,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3889,6 +3911,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3915,6 +3938,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3941,6 +3965,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3967,6 +3992,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -4002,7 +4028,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -4025,7 +4051,7 @@
           "summary": [
             "The bridge's bearings are stuck and tilted, and their steel plates are rusting. An engineer should look at it today.",
             "The September 9, 2023 inspection lists 5 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -4242,7 +4268,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -4357,9 +4383,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -6306,6 +6332,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6323,6 +6351,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6340,6 +6370,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -6367,6 +6399,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6391,6 +6424,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6411,6 +6445,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -6443,6 +6478,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6469,6 +6505,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6499,6 +6536,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6525,6 +6563,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6555,6 +6594,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6581,6 +6621,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6608,6 +6649,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6634,6 +6676,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6661,6 +6704,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6688,6 +6732,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -6714,6 +6759,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -6749,7 +6795,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -6770,7 +6816,7 @@
           "summary": [
             "Bolts holding the cross-braces between beams have rusted through. An engineer should look at it today.",
             "The February 7, 2025 inspection lists 9 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -7140,7 +7186,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -7281,9 +7327,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -9107,6 +9153,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The system flagged this bridge as a possible critical finding because fascia beam 1 has lost all of its bottom flange over a 3 ft length near the south bearing, and its web is perforated. The flag is marked Critical with ASAP urgency, so an engineer must decide whether it is a critical deficiency. This matters because the report states the load path is compromised.",
+          "audit_record_id": "llm-ee8cb5f7d479",
           "extra": {}
         },
         {
@@ -9133,6 +9181,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The flag means the finding is rated Critical in severity, but its recommended urgency is ASAP instead of Immediate, which the MassDOT handbook says critical deficiencies require. This matters because the fascia beam shows 100% section loss of its bottom flange over 3 ft with a perforated web, and the load path is compromised, so the urgency mismatch could delay action on a serious structural hazard.",
+          "audit_record_id": "llm-0f1082e9cb9a",
           "extra": {}
         },
         {
@@ -9150,6 +9200,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The flag means the report's superstructure condition rating of 5 (Fair) does not agree with a Critical finding listed in the superstructure. This matters because a Fair rating understates the problem on fascia beam 1, where the finding describes a compromised load path, so the rating needs to be checked.",
+          "audit_record_id": "llm-064c10dd1c68",
           "extra": {}
         },
         {
@@ -9167,6 +9219,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The system flagged that repair work was logged after the last inspection, yet the railing problem was reported again. This means the earlier fix may not have worked, so the railing still needs attention for this bridge.",
+          "audit_record_id": "llm-ddd912e8b33d",
           "extra": {}
         }
       ],
@@ -9194,6 +9248,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -9218,6 +9273,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -9238,6 +9294,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -9270,6 +9327,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -9296,6 +9354,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -9323,6 +9382,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -9349,6 +9409,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -9386,7 +9447,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -9412,7 +9473,7 @@
           "summary": [
             "A main steel beam has rusted through near a support. An engineer should look at it today.",
             "The March 20, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since April 2022: no repair logged in 4 years 7 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -9659,7 +9720,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -9753,9 +9814,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -10569,6 +10630,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -10595,6 +10658,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -10622,6 +10687,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -10644,6 +10710,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -10664,6 +10731,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -10696,6 +10764,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -10722,6 +10791,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -10748,6 +10818,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -10785,7 +10856,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -10808,7 +10879,7 @@
           "summary": [
             "The bottom of the culvert pipe has rusted through, and holes are forming in the ground under the road. An engineer should look at it today.",
             "The November 13, 2023 inspection lists 3 problems. 2 of them were already in the 2021 report and are still there. There has been no follow-through on 2 of them since November 2021: no repair logged in 5 years. 1 got worse.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -10957,7 +11028,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -11007,9 +11078,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -13279,6 +13350,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -13303,6 +13375,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -13323,6 +13396,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -13351,6 +13425,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -13377,6 +13452,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -13403,6 +13479,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -13429,6 +13506,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -13455,6 +13533,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -13482,6 +13561,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -13509,6 +13589,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -13535,6 +13616,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -13571,7 +13653,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -13593,7 +13675,7 @@
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The July 1, 2024 inspection lists 10 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 3 of them since June 2022: no repair logged in 4 years 5 months. 3 got worse.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -14036,7 +14118,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -14219,9 +14301,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -15676,6 +15758,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -15700,6 +15783,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -15720,6 +15804,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -15748,6 +15833,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -15774,6 +15860,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -15810,7 +15897,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -15832,7 +15919,7 @@
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The October 11, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 3 of them since October 2022: no repair logged in 4 years 1 month. 3 got worse.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -16062,7 +16149,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -16175,9 +16262,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -17792,6 +17879,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -17816,6 +17904,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -17836,6 +17925,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -17864,6 +17954,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -17890,6 +17981,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -17917,6 +18009,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -17953,7 +18046,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -17973,7 +18066,7 @@
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The July 25, 2023 inspection lists 6 problems. 3 of them were already in the 2021 report and are still there. There has been no follow-through on 3 of them since August 2021: no repair logged in 5 years 3 months. 3 got worse.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -18234,7 +18327,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -18351,9 +18444,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -20231,6 +20324,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -20255,6 +20349,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -20275,6 +20370,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -20303,6 +20399,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -20329,6 +20426,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -20355,6 +20453,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -20381,6 +20480,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -20418,7 +20518,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -20438,7 +20538,7 @@
           "headline": "2 problems not fixed since 2021",
           "summary": [
             "The July 8, 2023 inspection lists 6 problems. 3 of them were already in the 2021 report and are still there. There has been no follow-through on 2 of them since June 2021: no repair logged in 5 years 5 months. 1 got worse.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -20748,7 +20848,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -20884,9 +20984,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -22137,6 +22237,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -22157,6 +22258,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -22193,7 +22295,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -22215,7 +22317,7 @@
           "headline": "1 problem not fixed since 2023",
           "summary": [
             "The January 18, 2025 inspection lists 1 problem. 1 of them was already in the 2023 report and is still there. There has been no follow-through on 1 of them since January 2023: no repair logged in 3 years 10 months. 1 got worse.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -22270,7 +22372,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -22298,9 +22400,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -24287,6 +24389,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -24311,6 +24414,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -24331,6 +24435,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -24359,6 +24464,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -24385,6 +24491,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -24411,6 +24518,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -24437,6 +24545,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -24465,6 +24574,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -24501,7 +24611,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -24525,7 +24635,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The July 16, 2024 inspection lists 7 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since August 2022: no repair logged in 4 years 3 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -24837,7 +24947,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -24957,9 +25067,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -27054,6 +27164,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -27080,6 +27192,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -27102,6 +27215,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -27122,6 +27236,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -27152,6 +27267,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -27178,6 +27294,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -27204,6 +27321,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -27240,7 +27358,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -27263,7 +27381,7 @@
           "headline": "2 problems not fixed since 2019",
           "summary": [
             "The November 6, 2021 inspection lists 6 problems. 2 of them were already in the 2019 report and are still there. There has been no follow-through on 2 of them since November 2019: no repair logged in 7 years.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -27533,7 +27651,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -27632,9 +27750,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -29728,6 +29846,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -29754,6 +29874,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -29778,6 +29899,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -29798,6 +29920,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -29826,6 +29949,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -29852,6 +29976,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -29878,6 +30003,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -29904,6 +30030,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -29930,6 +30057,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -29957,6 +30085,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -29994,7 +30123,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -30019,7 +30148,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The June 3, 2024 inspection lists 8 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since May 2022: no repair logged in 4 years 6 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -30393,7 +30522,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -30552,9 +30681,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -32447,6 +32576,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -32464,6 +32595,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -32488,6 +32621,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -32510,6 +32644,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -32530,6 +32665,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -32559,6 +32695,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -32585,6 +32722,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -32621,7 +32759,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -32643,7 +32781,7 @@
           "headline": "2 problems not fixed since 2018",
           "summary": [
             "The April 18, 2020 inspection lists 5 problems. 2 of them were already in the 2018 report and are still there. There has been no follow-through on 2 of them since May 2018: no repair logged in 8 years 6 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -32873,7 +33011,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -32967,9 +33105,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -34829,6 +34967,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -34846,6 +34986,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -34870,6 +35012,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -34894,6 +35037,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -34914,6 +35058,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -34942,6 +35087,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -34968,6 +35114,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -34994,6 +35141,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -35022,6 +35170,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -35058,7 +35207,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -35080,7 +35229,7 @@
           "headline": "1 problem not fixed since 2019",
           "summary": [
             "The November 23, 2021 inspection lists 7 problems. 1 of them was already in the 2019 report and is still there. There has been no follow-through on 1 of them since November 2019: no repair logged in 7 years.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -35421,7 +35570,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -35541,9 +35690,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -37998,6 +38147,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -38020,6 +38170,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -38040,6 +38191,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -38068,6 +38220,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -38094,6 +38247,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -38120,6 +38274,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -38147,6 +38302,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -38175,6 +38331,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -41062,6 +41219,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -41079,6 +41238,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -41105,6 +41266,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -41129,6 +41291,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -41149,6 +41312,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -41178,6 +41342,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -41204,6 +41369,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -41230,6 +41396,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -41256,6 +41423,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -41284,6 +41452,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -43805,6 +43974,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -43829,6 +43999,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -43849,6 +44020,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -43877,6 +44049,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -43903,6 +44076,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -43929,6 +44103,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -43955,6 +44130,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -43982,6 +44158,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -44018,7 +44195,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -44040,7 +44217,7 @@
           "headline": "2 problems not fixed since 2019",
           "summary": [
             "The November 1, 2021 inspection lists 6 problems. 3 of them were already in the 2019 report and are still there. There has been no follow-through on 2 of them since November 2019: no repair logged in 7 years.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -44317,7 +44494,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -44438,9 +44615,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -46245,6 +46422,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -46271,6 +46450,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -46295,6 +46475,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -46315,6 +46496,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -46343,6 +46525,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -46369,6 +46552,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -46396,6 +46580,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -46432,7 +46617,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -46455,7 +46640,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The May 11, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since June 2022: no repair logged in 4 years 5 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -46706,7 +46891,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -46797,9 +46982,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -48496,6 +48681,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -48518,6 +48704,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -48538,6 +48725,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -48567,6 +48755,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -48594,6 +48783,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -48630,7 +48820,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -48652,7 +48842,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The September 18, 2024 inspection lists 6 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since September 2022: no repair logged in 4 years 2 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -48922,7 +49112,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -49018,9 +49208,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -50669,6 +50859,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -50686,6 +50878,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -50703,6 +50897,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -50729,6 +50925,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -50751,6 +50948,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -50771,6 +50969,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -50800,6 +50999,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -50837,7 +51037,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -50859,7 +51059,7 @@
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The October 17, 2023 inspection lists 4 problems. 3 of them were already in the 2021 report and are still there. There has been no follow-through on 3 of them since November 2021: no repair logged in 5 years.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -51058,7 +51258,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -51127,9 +51327,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -52800,6 +53000,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -52822,6 +53023,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -52842,6 +53044,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -52871,6 +53074,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -52898,6 +53102,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -52934,7 +53139,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -52954,7 +53159,7 @@
           "headline": "1 problem not fixed since 2021",
           "summary": [
             "The November 12, 2023 inspection lists 6 problems. 3 of them were already in the 2021 report and are still there. There has been no follow-through on 1 of them since October 2021: no repair logged in 5 years 1 month.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -53233,7 +53438,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -53323,9 +53528,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -55008,6 +55213,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -55032,6 +55239,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -55054,6 +55262,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -55074,6 +55283,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -55103,6 +55313,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -55140,7 +55351,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -55162,7 +55373,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The August 14, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since August 2022: no repair logged in 4 years 3 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -55397,7 +55608,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -55485,9 +55696,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -57190,6 +57401,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -57212,6 +57424,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -57232,6 +57445,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -57268,7 +57482,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -57290,7 +57504,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The February 21, 2024 inspection lists 3 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since February 2022: no repair logged in 4 years 9 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -57448,7 +57662,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -57514,9 +57728,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -58845,6 +59059,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -58867,6 +59082,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -58887,6 +59103,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -58923,7 +59140,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -58945,7 +59162,7 @@
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The May 25, 2024 inspection lists 3 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 3 of them since May 2022: no repair logged in 4 years 6 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -59094,7 +59311,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -59160,9 +59377,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -60799,6 +61016,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -60823,6 +61042,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -60845,6 +61065,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -60865,6 +61086,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -60902,7 +61124,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -60926,7 +61148,7 @@
           "headline": "2 problems not fixed since 2020",
           "summary": [
             "The September 17, 2022 inspection lists 3 problems. 3 of them were already in the 2020 report and are still there. There has been no follow-through on 2 of them since August 2020: no repair logged in 6 years 3 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -61101,7 +61323,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -61167,9 +61389,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -62348,6 +62570,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -62370,6 +62593,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -62390,6 +62614,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -62426,7 +62651,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -62448,7 +62673,7 @@
           "headline": "2 problems not fixed since 2021",
           "summary": [
             "The February 16, 2023 inspection lists 3 problems. 3 of them were already in the 2021 report and are still there. There has been no follow-through on 2 of them since February 2021: no repair logged in 5 years 9 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -62611,7 +62836,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -62682,9 +62907,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -64238,6 +64463,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -64262,6 +64489,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -64284,6 +64512,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -64304,6 +64533,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -64341,7 +64571,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -64363,7 +64593,7 @@
           "headline": "2 problems not fixed since 2020",
           "summary": [
             "The September 20, 2022 inspection lists 3 problems. 3 of them were already in the 2020 report and are still there. There has been no follow-through on 2 of them since October 2020: no repair logged in 6 years 1 month.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -64541,7 +64771,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -64607,9 +64837,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -65463,6 +65693,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -65485,6 +65716,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -65505,6 +65737,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -65541,7 +65774,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -65563,7 +65796,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The June 15, 2024 inspection lists 2 problems. 2 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since June 2022: no repair logged in 4 years 5 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -65665,7 +65898,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -65712,9 +65945,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -67361,6 +67594,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -67383,6 +67617,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -67403,6 +67638,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -67439,7 +67675,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -67459,7 +67695,7 @@
           "headline": "2 problems not fixed since 2020",
           "summary": [
             "The September 18, 2022 inspection lists 3 problems. 3 of them were already in the 2020 report and are still there. There has been no follow-through on 2 of them since August 2020: no repair logged in 6 years 3 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -67639,7 +67875,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -67711,9 +67947,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -69247,6 +69483,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -69269,6 +69506,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -69289,6 +69527,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -69326,7 +69565,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -69348,7 +69587,7 @@
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The February 13, 2024 inspection lists 4 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 3 of them since January 2022: no repair logged in 4 years 10 months.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -69545,7 +69784,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -69630,9 +69869,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -70852,6 +71091,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -70878,6 +71119,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -70898,6 +71140,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -70926,6 +71169,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -70961,7 +71205,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -70985,7 +71229,7 @@
           "headline": "1 problem to schedule",
           "summary": [
             "The March 13, 2023 inspection lists 4 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -71154,7 +71398,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -71246,9 +71490,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -73214,6 +73458,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -73234,6 +73479,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -73263,6 +73509,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -73289,6 +73536,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -73315,6 +73563,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -73341,6 +73590,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -73368,6 +73618,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -73403,7 +73654,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -73423,7 +73674,7 @@
           "headline": "7 problems to schedule",
           "summary": [
             "The May 13, 2022 inspection lists 7 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -73765,7 +74016,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -73887,9 +74138,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -76395,6 +76646,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76415,6 +76667,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -76443,6 +76696,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76469,6 +76723,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76495,6 +76750,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76521,6 +76777,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76548,6 +76805,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76576,6 +76834,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -76611,7 +76870,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -76640,7 +76899,7 @@
           "headline": "9 problems to schedule",
           "summary": [
             "The August 3, 2024 inspection lists 9 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -77040,7 +77299,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -77183,9 +77442,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -79267,6 +79526,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -79293,6 +79554,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -79313,6 +79575,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -79342,6 +79605,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -79368,6 +79632,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -79394,6 +79659,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -79422,6 +79688,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -79448,6 +79715,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -79483,7 +79751,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -79506,7 +79774,7 @@
           "headline": "8 problems to schedule",
           "summary": [
             "The December 5, 2024 inspection lists 8 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -79868,7 +80136,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -79990,9 +80258,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -82329,6 +82597,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82349,6 +82618,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -82377,6 +82647,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82403,6 +82674,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82429,6 +82701,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82455,6 +82728,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82481,6 +82755,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82507,6 +82782,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82534,6 +82810,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -82569,7 +82846,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -82593,7 +82870,7 @@
           "headline": "8 problems to schedule",
           "summary": [
             "The February 7, 2025 inspection lists 8 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -82944,7 +83221,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -83105,9 +83382,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -84992,6 +85269,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -85012,6 +85290,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -85040,6 +85319,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -85066,6 +85346,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -85092,6 +85373,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -85118,6 +85400,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -85144,6 +85427,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -85171,6 +85455,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -85206,7 +85491,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -85226,7 +85511,7 @@
           "headline": "7 problems to schedule",
           "summary": [
             "The May 20, 2024 inspection lists 7 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -85557,7 +85842,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -85698,9 +85983,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -87850,6 +88135,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -87876,6 +88163,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -87896,6 +88184,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -87924,6 +88213,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -87950,6 +88240,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -87976,6 +88267,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -88003,6 +88295,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -88031,6 +88324,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -88066,7 +88360,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -88089,7 +88383,7 @@
           "headline": "8 problems to schedule",
           "summary": [
             "The November 12, 2021 inspection lists 8 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -88451,7 +88745,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -88574,9 +88868,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -90294,6 +90588,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -90320,6 +90616,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -90340,6 +90637,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -90370,6 +90668,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -90405,7 +90704,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -90427,7 +90726,7 @@
           "headline": "3 problems to schedule",
           "summary": [
             "The October 25, 2021 inspection lists 5 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -90632,7 +90931,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -90701,9 +91000,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -92670,6 +92969,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The flag means the inspector found the pier condition does not match the routine report rating for the piers. This matters because the Pier 1 cap has a large spall with exposed, section-lost rebar and a cracked bearing seat, which is rated Severe with ASAP urgency, so the official rating may understate the problem and needs prompt review.",
+          "audit_record_id": "llm-e26b7458670a",
           "extra": {}
         },
         {
@@ -92687,6 +92988,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The flag means the substructure condition rating in the 2023-12-03 special report (4) does not match the rating entered in the NBI record for that same inspection (6). This matters because the two records disagree on how poor the substructure is, so the official NBI value may understate the condition and should be checked against the special report.",
+          "audit_record_id": "llm-3e6b81e95322",
           "extra": {}
         }
       ],
@@ -92713,6 +93016,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -92733,6 +93037,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -92761,6 +93066,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -92787,6 +93093,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -92813,6 +93120,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -92839,6 +93147,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -92865,6 +93174,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -92900,7 +93210,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -92922,7 +93232,7 @@
           "headline": "5 problems to schedule",
           "summary": [
             "The October 15, 2023 inspection lists 6 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -93197,7 +93507,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -93311,9 +93621,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -95113,6 +95423,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -95133,6 +95444,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -95162,6 +95474,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -95188,6 +95501,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -95214,6 +95528,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -95240,6 +95555,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -95266,6 +95582,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -95292,6 +95609,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -95327,7 +95645,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -95349,7 +95667,7 @@
           "headline": "7 problems to schedule",
           "summary": [
             "The August 15, 2024 inspection lists 8 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -95705,7 +96023,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -95863,9 +96181,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -97629,6 +97947,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -97649,6 +97968,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -97677,6 +97997,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -97703,6 +98024,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -97729,6 +98051,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -97755,6 +98078,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -97781,6 +98105,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -97816,7 +98141,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -97838,7 +98163,7 @@
           "headline": "5 problems to schedule",
           "summary": [
             "The April 5, 2023 inspection lists 7 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -98176,7 +98501,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -98332,9 +98657,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -100184,6 +100509,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -100204,6 +100530,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -100232,6 +100559,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -100258,6 +100586,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -100284,6 +100613,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -100310,6 +100640,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -100336,6 +100667,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -100362,6 +100694,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -100388,6 +100721,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -100423,7 +100757,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -100445,7 +100779,7 @@
           "headline": "7 problems to schedule",
           "summary": [
             "The June 13, 2024 inspection lists 8 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -100791,7 +101125,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -100970,9 +101304,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -102708,6 +103042,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -102728,6 +103063,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -102756,6 +103092,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -102782,6 +103119,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -102809,6 +103147,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -102844,7 +103183,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -102868,7 +103207,7 @@
           "headline": "4 problems to schedule",
           "summary": [
             "The November 21, 2023 inspection lists 5 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -103089,7 +103428,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -103185,9 +103524,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -104861,6 +105200,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -104881,6 +105221,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -104910,6 +105251,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -104945,7 +105287,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -104968,7 +105310,7 @@
           "headline": "2 problems to schedule",
           "summary": [
             "The May 21, 2024 inspection lists 5 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -105180,7 +105522,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -105267,9 +105609,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -106661,6 +107003,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -106681,6 +107024,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -106710,6 +107054,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -106745,7 +107090,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -106769,7 +107114,7 @@
           "headline": "2 problems to schedule",
           "summary": [
             "The April 11, 2023 inspection lists 4 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -106929,7 +107274,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -106998,9 +107343,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -108561,6 +108906,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -108581,6 +108927,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -108609,6 +108956,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -108635,6 +108983,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -108670,7 +109019,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -108695,7 +109044,7 @@
           "headline": "2 problems to schedule",
           "summary": [
             "The December 4, 2024 inspection lists 4 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -108890,7 +109239,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -108984,9 +109333,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -110527,6 +110876,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -110547,6 +110897,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -110576,6 +110927,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -110611,7 +110963,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -110631,7 +110983,7 @@
           "headline": "2 problems to schedule",
           "summary": [
             "The May 19, 2024 inspection lists 5 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -110827,7 +111179,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -110915,9 +111267,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -112332,6 +112684,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -112352,6 +112705,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -112381,6 +112735,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -112416,7 +112771,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -112438,7 +112793,7 @@
           "headline": "2 problems to schedule",
           "summary": [
             "The November 12, 2022 inspection lists 4 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -112607,7 +112962,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -112675,9 +113030,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -114120,6 +114475,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -114140,6 +114496,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -114176,7 +114533,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -114198,7 +114555,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The December 14, 2024 inspection lists 3 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -114326,7 +114683,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -114397,9 +114754,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -115818,6 +116175,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -115838,6 +116196,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -115874,7 +116233,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -115897,7 +116256,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The November 23, 2024 inspection lists 3 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -116013,7 +116372,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -116077,9 +116436,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -117083,6 +117442,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -117103,6 +117463,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -117139,7 +117500,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -117162,7 +117523,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The September 25, 2023 inspection lists 3 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -117287,7 +117648,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -117352,9 +117713,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -118894,6 +119255,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -118914,6 +119276,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -118950,7 +119313,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -118972,7 +119335,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The May 9, 2024 inspection lists 3 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -119097,7 +119460,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -119163,9 +119526,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -120193,6 +120556,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -120213,6 +120577,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -120249,7 +120614,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -120272,7 +120637,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The September 9, 2023 inspection lists 3 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -120397,7 +120762,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -120462,9 +120827,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -121596,6 +121961,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -121616,6 +121982,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -121652,7 +122019,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -121674,7 +122041,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The October 17, 2022 inspection lists 3 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -121809,7 +122176,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -121881,9 +122248,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -123374,6 +123741,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -123394,6 +123762,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -123430,7 +123799,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -123450,7 +123819,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The March 24, 2022 inspection lists 3 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -123580,7 +123949,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -123646,9 +124015,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -124909,6 +125278,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -124929,6 +125299,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -126429,6 +126800,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -126449,6 +126821,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -127709,6 +128082,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -127729,6 +128103,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -129023,6 +129398,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -129043,6 +129419,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -129079,7 +129456,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not in STIP",
+              "value": "Not in plan",
               "label": "funding unconfirmed: no STIP project names it",
               "tone": "warning"
             }
@@ -129100,7 +129477,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The February 6, 2023 inspection lists 3 problems.",
-            "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -129235,7 +129612,7 @@
             {
               "when": "This month",
               "text": "Confirm funding for the bigger repairs.",
-              "why": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -129301,9 +129678,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not in STIP",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {

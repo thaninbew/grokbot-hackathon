@@ -1,7 +1,7 @@
 {
   "summary": {
     "generated_at": "2026-12-05T12:00:00+00:00",
-    "contract_version": "0.1.0",
+    "contract_version": "0.3.0",
     "is_fixture": true,
     "reports_read": 2,
     "bridges_with_reports": 1,
@@ -1710,6 +1710,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1727,6 +1729,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1753,6 +1757,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1760,6 +1766,8 @@
           "plain_text": "No repair rule yet for abutment cracks, so there is no price or crew suggestion.",
           "finding_id": "B-16-061_4RM_Boston_routine_2024-03-20#4",
           "evidence": [],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1786,6 +1794,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -1813,6 +1823,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1847,6 +1858,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1867,6 +1879,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -1905,6 +1918,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1931,6 +1945,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1958,6 +1973,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1984,6 +2000,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],

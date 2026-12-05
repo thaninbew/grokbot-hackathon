@@ -54,6 +54,15 @@ export async function loadDataset(): Promise<Dataset> {
   return res.json()
 }
 
+export type BridgeSpans = Record<string, { lines: [number, number][][]; osm_name?: string | null; osm_ref?: string | null }>
+
+export async function loadSpans(): Promise<BridgeSpans> {
+  const res = await fetch(`${BASE}/data/bridge_spans.json`)
+  if (!res.ok) return {}
+  const body: { spans?: BridgeSpans } = await res.json()
+  return body.spans ?? {}
+}
+
 export function findingIndex(v: BridgeView): Record<string, Finding> {
   const out: Record<string, Finding> = {}
   for (const r of [v.current_report, v.prior_report, ...(v.other_reports ?? [])]) {

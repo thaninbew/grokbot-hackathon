@@ -10,7 +10,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { BridgeView, DashboardSummary } from "@/lib/contract"
 import { nameOf, photoOf, plainOf } from "@/lib/ft"
-import { cn } from "@/lib/utils"
+import { asset, cn } from "@/lib/utils"
 
 export type QueueFilter = "all" | "urgent" | "unfixed" | "other"
 
@@ -34,7 +34,7 @@ function Thumb({ v, className }: { v: BridgeView; className?: string }) {
   const photo = photoOf(v)
   return photo ? (
     // eslint-disable-next-line @next/next/no-img-element -- small static local file
-    <img src={photo.src} alt="" width={64} height={44} className={cn("shrink-0 rounded-lg object-cover", className)} />
+    <img src={asset(photo.src)} alt="" width={64} height={44} className={cn("shrink-0 rounded-lg object-cover", className)} />
   ) : (
     <span className={cn("shrink-0 rounded-lg bg-muted", className)} />
   )

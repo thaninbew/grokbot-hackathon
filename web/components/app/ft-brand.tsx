@@ -4,12 +4,12 @@ import { CircleHelpIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { cn } from "@/lib/utils"
+import { asset, cn } from "@/lib/utils"
 
 export function Logo({ size = 28, className }: { size?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static brand mark
-    <img src="/hindsight.svg" alt="" width={size} height={size} className={cn("shrink-0 rounded-[22%]", className)} />
+    <img src={asset("/hindsight.svg")} alt="" width={size} height={size} className={cn("shrink-0 rounded-[22%]", className)} />
   )
 }
 

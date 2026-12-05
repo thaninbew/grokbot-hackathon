@@ -24,7 +24,7 @@ import {
   type LogEntry,
   type PlainStat,
 } from "@/lib/ft"
-import { cn } from "@/lib/utils"
+import { asset, cn } from "@/lib/utils"
 
 const STAT_ICON = { alert: TriangleAlertIcon, history: HistoryIcon, clock: ClockIcon, banknote: BanknoteIcon } as const
 const TONE_TEXT: Record<string, string> = {
@@ -299,7 +299,7 @@ export function FtDetail({
           {photo ? (
             <figure className="relative overflow-hidden rounded-xl">
               {/* eslint-disable-next-line @next/next/no-img-element -- static local file */}
-              <img src={photo.src} alt={`Satellite view of ${p?.name ?? "the bridge"}`} width={640} height={360} className="aspect-[2/1] w-full object-cover" />
+              <img src={asset(photo.src)} alt={`Satellite view of ${p?.name ?? "the bridge"}`} width={640} height={360} className="aspect-[2/1] w-full object-cover" />
               <figcaption className="absolute right-2 bottom-2 rounded bg-black/55 px-1.5 py-0.5 text-[0.625rem] text-white">
                 {photo.credit}
               </figcaption>

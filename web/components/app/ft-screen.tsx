@@ -13,7 +13,6 @@ import { FtChat } from "@/components/app/ft-chat"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
 import { FtQueue, matchesFilter, type QueueFilter } from "@/components/app/ft-queue"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -206,11 +205,6 @@ export function FtScreen() {
                     <span className="text-xs text-muted-foreground">{CURRENT_USER.role}</span>
                     <span className="text-xs text-muted-foreground">{CURRENT_USER.office}</span>
                   </div>
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground">Demo profile. Signs every decision.</p>
-                <div className="mt-3 flex items-center justify-between border-t pt-3">
-                  <span className="text-xs text-muted-foreground">Theme</span>
-                  <ThemeToggle />
                 </div>
               </PopoverContent>
             </Popover>

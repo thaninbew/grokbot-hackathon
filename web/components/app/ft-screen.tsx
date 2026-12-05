@@ -1,11 +1,12 @@
 "use client"
 
-import { DownloadIcon, HistoryIcon } from "lucide-react"
+import { DownloadIcon, HistoryIcon, ReceiptTextIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 
+import { AuditProvider } from "@/components/app/audit-trail"
 import { AttentionDot } from "@/components/app/ft-bits"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
@@ -104,6 +105,7 @@ export function FtScreen() {
   const s = data?.summary
 
   return (
+    <AuditProvider>
     <div className="relative isolate flex min-h-svh flex-col gap-3 p-3 md:block md:h-svh md:overflow-hidden md:p-0">
       <div className="relative h-72 overflow-hidden rounded-2xl border md:absolute md:inset-0 md:h-auto md:rounded-none md:border-0">
         <Map center={[-71.9, 42.38]} zoom={7.6} theme={resolvedTheme === "dark" ? "dark" : "light"}>
@@ -146,6 +148,11 @@ export function FtScreen() {
           <Skeleton className="h-6 w-72" />
         )}
         <div className="ml-auto flex items-center gap-1">
+          <Button asChild variant="ghost" size="sm">
+            <Link href="/audit">
+              <ReceiptTextIcon aria-hidden="true" /> Audit
+            </Link>
+          </Button>
           <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)}>
             <HistoryIcon aria-hidden="true" /> Log {approved.size ? `(${approved.size})` : ""}
           </Button>
@@ -225,5 +232,6 @@ export function FtScreen() {
         </SheetContent>
       </Sheet>
     </div>
+    </AuditProvider>
   )
 }

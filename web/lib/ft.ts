@@ -111,15 +111,19 @@ export type LogEntry = {
 
 const KEY = "ft-approvals-v1"
 
+export function readApprovalLog(): LogEntry[] {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) ?? "[]")
+  } catch {
+    return []
+  }
+}
+
 export function useApprovals() {
   const [log, setLog] = useState<LogEntry[]>([])
   useEffect(() => {
-    try {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from localStorage after mount
-      setLog(JSON.parse(localStorage.getItem(KEY) ?? "[]"))
-    } catch {
-      setLog([])
-    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from localStorage after mount
+    setLog(readApprovalLog())
   }, [])
   const save = useCallback((next: LogEntry[]) => {
     setLog(next)

@@ -3,13 +3,14 @@
 import { BanknoteIcon, CalendarClockIcon, FileTextIcon, HardHatIcon } from "lucide-react"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 
+import { AiNote, AuditButton } from "@/components/app/audit-trail"
 import { AttentionBadge, SourceLink, StatusBadge } from "@/components/app/ft-bits"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import type { BridgeView, Comparison, Draft } from "@/lib/contract"
+import type { BridgeView, Comparison, Draft, Flag } from "@/lib/contract"
 import { DRAFT_KIND, STATUS_ORDER, findingIndex, money, sourceHref } from "@/lib/ft"
 import { cn } from "@/lib/utils"
 
@@ -58,7 +59,19 @@ function RatingChart({ v }: { v: BridgeView }) {
   )
 }
 
-function FindingRow({ c, idx }: { c: Comparison; idx: ReturnType<typeof findingIndex> }) {
+function FlagNotes({ flags }: { flags: Flag[] }) {
+  const explained = flags.filter((fl) => fl.explanation)
+  if (!explained.length) return null
+  return (
+    <div className="flex flex-col gap-1.5">
+      {explained.map((fl, i) => (
+        <AiNote key={i} label={fl.plain_text} text={fl.explanation ?? ""} recordId={fl.audit_record_id} />
+      ))}
+    </div>
+  )
+}
+
+function FindingRow({ c, idx, flags }: { c: Comparison; idx: ReturnType<typeof findingIndex>; flags: Flag[] }) {
   const f = idx[c.current_finding_id ?? c.prior_finding_id ?? ""]
   if (!f) return null
   const showNotes = (c.change_notes ?? []).filter((n) => !n.startsWith("Same as") && !n.startsWith("No earlier"))
@@ -81,6 +94,7 @@ function FindingRow({ c, idx }: { c: Comparison; idx: ReturnType<typeof findingI
       {c.work_order_note && c.status !== "RESOLVED" ? (
         <p className="text-xs text-muted-foreground">{c.work_order_note}</p>
       ) : null}
+      <FlagNotes flags={flags.filter((fl) => fl.finding_id === f.finding_id)} />
       {f.source ? <SourceLink source={f.source} /> : null}
     </li>
   )
@@ -108,6 +122,7 @@ export function FtDetail({
   const prices = uniq(v.prices ?? [])
   const crews = uniq(v.crew_matches ?? [])
   const reportHref = sourceHref(v.current_report?.source)
+  const flags = v.flags ?? []
   const fundingTone = v.funding?.match_type === "NAMED" ? "success" : v.funding?.match_type === "POSSIBLY_RELATED" ? "warning" : "critical"
 
   return (
@@ -156,9 +171,16 @@ export function FtDetail({
                   <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background">
                     {s.step_no}
                   </span>
-                  <div className="flex min-w-0 flex-col gap-1.5">
-                    <p className="text-sm font-semibold">{s.action}</p>
+                  <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                    <div className="flex items-start gap-1">
+                      <p className="flex-1 text-sm font-semibold">{s.action}</p>
+                      <AuditButton recordId={s.audit_record_id} />
+                    </div>
                     <p className="text-[0.8125rem] text-muted-foreground">{s.reason}</p>
+                    {(() => {
+                      const fl = flags.find((x) => x.explanation && x.finding_id && (s.finding_ids ?? []).includes(x.finding_id))
+                      return fl ? <AiNote label="Why flagged:" text={fl.explanation ?? ""} recordId={fl.audit_record_id} /> : null
+                    })()}
                     {(s.evidence ?? []).slice(0, 1).map((e, i) => (
                       <SourceLink key={i} source={e} />
                     ))}
@@ -183,12 +205,13 @@ export function FtDetail({
         </TabsContent>
 
         <TabsContent value="findings" className="min-h-0 overflow-y-auto px-4 pb-4">
-          <div className="pt-3">
+          <div className="flex flex-col gap-3 pt-3">
             <RatingChart v={v} />
+            <FlagNotes flags={flags.filter((fl) => !fl.finding_id)} />
           </div>
           <ul className="flex flex-col divide-y">
             {comparisons.map((c, i) => (
-              <FindingRow key={i} c={c} idx={idx} />
+              <FindingRow key={i} c={c} idx={idx} flags={flags} />
             ))}
           </ul>
         </TabsContent>

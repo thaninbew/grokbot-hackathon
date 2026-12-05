@@ -1,7 +1,7 @@
 {
   "summary": {
-    "generated_at": "2026-12-05T16:53:41+00:00",
-    "contract_version": "0.1.0",
+    "generated_at": "2026-12-05T18:15:41+00:00",
+    "contract_version": "0.2.0",
     "is_fixture": false,
     "reports_read": 90,
     "bridges_with_reports": 60,
@@ -1601,6 +1601,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The review flagged a possible critical finding because scour after the July 29, 2026 flood may have undermined the west abutment footing up to 2 ft deep, and riprap was displaced downstream. It is marked Critical and Immediate, so an engineer must decide whether it is a critical deficiency.",
+          "audit_record_id": "llm-4916cf392584",
           "extra": {}
         }
       ],
@@ -1628,6 +1630,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1650,6 +1653,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1670,6 +1674,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -1702,6 +1707,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1728,6 +1734,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -1754,6 +1761,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -3243,19 +3251,21 @@
       "flags": [
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#3",
+          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
           "evidence": [
             {
               "label": "SIMULATED",
               "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
               "page": 1,
               "row_id": null,
-              "quote": "Diaphragm connections with rusted-through bolts",
+              "quote": "Paint system failed; active corrosion at fascia beams",
               "note": null,
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3273,38 +3283,14 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Paint system failed; active corrosion at fascia beams",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "extra": {}
-        }
-      ],
-      "next_steps": [
-        {
-          "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the diaphragms today.",
-          "reason": "The 2023-09-09 report says \"Diaphragm connections with rusted-through bolts\".",
-          "finding_ids": [
-            "N-14-007_01G_North_Adams_routine_2023-09-09#3"
-          ],
-          "draft_ids": [
-            "DRAFT-CDL-N-14-007-2",
-            "DRAFT-FHWA-N-14-007-2"
-          ],
+          "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#3",
           "evidence": [
             {
               "label": "SIMULATED",
@@ -3316,7 +3302,36 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
+          "extra": {}
+        }
+      ],
+      "next_steps": [
+        {
+          "step_no": 1,
+          "action": "Call the District Bridge Inspection Engineer about the beams/girders today.",
+          "reason": "The 2023-09-09 report says \"Paint system failed; active corrosion at fascia beams\".",
+          "finding_ids": [
+            "N-14-007_01G_North_Adams_routine_2023-09-09#4"
+          ],
+          "draft_ids": [
+            "DRAFT-CDL-N-14-007-3",
+            "DRAFT-FHWA-N-14-007-3"
+          ],
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Paint system failed; active corrosion at fascia beams",
+              "note": null,
+              "extra": {}
+            }
+          ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3339,6 +3354,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3359,6 +3375,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -3391,6 +3408,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3417,6 +3435,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3447,6 +3466,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3473,6 +3493,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3503,6 +3524,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3529,6 +3551,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3555,6 +3578,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3581,6 +3605,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -3607,6 +3632,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -5538,6 +5564,25 @@
       "flags": [
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "Beams/girders: \"Section loss on bottom flanges near bearings\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#3",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Section loss on bottom flanges near bearings",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "explanation": null,
+          "audit_record_id": null,
+          "extra": {}
+        },
+        {
+          "code": "POSSIBLE_CRITICAL_FINDING",
           "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
           "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#2",
           "evidence": [
@@ -5551,6 +5596,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5568,12 +5615,23 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
-        },
+        }
+      ],
+      "next_steps": [
         {
-          "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Beams/girders: \"Section loss on bottom flanges near bearings\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#3",
+          "step_no": 1,
+          "action": "Call the District Bridge Inspection Engineer about the beams/girders today.",
+          "reason": "The 2025-02-07 report says \"Section loss on bottom flanges near bearings\".",
+          "finding_ids": [
+            "C-20-004_0F1_Conway_routine_2025-02-07#3"
+          ],
+          "draft_ids": [
+            "DRAFT-CDL-C-20-004-2",
+            "DRAFT-FHWA-C-20-004-2"
+          ],
           "evidence": [
             {
               "label": "SIMULATED",
@@ -5585,33 +5643,8 @@
               "extra": {}
             }
           ],
-          "extra": {}
-        }
-      ],
-      "next_steps": [
-        {
-          "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the diaphragms today.",
-          "reason": "The 2025-02-07 report says \"Diaphragm connections with rusted-through bolts\".",
-          "finding_ids": [
-            "C-20-004_0F1_Conway_routine_2025-02-07#2"
-          ],
-          "draft_ids": [
-            "DRAFT-CDL-C-20-004-1",
-            "DRAFT-FHWA-C-20-004-1"
-          ],
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Diaphragm connections with rusted-through bolts",
-              "note": null,
-              "extra": {}
-            }
-          ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5636,6 +5669,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5656,6 +5690,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -5688,6 +5723,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5714,6 +5750,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5744,6 +5781,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5770,6 +5808,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5800,6 +5839,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5826,6 +5866,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5853,6 +5894,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5879,6 +5921,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5906,6 +5949,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5933,6 +5977,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -5959,6 +6004,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -7176,6 +7222,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -7203,6 +7251,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -7225,6 +7274,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -7245,6 +7295,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -7277,6 +7328,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -7303,6 +7355,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -7329,6 +7382,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -9150,6 +9204,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The system flagged this bridge as a possible critical finding because fascia beam 1 has lost all of its bottom flange over a 3 ft length near the south bearing, and its web is perforated. The flag is marked Critical with ASAP urgency, so an engineer must decide whether it is a critical deficiency. This matters because the report states the load path is compromised.",
+          "audit_record_id": "llm-ee8cb5f7d479",
           "extra": {}
         },
         {
@@ -9176,6 +9232,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The flag means the finding is rated Critical in severity, but its recommended urgency is ASAP instead of Immediate, which the MassDOT handbook says critical deficiencies require. This matters because the fascia beam shows 100% section loss of its bottom flange over 3 ft with a perforated web, and the load path is compromised, so the urgency mismatch could delay action on a serious structural hazard.",
+          "audit_record_id": "llm-0f1082e9cb9a",
           "extra": {}
         },
         {
@@ -9193,6 +9251,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The flag means the report's superstructure condition rating of 5 (Fair) does not agree with a Critical finding listed in the superstructure. This matters because a Fair rating understates the problem on fascia beam 1, where the finding describes a compromised load path, so the rating needs to be checked.",
+          "audit_record_id": "llm-064c10dd1c68",
           "extra": {}
         },
         {
@@ -9210,6 +9270,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The system flagged that repair work was logged after the last inspection, yet the railing problem was reported again. This means the earlier fix may not have worked, so the railing still needs attention for this bridge.",
+          "audit_record_id": "llm-ddd912e8b33d",
           "extra": {}
         }
       ],
@@ -9237,6 +9299,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -9261,6 +9324,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -9281,6 +9345,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -9313,6 +9378,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -9339,6 +9405,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -9366,6 +9433,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -9392,6 +9460,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -10205,6 +10274,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -10231,6 +10302,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -10258,6 +10331,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -10280,6 +10354,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -10300,6 +10375,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -10332,6 +10408,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -10358,6 +10435,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -10384,6 +10462,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -12653,6 +12732,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -12677,6 +12757,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -12697,6 +12778,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -12725,6 +12807,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -12751,6 +12834,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -12777,6 +12861,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -12803,6 +12888,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -12829,6 +12915,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -12856,6 +12943,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -12883,6 +12971,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -12909,6 +12998,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -14362,6 +14452,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -14386,6 +14477,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -14406,6 +14498,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -14434,6 +14527,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -14460,6 +14554,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -16073,6 +16168,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -16097,6 +16193,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -16117,6 +16214,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -16145,6 +16243,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -16171,6 +16270,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -16198,6 +16298,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -18074,6 +18175,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -18098,6 +18200,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -18118,6 +18221,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -18146,6 +18250,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -18172,6 +18277,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -18198,6 +18304,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -18224,6 +18331,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -19474,6 +19582,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -19494,6 +19603,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -21479,6 +21589,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -21503,6 +21614,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -21523,6 +21635,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -21551,6 +21664,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -21577,6 +21691,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -21603,6 +21718,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -21629,6 +21745,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -21657,6 +21774,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -23750,6 +23868,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -23776,6 +23896,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -23798,6 +23919,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -23818,6 +23940,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -23848,6 +23971,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -23874,6 +23998,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -23900,6 +24025,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -25992,6 +26118,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -26018,6 +26146,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -26042,6 +26171,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -26062,6 +26192,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -26090,6 +26221,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -26116,6 +26248,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -26142,6 +26275,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -26168,6 +26302,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -26194,6 +26329,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -26221,6 +26357,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -28113,6 +28250,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -28130,6 +28269,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -28154,6 +28295,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -28176,6 +28318,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -28196,6 +28339,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -28225,6 +28369,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -28251,6 +28396,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -30109,6 +30255,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -30126,6 +30274,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -30150,6 +30300,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -30174,6 +30325,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -30194,6 +30346,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -30222,6 +30375,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -30248,6 +30402,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -30274,6 +30429,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -30302,6 +30458,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -32755,6 +32912,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -32777,6 +32935,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -32797,6 +32956,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -32825,6 +32985,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -32851,6 +33012,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -32877,6 +33039,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -32904,6 +33067,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -32932,6 +33096,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -35185,6 +35350,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -35202,6 +35369,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -35228,6 +35397,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -35252,6 +35422,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -35272,6 +35443,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -35301,6 +35473,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -35327,6 +35500,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -35353,6 +35527,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -35379,6 +35554,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -35407,6 +35583,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -37313,6 +37490,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -37337,6 +37515,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -37357,6 +37536,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -37385,6 +37565,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -37411,6 +37592,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -37437,6 +37619,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -37463,6 +37646,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -37490,6 +37674,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -39293,6 +39478,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -39319,6 +39506,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -39343,6 +39531,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -39363,6 +39552,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -39391,6 +39581,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -39417,6 +39608,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -39444,6 +39636,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -41139,6 +41332,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -41161,6 +41355,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -41181,6 +41376,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -41210,6 +41406,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -41237,6 +41434,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -42884,6 +43082,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -42901,6 +43101,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -42918,6 +43120,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -42944,6 +43148,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -42966,6 +43171,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -42986,6 +43192,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -43015,6 +43222,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -44685,6 +44893,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -44707,6 +44916,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -44727,6 +44937,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -44756,6 +44967,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -44783,6 +44995,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -46464,6 +46677,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -46488,6 +46703,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -46510,6 +46726,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -46530,6 +46747,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -46559,6 +46777,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -48261,6 +48480,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -48283,6 +48503,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -48303,6 +48524,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -49630,6 +49852,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -49652,6 +49875,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -49672,6 +49896,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -51307,6 +51532,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -51331,6 +51558,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -51353,6 +51581,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -51373,6 +51602,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -52551,6 +52781,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -52573,6 +52804,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -52593,6 +52825,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -54145,6 +54378,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -54169,6 +54404,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -54191,6 +54427,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -54211,6 +54448,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -55064,6 +55302,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -55086,6 +55325,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -55106,6 +55346,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -56751,6 +56992,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -56773,6 +57015,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -56793,6 +57036,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -58325,6 +58569,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -58347,6 +58592,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -58367,6 +58613,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -60332,6 +60579,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -60352,6 +60600,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -60381,6 +60630,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -60407,6 +60657,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -60433,6 +60684,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -60459,6 +60711,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -60486,6 +60739,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -62989,6 +63243,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -63009,6 +63264,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -63037,6 +63293,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -63063,6 +63320,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -63089,6 +63347,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -63115,6 +63374,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -63142,6 +63402,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -63170,6 +63431,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -65249,6 +65511,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -65275,6 +65539,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -65295,6 +65560,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -65324,6 +65590,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -65350,6 +65617,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -65376,6 +65644,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -65404,6 +65673,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -65430,6 +65700,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -67764,6 +68035,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -67784,6 +68056,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -67812,6 +68085,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -67838,6 +68112,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -67864,6 +68139,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -67890,6 +68166,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -67916,6 +68193,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -67942,6 +68220,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -67969,6 +68248,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -69851,6 +70131,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -69871,6 +70152,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -69899,6 +70181,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -69925,6 +70208,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -69951,6 +70235,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -69977,6 +70262,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -70003,6 +70289,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -70030,6 +70317,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -72177,6 +72465,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -72203,6 +72493,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -72223,6 +72514,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -72251,6 +72543,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -72277,6 +72570,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -72303,6 +72597,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -72330,6 +72625,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -72358,6 +72654,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -74073,6 +74370,8 @@
               "extra": {}
             }
           ],
+          "explanation": null,
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -74099,6 +74398,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -74119,6 +74419,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -74149,6 +74450,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -76113,6 +76415,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The flag means the inspector found the pier condition does not match the routine report rating for the piers. This matters because the Pier 1 cap has a large spall with exposed, section-lost rebar and a cracked bearing seat, which is rated Severe with ASAP urgency, so the official rating may understate the problem and needs prompt review.",
+          "audit_record_id": "llm-e26b7458670a",
           "extra": {}
         },
         {
@@ -76130,6 +76434,8 @@
               "extra": {}
             }
           ],
+          "explanation": "The flag means the substructure condition rating in the 2023-12-03 special report (4) does not match the rating entered in the NBI record for that same inspection (6). This matters because the two records disagree on how poor the substructure is, so the official NBI value may understate the condition and should be checked against the special report.",
+          "audit_record_id": "llm-3e6b81e95322",
           "extra": {}
         }
       ],
@@ -76156,6 +76462,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76176,6 +76483,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -76204,6 +76512,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76230,6 +76539,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76256,6 +76566,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76282,6 +76593,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -76308,6 +76620,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -78105,6 +78418,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -78125,6 +78439,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -78154,6 +78469,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -78180,6 +78496,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -78206,6 +78523,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -78232,6 +78550,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -78258,6 +78577,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -78284,6 +78604,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -80045,6 +80366,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -80065,6 +80387,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -80093,6 +80416,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -80119,6 +80443,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -80145,6 +80470,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -80171,6 +80497,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -80197,6 +80524,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -82044,6 +82372,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82064,6 +82393,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -82092,6 +82422,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82118,6 +82449,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82144,6 +82476,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82170,6 +82503,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82196,6 +82530,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82222,6 +82557,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -82248,6 +82584,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -83981,6 +84318,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -84001,6 +84339,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -84029,6 +84368,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -84055,6 +84395,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -84082,6 +84423,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -85753,6 +86095,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -85773,6 +86116,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -85802,6 +86146,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -87191,6 +87536,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -87211,6 +87557,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -87240,6 +87587,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -88798,6 +89146,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -88818,6 +89167,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -88846,6 +89196,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -88872,6 +89223,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -90410,6 +90762,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -90430,6 +90783,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -90459,6 +90813,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -91871,6 +92226,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -91891,6 +92247,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -91920,6 +92277,7 @@
           "status": "DRAFT",
           "created_by": "template",
           "created_at": "2026-12-05T12:00:00+00:00",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -93360,6 +93718,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -93380,6 +93739,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -94797,6 +95157,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -94817,6 +95178,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -95819,6 +96181,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -95839,6 +96202,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -97377,6 +97741,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -97397,6 +97762,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -98423,6 +98789,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -98443,6 +98810,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -99573,6 +99941,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -99593,6 +99962,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -101082,6 +101452,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -101102,6 +101473,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -102361,6 +102733,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -102381,6 +102754,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -103605,6 +103979,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -103625,6 +104000,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -104634,6 +105010,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -104654,6 +105031,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],
@@ -105701,6 +106079,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         },
         {
@@ -105721,6 +106100,7 @@
             }
           ],
           "written_by": "template",
+          "audit_record_id": null,
           "extra": {}
         }
       ],

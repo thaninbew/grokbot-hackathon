@@ -4,6 +4,7 @@ import { CheckIcon, CopyIcon, FileCogIcon, SparklesIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { AuditButton } from "@/components/app/audit-trail"
 import { SourceLink } from "@/components/app/ft-bits"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -96,6 +97,7 @@ function Stamp({ draft, sources }: { draft: Draft; sources: SourceRef[] }) {
           {writer.label}
         </span>
         {date ? <span className="font-mono text-muted-foreground">{date}</span> : null}
+        <AuditButton recordId={draft.audit_record_id} />
       </dd>
       <dt className="text-muted-foreground">Sources</dt>
       <dd className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">

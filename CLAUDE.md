@@ -96,8 +96,9 @@ written_by = f"llm:{default_model()}" if out else "template"
 
 - Layout (desktop):
   - The queue (360 px) sits on the left; the map is a fixed element filling the rest.
-  - Clicking a bridge opens a full-screen bridge page (fixed overlay, fade-in). The map animates into a card over `#ft-map-slot`, the placeholder at the top of the page's sticky right column. `ft-screen.tsx` measures the slot; `MapFollow` calls `map.resize()` during the 300 ms transition, then flies to the bridge.
-  - Below 1024 px the right column is hidden and so is the map card.
+  - Clicking a bridge keeps the queue as a 232 px rail (`compact` mode, cross-fades in) and slides the bridge page in from the right over the rest of the screen (380 ms, ease-out; it slides out on close before unmounting).
+  - The map never animates its size: per-frame `map.resize()` was what made it choppy. Instead it fades out, `MapFollow` resizes it once and `jumpTo`s the bridge, and it fades back in as a card over `#ft-map-slot` (measured on the page's `animationend`). Picking another bridge from the rail, with the layout unchanged, uses `flyTo`.
+  - The page's right column (map slot, photo, facts, report button) only shows from 1280 px. It is sticky and capped at the screen height; everything under the map scrolls inside it.
   - The chat button sits fixed at the bottom right, solid dark so it stands out on white.
 - Layout (phones): the map is on top and the queue below; the bridge page is full-screen without a map.
 - `ft-screen.tsx`: data loading, search (word-based; `FILLER` words ignored; `NICKNAMES` plus `plain.search_terms`), map modes (`full` / `card` / `hidden` / `inline`), the bridge-page header (AI Audit link, Decisions log, signed-in avatar) and `decide()` for approve/reject.

@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-05T19:10:49+00:00",
+    "generated_at": "2026-12-05T19:20:37+00:00",
     "contract_version": "0.3.0",
     "is_fixture": false,
     "reports_read": 90,
@@ -5791,6 +5791,39 @@
           },
           "awaiting_check": false,
           "rank": 2
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-04-20",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-12-30",
+              "kind": "related",
+              "text": "Emergency shoring / temporary repair (WO-B-000762)"
+            },
+            {
+              "date": "2024-03-20",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": true,
+          "headline": "A main steel beam has rusted through near a support.",
+          "urgent": {
+            "inspector_words": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+              "note": null,
+              "extra": {}
+            }
+          }
         }
       }
     },
@@ -11375,6 +11408,28 @@
           },
           "awaiting_check": false,
           "rank": 4
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2018-05-11",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2020-04-18",
+              "text": "Reported again",
+              "kind": "report"
+            },
+            {
+              "date": "2025-10-24",
+              "text": "Repair guardrail / bridge railing after collision: scheduled (WO-B-000395)",
+              "kind": "pending"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2018",
+          "urgent": null
         }
       }
     },
@@ -16176,6 +16231,23 @@
           },
           "awaiting_check": false,
           "rank": 6
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-06-07",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-05-11",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },
@@ -19668,6 +19740,34 @@
           },
           "awaiting_check": false,
           "rank": 8
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-11-27",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-11-13",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": true,
+          "headline": "The bottom of the culvert pipe has rusted through, and holes are forming in the ground under the road.",
+          "urgent": {
+            "inspector_words": "Invert rusted through over 12 LF; voids forming in the roadway embankment above. Condition has dropped sharply since the 2023 inspection.",
+            "source": {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Invert rusted through over 12 LF; voids forming in the roadway embankment above. Condition has dropped sharply since the 2023 inspection.",
+              "note": null,
+              "extra": {}
+            }
+          }
         }
       }
     },
@@ -33567,6 +33667,23 @@
           },
           "awaiting_check": false,
           "rank": 13
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-08-11",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-07-16",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },
@@ -36347,6 +36464,23 @@
           },
           "awaiting_check": false,
           "rank": 14
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2019-11-17",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2021-11-06",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2019",
+          "urgent": null
         }
       }
     },
@@ -39397,6 +39531,23 @@
           },
           "awaiting_check": false,
           "rank": 15
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-05-13",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-06-03",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },
@@ -45049,6 +45200,23 @@
           },
           "awaiting_check": false,
           "rank": 17
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2019-11-20",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2021-11-01",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2019",
+          "urgent": null
         }
       }
     },
@@ -50451,6 +50619,23 @@
           },
           "awaiting_check": false,
           "rank": 19
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2019-11-15",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2021-11-23",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "1 problem not fixed since 2019",
+          "urgent": null
         }
       }
     },
@@ -56071,6 +56256,33 @@
           },
           "awaiting_check": false,
           "rank": 21
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-06-02",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-05-19",
+              "kind": "related",
+              "text": "Remove debris at piers / upstream face (WO-B-000183)"
+            },
+            {
+              "date": "2023-03-24",
+              "kind": "related",
+              "text": "Remove debris at piers / upstream face (WO-B-000179)"
+            },
+            {
+              "date": "2023-06-20",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2021",
+          "urgent": null
         }
       }
     },
@@ -63525,6 +63737,28 @@
           },
           "awaiting_check": false,
           "rank": 24
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-11-10",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-10-09",
+              "text": "Seal deck cracks: open (WO-B-001180)",
+              "kind": "pending"
+            },
+            {
+              "date": "2023-10-17",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2021",
+          "urgent": null
         }
       }
     },
@@ -66760,6 +66994,23 @@
           },
           "awaiting_check": false,
           "rank": 25
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-07-31",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-08-17",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2021",
+          "urgent": null
         }
       }
     },
@@ -70126,6 +70377,28 @@
           },
           "awaiting_check": false,
           "rank": 26
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-06-15",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-01-20",
+              "kind": "related",
+              "text": "Clean and lubricate bearings (WO-B-002629)"
+            },
+            {
+              "date": "2024-07-01",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },
@@ -72447,6 +72720,23 @@
           },
           "awaiting_check": false,
           "rank": 27
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-09-17",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-09-18",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },
@@ -74724,6 +75014,23 @@
           },
           "awaiting_check": false,
           "rank": 28
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-08-19",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-07-25",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2021",
+          "urgent": null
         }
       }
     },
@@ -80125,6 +80432,23 @@
           },
           "awaiting_check": false,
           "rank": 30
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-06-28",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-07-08",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2021",
+          "urgent": null
         }
       }
     },
@@ -82169,6 +82493,28 @@
           },
           "awaiting_check": false,
           "rank": 31
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-10-13",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-04-05",
+              "kind": "related",
+              "text": "Sweep deck and remove debris at joints (WO-B-002957)"
+            },
+            {
+              "date": "2024-10-11",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },
@@ -84420,6 +84766,23 @@
           },
           "awaiting_check": false,
           "rank": 32
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-08-12",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-08-14",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },
@@ -85871,6 +86234,23 @@
           },
           "awaiting_check": false,
           "rank": 33
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2023-01-18",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2025-01-18",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "1 problem not fixed since 2023",
+          "urgent": null
         }
       }
     },
@@ -88167,6 +88547,23 @@
           },
           "awaiting_check": true,
           "rank": 34
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-10-21",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-11-12",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "1 problem not fixed since 2021",
+          "urgent": null
         }
       }
     },
@@ -90238,6 +90635,23 @@
           },
           "awaiting_check": true,
           "rank": 35
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2020-08-31",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-09-17",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2020",
+          "urgent": null
         }
       }
     },
@@ -92227,6 +92641,23 @@
           },
           "awaiting_check": true,
           "rank": 36
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2020-10-20",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-09-20",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2020",
+          "urgent": null
         }
       }
     },
@@ -108699,6 +109130,23 @@
           },
           "awaiting_check": false,
           "rank": 44
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2021-02-18",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2023-02-16",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2021",
+          "urgent": null
         }
       }
     },
@@ -110790,6 +111238,23 @@
           },
           "awaiting_check": false,
           "rank": 45
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-02-10",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-02-21",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },
@@ -112851,6 +113316,23 @@
           },
           "awaiting_check": false,
           "rank": 46
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2020-08-27",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2022-09-18",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2020",
+          "urgent": null
         }
       }
     },
@@ -114559,6 +115041,23 @@
           },
           "awaiting_check": false,
           "rank": 47
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-05-22",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-05-25",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },
@@ -115714,6 +116213,23 @@
           },
           "awaiting_check": false,
           "rank": 48
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-06-24",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-06-15",
+              "text": "Reported again",
+              "kind": "report"
+            }
+          ],
+          "act_today": false,
+          "headline": "2 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },
@@ -117707,6 +118223,28 @@
           },
           "awaiting_check": false,
           "rank": 49
+        },
+        "hindsight": {
+          "timeline": [
+            {
+              "date": "2022-01-23",
+              "text": "Reported in inspection",
+              "kind": "report"
+            },
+            {
+              "date": "2024-02-13",
+              "text": "Reported again",
+              "kind": "report"
+            },
+            {
+              "date": "2026-10-11",
+              "text": "Seal deck cracks: open (WO-B-002761)",
+              "kind": "pending"
+            }
+          ],
+          "act_today": false,
+          "headline": "3 problems not fixed since 2022",
+          "urgent": null
         }
       }
     },

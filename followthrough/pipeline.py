@@ -15,6 +15,7 @@ from followthrough.compare import classify, compare_bridge, counts
 from followthrough.config import CURRENT_DIR, PRIOR_DIR, PROCESSED, SCANNED_DIR, WEB_PUBLIC, today
 from followthrough.drafts import OPEN_STATUSES, attention_for, build_drafts, next_steps_for
 from followthrough.explain import explain_views
+from followthrough.hindsight import hindsight_views
 from followthrough.flags import flags_for, history_for_report
 from followthrough.integrations import CrewPlanner, funding_for, index_stip, price_for
 from followthrough.load import (
@@ -116,6 +117,7 @@ def build() -> Dataset:
             views[-1].extra["photo"] = photo
     priority.apply(views, now_day)  # tiers + score; re-sorts views (skills/bridge-priority/SKILL.md)
     explain_views(views)
+    hindsight_views(views)
 
     # summary
     check = ExtractionCheck()

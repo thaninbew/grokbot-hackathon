@@ -3,7 +3,7 @@
 import { ArrowLeftIcon, DownloadIcon, HistoryIcon, ReceiptTextIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 import Link from "next/link"
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { toast } from "sonner"
 
 import { AuditProvider } from "@/components/app/audit-trail"
@@ -41,6 +41,8 @@ import { cn } from "@/lib/utils"
 
 const HOME: [number, number] = [-71.9, 42.38]
 const QUEUE_W = 360
+const RAIL_W = 232 // the queue stays visible as a narrow rail while a bridge page is open
+const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]"
 
 // Search: every typed word must appear somewhere; filler words are ignored, and common nicknames work
 // ("pike bridge" finds the Mass Pike bridges, "b16061" finds B-16-061, "tobin" finds the Tobin Bridge).
@@ -84,22 +86,23 @@ function useViewport() {
   return vp
 }
 
-/** Keeps MapLibre's canvas in step while the map container animates, then centres the selected bridge. */
+/** Resizes the map once after a layout change and jumps to the target while the map is faded out;
+ * picking another bridge with the layout unchanged flies there instead. */
 function MapFollow({ view, layoutKey }: { view: BridgeView | undefined; layoutKey: string }) {
   const { map } = useMap()
   const lon = view?.bridge.lon
   const lat = view?.bridge.lat
+  const prev = useRef(layoutKey)
   useEffect(() => {
     if (!map) return
-    let raf = 0
-    const start = performance.now()
-    const tick = () => {
+    const changed = prev.current !== layoutKey
+    prev.current = layoutKey
+    const raf = requestAnimationFrame(() => {
       map.resize()
-      if (performance.now() - start < 420) raf = requestAnimationFrame(tick)
-      else if (lon != null && lat != null) map.flyTo({ center: [lon, lat], zoom: 15.5, duration: 700 })
-      else map.flyTo({ center: HOME, zoom: 7.6, duration: 700 })
-    }
-    raf = requestAnimationFrame(tick)
+      const target = lon != null && lat != null ? { center: [lon, lat] as [number, number], zoom: 15.5 } : { center: HOME, zoom: 7.6 }
+      if (changed) map.jumpTo(target)
+      else map.flyTo({ ...target, duration: 700 })
+    })
     return () => cancelAnimationFrame(raf)
   }, [map, lon, lat, layoutKey])
   return null
@@ -125,6 +128,8 @@ export function FtScreen() {
   const [logOpen, setLogOpen] = useState(false)
   const [chatOpen, setChatOpen] = useState(false)
   const [slot, setSlot] = useState<DOMRect | null>(null)
+  const [closing, setClosing] = useState(false)
+  const [mapShown, setMapShown] = useState(true)
   const { log, save } = useApprovals()
 
   useEffect(() => {
@@ -147,24 +152,24 @@ export function FtScreen() {
   const open = !!view
   const visible = new Set(list.map((v) => v.bridge.structure_number))
   const desktop = vp.w >= 768
-  const wide = vp.w >= 1024
+  const wide = vp.w >= 1280 // the bridge page has its right column (and the map card) from here up
 
-  // Where the map card goes on the bridge page: over the #ft-map-slot placeholder.
+  // Where the map card goes on the bridge page: over the #ft-map-slot placeholder. Measured once the page's
+  // slide-in has finished (onAnimationEnd), with a timer as a fallback, and again on resize.
   const measure = useCallback(() => {
     const el = document.getElementById("ft-map-slot")
     setSlot(el ? el.getBoundingClientRect() : null)
   }, [])
   useEffect(() => {
     if (!open) return
-    const t = setTimeout(measure, 30)
-    const t2 = setTimeout(measure, 260) // after the page's slide-in animation settles
+    const t = setTimeout(measure, 420)
     window.addEventListener("resize", measure)
     return () => {
       clearTimeout(t)
-      clearTimeout(t2)
       window.removeEventListener("resize", measure)
+      setSlot(null)
     }
-  }, [open, measure, selected])
+  }, [open, measure])
 
   let mapStyle: CSSProperties | undefined
   let mapMode: "full" | "card" | "hidden" | "inline" = "inline"
@@ -177,8 +182,30 @@ export function FtScreen() {
   } else if (open) {
     mapMode = "hidden"
   }
+  const layoutKey = `${mapMode}-${Math.round(Number(mapStyle?.width ?? 0))}-${Math.round(Number(mapStyle?.top ?? 0))}`
 
+  // The map never animates its size (that forces a redraw every frame and looked choppy). It fades out, moves
+  // and resizes while invisible, then fades back in.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fade out on every layout change, then back in
+    setMapShown(false)
+    const t = setTimeout(() => setMapShown(true), 140)
+    return () => clearTimeout(t)
+  }, [layoutKey])
+
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   function select(sn: string | null) {
+    if (closeTimer.current) clearTimeout(closeTimer.current)
+    if (sn === null && open) {
+      // let the page slide out before it unmounts
+      setClosing(true)
+      closeTimer.current = setTimeout(() => {
+        setSelected(null)
+        setClosing(false)
+      }, 200)
+      return
+    }
+    setClosing(false)
     setSelected(sn)
     document.getElementById("ft-detail-scroll")?.scrollTo({ top: 0 })
   }
@@ -255,12 +282,16 @@ export function FtScreen() {
     <AuditProvider>
     <div className="flex h-svh flex-col md:flex-row">
       {/* queue */}
-      <section aria-label="Bridges" className="order-2 flex min-h-0 flex-1 flex-col border-r bg-background md:order-1 md:w-[360px] md:flex-none">
-        <header className="flex items-center gap-1 border-b px-4 py-2.5">
+      <section
+        aria-label="Bridges"
+        style={desktop ? { width: open ? RAIL_W : QUEUE_W } : undefined}
+        className="order-2 flex min-h-0 flex-1 flex-col border-r bg-background md:order-1 md:flex-none"
+      >
+        <header className="flex h-[49px] shrink-0 items-center gap-1 border-b px-4">
           <Link href="/" aria-label="Hindsight home" className="flex min-w-0">
             <Wordmark />
           </Link>
-          <div className="ml-auto flex shrink-0 items-center">{headerButtons}</div>
+          {open ? null : <div className="ml-auto flex shrink-0 items-center">{headerButtons}</div>}
         </header>
         {error ? (
           <Alert variant="destructive" className="m-4 w-auto">
@@ -276,6 +307,7 @@ export function FtScreen() {
             ))}
           </div>
         ) : (
+          <div key={open ? "rail" : "full"} className={cn("flex min-h-0 flex-1 flex-col duration-300 animate-in fade-in motion-reduce:animate-none", EASE)}>
           <FtQueue
             all={all}
             bridges={list}
@@ -286,7 +318,7 @@ export function FtScreen() {
             onSearch={setSearch}
             selected={selected}
             onSelect={select}
-            compact={false}
+            compact={open && desktop}
             askSlot={
               ask ? (
                 <div className="flex items-center gap-2 rounded-lg bg-foreground/[0.05] px-2.5 py-1.5 text-xs">
@@ -300,6 +332,7 @@ export function FtScreen() {
               ) : null
             }
           />
+          </div>
         )}
       </section>
 
@@ -309,9 +342,12 @@ export function FtScreen() {
         className={cn(
           "order-1 overflow-hidden md:order-2",
           mapMode === "inline" && "relative h-52 shrink-0",
-          mapMode === "full" && "fixed z-10 transition-[top,left,width,height,border-radius] duration-300 ease-[var(--ease-standard)]",
-          mapMode === "card" && "fixed z-30 rounded-2xl border shadow-xl transition-[top,left,width,height,border-radius] duration-300 ease-[var(--ease-standard)]",
-          mapMode === "hidden" && "pointer-events-none fixed inset-0 z-0 opacity-0"
+          mapMode === "full" && "fixed z-10",
+          mapMode === "card" && "fixed z-30 rounded-2xl border shadow-xl",
+          mapMode === "hidden" && "pointer-events-none fixed inset-0 z-0",
+          (mapMode === "full" || mapMode === "card") && "transition-opacity duration-300 motion-reduce:transition-none",
+          (mapMode === "hidden" || !mapShown || closing) && "pointer-events-none opacity-0",
+          EASE
         )}
       >
         <Map center={HOME} zoom={7.6} theme={resolvedTheme === "dark" ? "dark" : "light"}>
@@ -329,7 +365,7 @@ export function FtScreen() {
               </MapMarker>
             ) : null
           )}
-          <MapFollow view={view} layoutKey={`${mapMode}-${mapStyle?.width ?? 0}`} />
+          <MapFollow view={view} layoutKey={layoutKey} />
           {mapMode === "card" ? null : <MapControls position="top-right" showZoom />}
         </Map>
         {mapMode === "full" ? (
@@ -344,15 +380,27 @@ export function FtScreen() {
         ) : null}
       </div>
 
-      {/* bridge page: full screen */}
+      {/* bridge page: fills everything right of the queue rail (full screen on phones) */}
       {open && view ? (
-        <div className="fixed inset-0 z-20 flex flex-col bg-background duration-200 animate-in fade-in">
-          <header className="flex shrink-0 items-center gap-2 border-b px-3 py-2 md:px-6">
+        <div
+          style={desktop ? { left: RAIL_W } : undefined}
+          onAnimationEnd={(e) => {
+            if (e.target === e.currentTarget && !closing) measure()
+          }}
+          className={cn(
+            "fixed inset-y-0 right-0 left-0 z-20 flex flex-col bg-background shadow-[-12px_0_32px_-16px_rgb(0_0_0/0.18)] motion-reduce:animate-none",
+            EASE,
+            closing
+              ? "fill-mode-forwards duration-200 animate-out fade-out slide-out-to-right-6"
+              : "duration-[380ms] animate-in fade-in slide-in-from-right-10"
+          )}
+        >
+          <header className="flex h-[49px] shrink-0 items-center gap-2 border-b px-3 md:px-6">
             <Button variant="ghost" size="sm" onClick={() => select(null)}>
               <ArrowLeftIcon aria-hidden="true" /> All bridges
             </Button>
-            <span className="mx-1 hidden h-5 w-px bg-border sm:block" />
-            <Link href="/" aria-label="Hindsight home" className="hidden sm:flex">
+            <span className="mx-1 hidden h-5 w-px bg-border sm:block md:hidden" />
+            <Link href="/" aria-label="Hindsight home" className="hidden sm:flex md:hidden">
               <Wordmark />
             </Link>
             <div className="ml-auto flex shrink-0 items-center">{headerButtons}</div>

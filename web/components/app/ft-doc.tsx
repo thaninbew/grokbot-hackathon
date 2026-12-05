@@ -62,7 +62,7 @@ function parse(md: string): Block[] {
 export function DocView({ markdown, className }: { markdown: string; className?: string }) {
   const blocks = parse(markdown)
   return (
-    <div className={cn("flex flex-col gap-4 text-[0.9375rem] leading-7", className)}>
+    <div className={cn("flex flex-col gap-4 text-callout leading-7", className)}>
       {blocks.map((b, i) => {
         switch (b.t) {
           case "h1":

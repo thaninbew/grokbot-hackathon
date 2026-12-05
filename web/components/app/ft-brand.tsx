@@ -1,6 +1,7 @@
 "use client"
 
 import { CircleHelpIcon } from "lucide-react"
+import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -9,7 +10,7 @@ import { cn, withBasePath } from "@/lib/utils"
 export function Logo({ size = 28, className }: { size?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static brand mark
-    <img src={withBasePath("/hindsight.svg")} alt="" width={size} height={size} className={cn("shrink-0 rounded-[22%]", className)} />
+    <img src={withBasePath("/hindsight.svg")} alt="" width={size} height={size} className={cn("shrink-0 rounded-md", className)} />
   )
 }
 
@@ -17,8 +18,23 @@ export function Wordmark({ compact }: { compact?: boolean }) {
   return (
     <span className="flex min-w-0 items-center gap-2">
       <Logo size={compact ? 26 : 30} />
-      {compact ? null : <span className="truncate text-[0.9375rem] font-semibold tracking-tight">Hindsight</span>}
+      {compact ? null : <span className="truncate text-callout font-semibold tracking-tight">Hindsight</span>}
     </span>
+  )
+}
+
+export function AppHeader({ title, children }: { title: string; children?: React.ReactNode }) {
+  return (
+    <header className="sticky top-0 z-20 border-b bg-background">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
+        <Link href="/" aria-label="Hindsight home" className="flex min-w-0">
+          <Wordmark />
+        </Link>
+        <span aria-hidden="true" className="h-4 w-px bg-border" />
+        <h1 className="truncate text-sm text-muted-foreground">{title}</h1>
+        <div className="ml-auto flex shrink-0 items-center gap-2">{children}</div>
+      </div>
+    </header>
   )
 }
 
@@ -70,7 +86,7 @@ export function LabelsHelp({ className }: { className?: string }) {
             {LABEL_RULES.map((r) => (
               <li key={r.label} className="flex gap-2.5">
                 <span className={cn("mt-1.5 size-2.5 shrink-0 rounded-full", r.tone)} />
-                <p className="text-[0.8125rem] leading-snug">
+                <p className="text-body leading-snug">
                   <span className="font-semibold">{r.label}.</span> {r.text}
                 </p>
               </li>

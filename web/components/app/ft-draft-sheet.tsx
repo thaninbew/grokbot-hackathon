@@ -91,7 +91,7 @@ function DraftBody({
               <span className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Logo size={20} /> Prepared with Hindsight
               </span>
-              <span className="font-mono text-[0.6875rem] text-muted-foreground">{draft.draft_id}</span>
+              <span className="font-mono text-caption text-muted-foreground">{draft.draft_id}</span>
             </div>
             <DocView markdown={body} />
             <Stamp draft={draft} sources={sources} decision={decision} />

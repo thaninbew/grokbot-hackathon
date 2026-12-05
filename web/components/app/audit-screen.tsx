@@ -4,8 +4,8 @@ import { ArrowLeftIcon, DownloadIcon, ReceiptTextIcon, SearchIcon } from "lucide
 import Link from "next/link"
 import { useMemo, useState } from "react"
 
+import { AppHeader } from "@/components/app/ft-brand"
 import { AuditProvider, DecisionBadge, useAudit } from "@/components/app/audit-trail"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
@@ -147,7 +147,7 @@ function AuditList() {
                 <TableCell className="text-xs whitespace-nowrap text-muted-foreground">{when(r.created_at)}</TableCell>
                 <TableCell className="font-mono text-xs">{(r.bdepts ?? []).join(", ")}</TableCell>
                 <TableCell className="text-xs whitespace-nowrap">{r.purpose}</TableCell>
-                <TableCell className="max-w-0 min-w-56 truncate text-[0.8125rem]">{r.error ? `Not used: ${r.error}` : answerText(r) ?? "No answer"}</TableCell>
+                <TableCell className="max-w-0 min-w-56 truncate text-body">{r.error ? `Not used: ${r.error}` : answerText(r) ?? "No answer"}</TableCell>
                 <TableCell className="text-xs whitespace-nowrap">{modelName(r.model)}</TableCell>
                 <TableCell className="text-right font-mono text-xs">{usd(r.cost_usd)}</TableCell>
                 <TableCell>
@@ -165,19 +165,15 @@ function AuditList() {
 export function AuditScreen() {
   return (
     <AuditProvider>
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6 md:px-8 md:py-10">
-        <header className="flex items-center gap-3">
-          <Button asChild variant="ghost" size="icon" aria-label="Back to bridges">
-            <Link href="/bridges">
-              <ArrowLeftIcon aria-hidden="true" />
-            </Link>
-          </Button>
-          <h1 className="text-xl font-semibold tracking-tight">AI Audit</h1>
-          <span className="hidden text-sm text-muted-foreground sm:inline">Every LLM call, newest first</span>
-          <div className="ml-auto">
-            <ThemeToggle />
-          </div>
-        </header>
+      <AppHeader title="AI audit">
+        <Button asChild variant="ghost" size="sm">
+          <Link href="/bridges">
+            <ArrowLeftIcon data-icon="inline-start" aria-hidden="true" />
+            Bridges
+          </Link>
+        </Button>
+      </AppHeader>
+      <main className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8">
         <AuditList />
       </main>
     </AuditProvider>

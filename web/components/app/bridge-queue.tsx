@@ -83,7 +83,7 @@ export function BridgeQueue({
               >
                 <span className="w-5 pt-px font-mono text-xs text-muted-foreground">{i + 1}</span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-[0.8125rem] font-semibold">{b.carries}</span>
+                  <span className="truncate text-body font-semibold">{b.carries}</span>
                   <span className="truncate text-xs text-muted-foreground">
                     <BridgeId id={bin(b.id)} className="text-xs" /> · {b.town}
                   </span>

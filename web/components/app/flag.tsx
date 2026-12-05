@@ -21,7 +21,7 @@ export function FlagBadge({ flag, className }: { flag: Flag; className?: string 
 }
 
 export function BridgeId({ id, className }: { id: string; className?: string }) {
-  return <span className={cn("font-mono text-[0.8125rem] tracking-tight", className)}>{id}</span>
+  return <span className={cn("font-mono text-body tracking-tight", className)}>{id}</span>
 }
 
 export function FlagDot({ flag, selected, large }: { flag: Flag; selected?: boolean; large?: boolean }) {

@@ -343,7 +343,7 @@ export function FtScreen() {
           "order-1 overflow-hidden md:order-2",
           mapMode === "inline" && "relative h-52 shrink-0",
           mapMode === "full" && "fixed z-10",
-          mapMode === "card" && "fixed z-30 rounded-2xl border shadow-xl",
+          mapMode === "card" && "fixed z-30 rounded-2xl border shadow-float",
           mapMode === "hidden" && "pointer-events-none fixed inset-0 z-0",
           (mapMode === "full" || mapMode === "card") && "transition-opacity duration-300 motion-reduce:transition-none",
           (mapMode === "hidden" || !mapShown || closing) && "pointer-events-none opacity-0",
@@ -388,7 +388,7 @@ export function FtScreen() {
             if (e.target === e.currentTarget && !closing) measure()
           }}
           className={cn(
-            "fixed inset-y-0 right-0 left-0 z-20 flex flex-col bg-background shadow-[-12px_0_32px_-16px_rgb(0_0_0/0.18)] motion-reduce:animate-none",
+            "fixed inset-y-0 right-0 left-0 z-20 flex flex-col bg-background shadow-float motion-reduce:animate-none",
             EASE,
             closing
               ? "fill-mode-forwards duration-200 animate-out fade-out slide-out-to-right-6"
@@ -442,7 +442,7 @@ export function FtScreen() {
                     </Avatar>
                     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="min-w-0 truncate text-[0.8125rem] font-medium">{e.title}</span>
+                        <span className="min-w-0 truncate text-body font-medium">{e.title}</span>
                         {e.sample ? <Badge variant="outline" className="shrink-0">Sample</Badge> : null}
                       </div>
                       <span className="text-xs">

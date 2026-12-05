@@ -98,7 +98,7 @@ export function MapScreen() {
         </ToggleGroupItem>
         <ToggleGroupItem
           value="storm"
-          className="gap-1.5 rounded-lg px-2.5 data-[state=on]:bg-signal data-[state=on]:text-white"
+          className="gap-1.5 rounded-lg px-2.5 data-[state=on]:bg-signal data-[state=on]:text-primary-foreground"
         >
           <CloudRainWindIcon aria-hidden="true" />
           Storm

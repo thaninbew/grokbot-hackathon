@@ -46,7 +46,7 @@ export function BridgeDetail({
             {mode === "storm" ? <Badge variant="signal" className="ml-auto">Storm</Badge> : null}
           </div>
           <h3 className="text-lg font-semibold tracking-tight">{b.carries}</h3>
-          <p className="text-[0.8125rem] text-muted-foreground">
+          <p className="text-body text-muted-foreground">
             over {b.over} · {b.town}
           </p>
         </div>
@@ -58,14 +58,14 @@ export function BridgeDetail({
             [String(b.built), "Built"],
           ].map(([v, k]) => (
             <div key={k} className="rounded-lg bg-muted/70 px-2.5 py-2">
-              <dd className="font-mono text-[0.9375rem] font-medium">{v}</dd>
-              <dt className="text-[0.6875rem] text-muted-foreground">{k}</dt>
+              <dd className="font-mono text-callout font-medium">{v}</dd>
+              <dt className="text-caption text-muted-foreground">{k}</dt>
             </div>
           ))}
         </dl>
 
         <AISurface title={mode === "storm" ? "Storm finding" : "Agent finding"} className="gap-2.5 p-4">
-          <p className="text-[0.8125rem] leading-relaxed">
+          <p className="text-body leading-relaxed">
             {finding(b, mode)}{" "}
             <HoverCard openDelay={150}>
               <HoverCardTrigger asChild>
@@ -96,7 +96,7 @@ export function BridgeDetail({
           ].map(([label, meta], i) => (
             <div key={label}>
               {i > 0 ? <Separator /> : null}
-              <div className="flex items-center gap-2 py-2 text-[0.8125rem]">
+              <div className="flex items-center gap-2 py-2 text-body">
                 <FileTextIcon className="size-4 text-muted-foreground" aria-hidden="true" />
                 <span>{label}</span>
                 <span className="ml-auto truncate font-mono text-xs text-muted-foreground">{meta}</span>

@@ -7,11 +7,11 @@ export function AIMark({ className, label }: { className?: string; label?: strin
       aria-label={label}
       aria-hidden={label ? undefined : true}
       className={cn(
-        "inline-flex size-6 shrink-0 items-center justify-center rounded-[7px] bg-ai-mark",
+        "inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-ai-mark",
         className
       )}
     >
-      <PenLineIcon className="size-3.5 text-white" strokeWidth={2.25} />
+      <PenLineIcon className="size-3.5 text-ai-mark-foreground" strokeWidth={2.25} />
     </span>
   )
 }

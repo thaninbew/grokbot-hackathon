@@ -137,18 +137,18 @@ function Answer({ out }: { out: Record<string, unknown> }) {
         <div key={k} className="flex flex-col gap-1">
           {k !== "explanation" ? <span className="text-xs text-muted-foreground">{humanize(k)}</span> : null}
           {typeof v === "string" ? (
-            <p className={cn("text-[0.8125rem] leading-relaxed", k === "explanation" && "text-sm")}>{v}</p>
+            <p className={cn("text-body leading-relaxed", k === "explanation" && "text-sm")}>{v}</p>
           ) : Array.isArray(v) && v.every((x) => typeof x === "string") ? (
             v.length ? (
               <ul className="flex flex-col gap-1.5">
                 {v.map((x, i) => (
-                  <li key={i} className="border-l-2 pl-2.5 text-[0.8125rem] text-muted-foreground italic">
+                  <li key={i} className="border-l-2 pl-2.5 text-body text-muted-foreground italic">
                     {x}
                   </li>
                 ))}
               </ul>
             ) : (
-              <span className="text-[0.8125rem] text-muted-foreground">none</span>
+              <span className="text-body text-muted-foreground">none</span>
             )
           ) : (
             <pre className="overflow-x-auto rounded-lg bg-muted p-2 font-mono text-xs">{JSON.stringify(v, null, 2)}</pre>
@@ -182,7 +182,7 @@ function AuditRecordBody({ r, d }: { r: LlmAuditRecord; d: EffectiveDecision }) 
           <DecisionBadge d={d} />
         </div>
         <SheetTitle>AI Audit</SheetTitle>
-        <SheetDescription className="text-[0.8125rem] leading-relaxed text-foreground">{summaryLine(r, d)}</SheetDescription>
+        <SheetDescription className="text-body leading-relaxed text-foreground">{summaryLine(r, d)}</SheetDescription>
       </SheetHeader>
       <div className="min-h-0 flex-1 divide-y overflow-y-auto px-4 pb-6">
         {r.error ? (
@@ -193,17 +193,17 @@ function AuditRecordBody({ r, d }: { r: LlmAuditRecord; d: EffectiveDecision }) 
           </Alert>
         ) : null}
         <Section title="What it was asked">
-          <p className="text-[0.8125rem]">
+          <p className="text-body">
             <span className="text-muted-foreground">Purpose: </span>
             {r.purpose}
           </p>
           <span className="text-xs text-muted-foreground">Instructions</span>
-          <p className="text-[0.8125rem] leading-relaxed whitespace-pre-wrap text-muted-foreground">{r.system_prompt ?? nd}</p>
+          <p className="text-body leading-relaxed whitespace-pre-wrap text-muted-foreground">{r.system_prompt ?? nd}</p>
           <span className="text-xs text-muted-foreground">Message{r.prompt_truncated ? " (excerpt)" : ""}</span>
-          <p className="rounded-lg bg-muted/60 p-2.5 text-[0.8125rem] leading-relaxed whitespace-pre-wrap">{r.user_prompt ?? nd}</p>
+          <p className="rounded-lg bg-muted/60 p-2.5 text-body leading-relaxed whitespace-pre-wrap">{r.user_prompt ?? nd}</p>
         </Section>
         <Section title="What it was shown">
-          {(r.sources ?? []).length === 0 ? <p className="text-[0.8125rem] text-muted-foreground">No sources recorded.</p> : null}
+          {(r.sources ?? []).length === 0 ? <p className="text-body text-muted-foreground">No sources recorded.</p> : null}
           <ul className="flex flex-col gap-2.5">
             {(r.sources ?? []).map((s, i) => {
               const href = sourceHref(s)
@@ -219,9 +219,9 @@ function AuditRecordBody({ r, d }: { r: LlmAuditRecord; d: EffectiveDecision }) 
                     ) : (
                       <span>{name}</span>
                     )}
-                    <span className="rounded bg-muted px-1 font-mono text-[0.625rem] uppercase">{s.label}</span>
+                    <span className="rounded bg-muted px-1 font-mono text-2xs uppercase">{s.label}</span>
                   </span>
-                  {s.quote ? <p className="border-l-2 pl-2.5 text-[0.8125rem] text-muted-foreground italic">{s.quote}</p> : null}
+                  {s.quote ? <p className="border-l-2 pl-2.5 text-body text-muted-foreground italic">{s.quote}</p> : null}
                 </li>
               )
             })}
@@ -233,7 +233,7 @@ function AuditRecordBody({ r, d }: { r: LlmAuditRecord; d: EffectiveDecision }) 
           ) : (
             <Answer out={r.output_json} />
           )) : (
-            <p className="text-[0.8125rem] text-muted-foreground">{r.output_text ?? "No answer."}</p>
+            <p className="text-body text-muted-foreground">{r.output_text ?? "No answer."}</p>
           )}
           {r.output_json ? (
             <div className="flex items-center gap-2 pt-1">
@@ -243,7 +243,7 @@ function AuditRecordBody({ r, d }: { r: LlmAuditRecord; d: EffectiveDecision }) 
           ) : null}
         </Section>
         <Section title="Who decided">
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[0.8125rem]">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-body">
             <dt className="text-muted-foreground">Decision</dt>
             <dd><DecisionBadge d={d} /></dd>
             <dt className="text-muted-foreground">Person</dt>

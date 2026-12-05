@@ -80,8 +80,8 @@ function Timeline({ p }: { p: PlainProblem }) {
               <span className={cn("size-2.5 shrink-0 rounded-full", DOT[e.kind])} />
               {i < events.length - 1 || stillOpen ? <span className="mx-1 h-px flex-1 bg-border" /> : null}
             </span>
-            <span className="text-[0.6875rem] font-medium">{monthYear(e.date)}</span>
-            <span className="line-clamp-2 text-[0.6875rem] leading-tight text-muted-foreground">
+            <span className="text-caption font-medium">{monthYear(e.date)}</span>
+            <span className="line-clamp-2 text-caption leading-tight text-muted-foreground">
               {e.kind === "report" ? e.text : e.text.replace(/ \(WO-[^)]+\)/, "")}
             </span>
           </div>
@@ -90,8 +90,8 @@ function Timeline({ p }: { p: PlainProblem }) {
       {stillOpen ? (
         <li className="flex w-[5.5rem] flex-col gap-1">
           <span className="size-2.5 rounded-full bg-warning" />
-          <span className="text-[0.6875rem] font-medium">Today</span>
-          <span className="text-[0.6875rem] leading-tight text-muted-foreground">Still waiting</span>
+          <span className="text-caption font-medium">Today</span>
+          <span className="text-caption leading-tight text-muted-foreground">Still waiting</span>
         </li>
       ) : null}
     </ol>
@@ -125,10 +125,10 @@ function ProblemRow({ p, flags }: { p: PlainProblem; flags: Flag[] }) {
           </span>
         ) : null}
       </div>
-      <p className="text-[0.9375rem] leading-snug font-medium">{p.problem}</p>
+      <p className="text-callout leading-snug font-medium">{p.problem}</p>
       {p.why ? <p className="text-sm text-muted-foreground">{p.why}</p> : null}
       <FlagNotes flags={flags.filter((fl) => fl.finding_id === p.finding_id)} />
-      <p className="flex gap-1.5 text-[0.8125rem] leading-snug">
+      <p className="flex gap-1.5 text-body leading-snug">
         <HistoryIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <span>{p.history}</span>
       </p>
@@ -190,11 +190,11 @@ function RatingChart({ v }: { v: BridgeView }) {
 function Cell({ label, f }: { label: string; f: Finding | undefined }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
-      <span className="text-[0.6875rem] font-medium text-muted-foreground uppercase">{label}</span>
+      <span className="text-caption font-medium text-muted-foreground uppercase">{label}</span>
       {f ? (
         <>
           <span className="text-xs leading-snug">{f.description}</span>
-          <span className="text-[0.6875rem] text-muted-foreground">
+          <span className="text-caption text-muted-foreground">
             {f.severity} · {f.urgency}
             {f.qty != null ? ` · ${f.qty} ${f.qty_unit}` : ""}
           </span>
@@ -218,13 +218,13 @@ function ComparisonRow({ c, idx, wos, prevDate, curDate }: { c: Comparison; idx:
       <div className="flex items-center gap-2">
         <StatusBadge status={c.status} />
         <span className="text-xs text-muted-foreground">{(cur ?? prev)?.element}</span>
-        {c.similarity ? <span className="ml-auto text-[0.6875rem] text-muted-foreground">{Math.round(c.similarity)}% same wording</span> : null}
+        {c.similarity ? <span className="ml-auto text-caption text-muted-foreground">{Math.round(c.similarity)}% same wording</span> : null}
       </div>
       <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-start gap-2">
         <Cell label={prevDate ? monthYear(prevDate) : "Earlier"} f={prev} />
         <ArrowRightIcon className="mt-4 size-3 text-muted-foreground" aria-hidden="true" />
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-[0.6875rem] font-medium text-muted-foreground uppercase">Repairs</span>
+          <span className="text-caption font-medium text-muted-foreground uppercase">Repairs</span>
           {done.length ? (
             done.map((w) => (
               <span key={w.work_order_id} className="flex gap-1 text-xs leading-snug">
@@ -240,7 +240,7 @@ function ComparisonRow({ c, idx, wos, prevDate, curDate }: { c: Comparison; idx:
             <span className="text-xs text-muted-foreground">Not checked</span>
           )}
           {related.map((w) => (
-            <span key={w.work_order_id} className="text-[0.6875rem] text-muted-foreground">
+            <span key={w.work_order_id} className="text-caption text-muted-foreground">
               Related: {w.work_type} ({monthYear(w.date_opened)})
             </span>
           ))}
@@ -289,7 +289,7 @@ export function FtDetail({
     <figure className="relative overflow-hidden rounded-2xl border">
       {/* eslint-disable-next-line @next/next/no-img-element -- static local file */}
       <img src={photo.src} alt={`Satellite view of ${p?.name ?? "the bridge"}`} width={640} height={360} className="aspect-[16/9] w-full object-cover" />
-      <figcaption className="absolute right-2 bottom-2 rounded bg-black/55 px-1.5 py-0.5 text-[0.625rem] text-white">{photo.credit}</figcaption>
+      <figcaption className="absolute right-2 bottom-2 rounded bg-black/55 px-1.5 py-0.5 text-2xs text-white">{photo.credit}</figcaption>
     </figure>
   ) : null
 
@@ -341,7 +341,7 @@ export function FtDetail({
                   </Alert>
                 ) : null}
                 {tiles}
-                <div className="flex max-w-[44rem] flex-col gap-2 text-[1.0625rem] leading-relaxed">
+                <div className="flex max-w-[44rem] flex-col gap-2 text-headline leading-relaxed">
                   {summary.map((s) => (
                     <p key={s}>{s}</p>
                   ))}
@@ -386,7 +386,7 @@ export function FtDetail({
                 <li key={i} className="flex gap-3">
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">{i + 1}</span>
                   <div className="flex min-w-0 flex-col gap-1">
-                    <p className="text-[0.9375rem] leading-snug font-semibold">{s.text}</p>
+                    <p className="text-callout leading-snug font-semibold">{s.text}</p>
                     <p className="text-sm text-muted-foreground">
                       <span className="font-medium text-foreground">{s.when}.</span> {s.why}
                     </p>
@@ -423,7 +423,7 @@ export function FtDetail({
               {p.plan.map((r) => (
                 <li key={r.work_type} className="flex flex-col gap-0.5 py-3 first:pt-0">
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-[0.9375rem] font-medium">{r.fix}</span>
+                    <span className="text-callout font-medium">{r.fix}</span>
                     <span className={cn("shrink-0 text-sm tabular-nums", r.cost.startsWith("$") ? "font-mono font-semibold" : "text-muted-foreground")} title={r.cost_detail}>
                       {r.cost}
                     </span>

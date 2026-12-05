@@ -27,7 +27,7 @@ function Figure({ n, label, className }: { n: React.ReactNode; label: string; cl
   return (
     <div className="flex flex-col">
       <span className={cn("text-2xl font-bold tracking-tight tabular-nums", className)}>{n}</span>
-      <span className="text-[0.6875rem] leading-tight text-muted-foreground">{label}</span>
+      <span className="text-caption leading-tight text-muted-foreground">{label}</span>
     </div>
   )
 }
@@ -184,7 +184,7 @@ export function FtQueue({
                   >
                     <Thumb v={v} className="h-11 w-16" />
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="truncate text-[0.8125rem] font-semibold">{nameOf(v)}</span>
+                      <span className="truncate text-body font-semibold">{nameOf(v)}</span>
                       <span className="line-clamp-1 text-xs text-muted-foreground">
                         {v.bridge.town} · {plainOf(v)?.headline}
                       </span>

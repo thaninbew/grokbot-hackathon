@@ -1,15 +1,14 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { CheckIcon, CircleAlertIcon, ExternalLinkIcon, MapIcon, PaletteIcon, SearchIcon, TextIcon, WaypointsIcon, XIcon, FileSearchIcon } from "lucide-react"
+import { CheckIcon, CircleAlertIcon, ExternalLinkIcon, MapIcon, PaletteIcon, SearchIcon, TextIcon, XIcon, FileSearchIcon } from "lucide-react"
 
 import { AISurface } from "@/components/app/ai"
 import { ConfidenceMeter } from "@/components/app/confidence"
 import { BulkApproveDemo, ToastDemo } from "@/components/app/design-demos"
 import { BridgeId, FlagBadge } from "@/components/app/flag"
 import { MapScreen } from "@/components/app/map-screen"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
+import { AppHeader } from "@/components/app/ft-brand"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
@@ -17,7 +16,7 @@ import { Kbd } from "@/components/ui/kbd"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
-export const metadata: Metadata = { title: "Design system · Bridge Triage" }
+export const metadata: Metadata = { title: "Design system · Hindsight" }
 
 const RULES_URL = "https://github.com/thaninbew/grokbot-hackathon/blob/main/web/DESIGN_RULES.md"
 
@@ -40,8 +39,8 @@ const TYPE = [
   ["SF Pro 600 / 18", "text-lg font-semibold tracking-tight", "Selected bridge"],
   ["SF Pro 600 / 14", "text-sm font-semibold", "Panel title"],
   ["SF Pro 400 / 14", "text-sm", "Body text"],
-  ["SF Pro 400 / 13", "text-[0.8125rem] text-muted-foreground", "Metadata"],
-  ["SF Mono 400 / 13", "font-mono text-[0.8125rem]", "B160174WY · 0.88 · 42,492"],
+  ["SF Pro 400 / 13", "text-body text-muted-foreground", "Metadata"],
+  ["SF Mono 400 / 13", "font-mono text-body", "B160174WY · 0.88 · 42,492"],
 ]
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -65,24 +64,14 @@ function Panel({ title, children, className = "" }: { title?: string; children: 
 export default function DesignPage() {
   return (
     <div className="min-h-svh bg-canvas">
-      <header className="sticky top-0 z-20 border-b bg-background/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
-          <Link href="/" className="flex items-center gap-2 text-sm font-bold">
-            <WaypointsIcon className="size-4" aria-hidden="true" />
-            Bridge Triage
-          </Link>
-          <h1 className="hidden text-sm text-muted-foreground sm:block">Design system</h1>
-          <div className="ml-auto flex items-center gap-2">
-            <Button asChild variant="ghost" size="sm">
-              <a href={RULES_URL} target="_blank" rel="noreferrer">
-                Rules
-                <ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
-              </a>
-            </Button>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <AppHeader title="Design system">
+        <Button asChild variant="ghost" size="sm">
+          <a href={RULES_URL} target="_blank" rel="noreferrer">
+            Rules
+            <ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
+          </a>
+        </Button>
+      </AppHeader>
 
       <main className="mx-auto flex max-w-7xl flex-col gap-12 px-4 py-8">
         <Section id="screen" title="Main screen">
@@ -97,7 +86,7 @@ export default function DesignPage() {
                   <Icon className="size-4" aria-hidden="true" />
                   {title}
                 </p>
-                <p className="text-[0.8125rem] text-muted-foreground">{body}</p>
+                <p className="text-body text-muted-foreground">{body}</p>
               </Panel>
             ))}
           </div>
@@ -139,18 +128,18 @@ export default function DesignPage() {
                 {[1, 1.5, 2, 3, 4, 5, 6, 8].map((n) => (
                   <div key={n} className="flex flex-col items-center gap-1.5">
                     <span className="w-4 rounded-sm bg-primary/80" style={{ height: `${n * 4}px` }} />
-                    <span className="font-mono text-[0.6875rem] text-muted-foreground">{n}</span>
+                    <span className="font-mono text-caption text-muted-foreground">{n}</span>
                   </div>
                 ))}
               </div>
               <div className="flex flex-wrap gap-3">
                 {[["rounded-md", "controls"], ["rounded-xl", "popups"], ["rounded-2xl", "glass"]].map(([r, k]) => (
-                  <div key={r} className={`grid h-16 w-24 place-items-center border bg-muted font-mono text-[0.6875rem] text-muted-foreground ${r}`}>
+                  <div key={r} className={`grid h-16 w-24 place-items-center border bg-muted font-mono text-caption text-muted-foreground ${r}`}>
                     {k}
                   </div>
                 ))}
                 <div className="relative grid h-16 min-w-0 flex-1 basis-40 place-items-center overflow-hidden rounded-2xl bg-[repeating-linear-gradient(45deg,var(--muted),var(--muted)_8px,var(--border)_8px,var(--border)_9px)]">
-                  <span className="glass rounded-xl px-3 py-1.5 font-mono text-[0.6875rem] whitespace-nowrap">glass</span>
+                  <span className="glass rounded-xl px-3 py-1.5 font-mono text-caption whitespace-nowrap">glass</span>
                 </div>
               </div>
             </Panel>
@@ -211,7 +200,7 @@ export default function DesignPage() {
               <p className="text-xs text-muted-foreground">Approve acts at once with Undo. Dialogs only for bulk.</p>
             </Panel>
             <AISurface title="Agent finding">
-              <p className="text-[0.8125rem] leading-relaxed">Lowest component rated 4 of 9 on a route carrying 42,492 vehicles a day.</p>
+              <p className="text-body leading-relaxed">Lowest component rated 4 of 9 on a route carrying 42,492 vehicles a day.</p>
               <ConfidenceMeter value={0.88} label="Agent" />
             </AISurface>
             <AISurface title="Thinking" generating>

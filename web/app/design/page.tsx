@@ -36,12 +36,12 @@ const SWATCHES = [
 ]
 
 const TYPE = [
-  ["Manrope 600 / 20", "text-xl font-semibold", "Page title"],
-  ["Manrope 600 / 18", "text-lg font-semibold tracking-tight", "Selected bridge"],
-  ["Manrope 600 / 14", "text-sm font-semibold", "Panel title"],
-  ["Manrope 400 / 14", "text-sm", "Body text"],
-  ["Manrope 400 / 13", "text-[0.8125rem] text-muted-foreground", "Metadata"],
-  ["Sans Code 400 / 13", "font-mono text-[0.8125rem]", "B160174WY · 0.88 · 42,492"],
+  ["SF Pro 600 / 20", "text-xl font-semibold", "Page title"],
+  ["SF Pro 600 / 18", "text-lg font-semibold tracking-tight", "Selected bridge"],
+  ["SF Pro 600 / 14", "text-sm font-semibold", "Panel title"],
+  ["SF Pro 400 / 14", "text-sm", "Body text"],
+  ["SF Pro 400 / 13", "text-[0.8125rem] text-muted-foreground", "Metadata"],
+  ["SF Mono 400 / 13", "font-mono text-[0.8125rem]", "B160174WY · 0.88 · 42,492"],
 ]
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {

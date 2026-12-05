@@ -18,7 +18,7 @@ Read before any UI work. Live reference: `/design`.
 9. Glass only on panels floating over the map. Flat inside.
 10. No boxy card grids, no card in a card, no big blurry sidebars.
 11. Whitespace before borders. Borders before shadows.
-12. Fonts: Manrope for UI, Google Sans Code for IDs and numbers.
+12. Fonts: SF Pro for UI, SF Mono for IDs and numbers (system stack; Apple devices render SF, others fall back).
 
 ## Color
 

@@ -15,14 +15,9 @@ export function Logo({ size = 28, className }: { size?: number; className?: stri
 
 export function Wordmark({ compact }: { compact?: boolean }) {
   return (
-    <span className="flex items-center gap-2">
+    <span className="flex min-w-0 items-center gap-2">
       <Logo size={compact ? 26 : 30} />
-      {compact ? null : (
-        <span className="flex flex-col leading-tight">
-          <span className="text-[0.9375rem] font-semibold tracking-tight">Hindsight</span>
-          <span className="text-[0.6875rem] whitespace-nowrap text-muted-foreground">Tracked until fixed</span>
-        </span>
-      )}
+      {compact ? null : <span className="truncate text-[0.9375rem] font-semibold tracking-tight">Hindsight</span>}
     </span>
   )
 }

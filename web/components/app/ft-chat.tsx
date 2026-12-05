@@ -158,14 +158,17 @@ export function FtChat({
 
   if (!open) {
     return (
-      <Button onClick={() => onOpenChange(true)} className="glass h-10 rounded-full px-4 text-foreground shadow-lg hover:bg-background" variant="ghost">
-        <MessageCircleIcon aria-hidden="true" /> Ask Hindsight
+      <Button
+        onClick={() => onOpenChange(true)}
+        className="h-11 gap-2 rounded-full bg-foreground px-5 text-[0.9375rem] font-medium text-background shadow-xl ring-4 ring-background/80 hover:bg-foreground/85"
+      >
+        <MessageCircleIcon className="size-4" aria-hidden="true" /> Ask Hindsight
       </Button>
     )
   }
 
   return (
-    <section aria-label="Ask Hindsight" className="glass flex h-[min(34rem,calc(100svh-6rem))] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl shadow-xl">
+    <section aria-label="Ask Hindsight" className="flex border bg-background h-[min(34rem,calc(100svh-6rem))] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl shadow-xl">
       <header className="flex items-center gap-2 border-b px-3 py-2.5">
         <AIMark />
         <div className="flex min-w-0 flex-col leading-tight">
@@ -258,7 +261,7 @@ export function FtChat({
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
-        <p className="px-1 pt-1.5 text-[0.625rem] text-muted-foreground">AI answers (Claude). Bridge numbers link to the source page.</p>
+        <p className="px-1 pt-1.5 text-[0.625rem] text-muted-foreground">AI answers by Claude Sonnet 5.5. Bridge numbers link to the bridge page.</p>
       </form>
     </section>
   )

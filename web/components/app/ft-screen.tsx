@@ -1,19 +1,18 @@
 "use client"
 
-import { DownloadIcon, HistoryIcon, ReceiptTextIcon } from "lucide-react"
+import { ArrowLeftIcon, DownloadIcon, HistoryIcon, ReceiptTextIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 import Link from "next/link"
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react"
 import { toast } from "sonner"
 
 import { AuditProvider } from "@/components/app/audit-trail"
-import { Wordmark } from "@/components/app/ft-brand"
 import { AttentionDot } from "@/components/app/ft-bits"
+import { Wordmark } from "@/components/app/ft-brand"
 import { FtChat } from "@/components/app/ft-chat"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
 import { FtQueue, matchesFilter, type QueueFilter } from "@/components/app/ft-queue"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -41,12 +40,13 @@ import { CURRENT_USER, initials, reviewerLabel, sampleLog } from "@/lib/reviewer
 import { cn } from "@/lib/utils"
 
 const HOME: [number, number] = [-71.9, 42.38]
+const QUEUE_W = 360
 
 // Search: every typed word must appear somewhere; filler words are ignored, and common nicknames work
-// ("pike bridge" finds the I-90 bridges, "b16061" finds B-16-061).
+// ("pike bridge" finds the Mass Pike bridges, "b16061" finds B-16-061, "tobin" finds the Tobin Bridge).
 const FILLER = new Set(["bridge", "bridges", "the", "over", "on", "in", "at", "of", "a"])
 const NICKNAMES: [RegExp, string][] = [
-  [/\bi-? ?90\b/i, "mass pike masspike turnpike interstate 90 i90"],
+  [/\bi-? ?90\b|turnpike/i, "mass pike masspike turnpike interstate 90 i90"],
   [/\bi-? ?93\b/i, "interstate 93 i93 expressway central artery"],
   [/\bstorrow\b/i, "storrow drive"],
   [/\bmbta|amtrak|railroad|red line|orange line\b/i, "train rail tracks t"],
@@ -65,25 +65,43 @@ function haystack(v: BridgeView): string {
   let h = hayCache.get(v)
   if (h) return h
   const b = v.bridge
-  h = `${nameOf(v)} ${b.bdept} ${b.bdept.replaceAll("-", "")} ${b.facility_carried} ${b.feature_intersected} ${b.town}`
+  const p = plainOf(v)
+  h = [nameOf(v), p?.official_name, ...(p?.search_terms ?? []), b.bdept, b.bdept.replaceAll("-", ""), b.facility_carried, b.feature_intersected, b.town].join(" ")
   for (const [re, extra] of NICKNAMES) if (re.test(h)) h += ` ${extra}`
   h = h.toLowerCase()
   hayCache.set(v, h)
   return h
 }
-const DETAIL_W = 460 // px, keep in sync with md:w-[460px] below
 
-function FlyTo({ view }: { view: BridgeView | undefined }) {
+function useViewport() {
+  const [vp, setVp] = useState({ w: 1440, h: 900 })
+  useEffect(() => {
+    const on = () => setVp({ w: window.innerWidth, h: window.innerHeight })
+    on()
+    window.addEventListener("resize", on)
+    return () => window.removeEventListener("resize", on)
+  }, [])
+  return vp
+}
+
+/** Keeps MapLibre's canvas in step while the map container animates, then centres the selected bridge. */
+function MapFollow({ view, layoutKey }: { view: BridgeView | undefined; layoutKey: string }) {
   const { map } = useMap()
   const lon = view?.bridge.lon
   const lat = view?.bridge.lat
   useEffect(() => {
     if (!map) return
-    const wide = window.matchMedia("(min-width: 768px)").matches
-    if (lon != null && lat != null)
-      map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 13), duration: 800, padding: { left: wide ? DETAIL_W : 0, top: 0, right: 0, bottom: 0 } })
-    else map.flyTo({ center: HOME, zoom: 7.6, duration: 800, padding: { left: 0, top: 0, right: 0, bottom: 0 } })
-  }, [map, lon, lat])
+    let raf = 0
+    const start = performance.now()
+    const tick = () => {
+      map.resize()
+      if (performance.now() - start < 420) raf = requestAnimationFrame(tick)
+      else if (lon != null && lat != null) map.flyTo({ center: [lon, lat], zoom: 15.5, duration: 700 })
+      else map.flyTo({ center: HOME, zoom: 7.6, duration: 700 })
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [map, lon, lat, layoutKey])
   return null
 }
 
@@ -96,6 +114,7 @@ const LEGEND = [
 
 export function FtScreen() {
   const { resolvedTheme } = useTheme()
+  const vp = useViewport()
   const [data, setData] = useState<Dataset | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [filter, setFilter] = useState<QueueFilter>("all")
@@ -105,6 +124,7 @@ export function FtScreen() {
   const [draft, setDraft] = useState<Draft | null>(null)
   const [logOpen, setLogOpen] = useState(false)
   const [chatOpen, setChatOpen] = useState(false)
+  const [slot, setSlot] = useState<DOMRect | null>(null)
   const { log, save } = useApprovals()
 
   useEffect(() => {
@@ -121,14 +141,42 @@ export function FtScreen() {
     )
   }, [all, filter, search, ask])
   const towns = useMemo(() => townsOf(all), [all])
-  const entries = useMemo(
-    () => [...(data ? sampleLog(data) : []), ...log].sort((a, b) => a.at.localeCompare(b.at)),
-    [data, log]
-  )
+  const entries = useMemo(() => [...(data ? sampleLog(data) : []), ...log].sort((a, b) => a.at.localeCompare(b.at)), [data, log])
   const decisions = useMemo(() => latestDecisions(entries), [entries])
   const view = all.find((v) => v.bridge.structure_number === selected)
   const open = !!view
   const visible = new Set(list.map((v) => v.bridge.structure_number))
+  const desktop = vp.w >= 768
+  const wide = vp.w >= 1024
+
+  // Where the map card goes on the bridge page: over the #ft-map-slot placeholder.
+  const measure = useCallback(() => {
+    const el = document.getElementById("ft-map-slot")
+    setSlot(el ? el.getBoundingClientRect() : null)
+  }, [])
+  useEffect(() => {
+    if (!open) return
+    const t = setTimeout(measure, 30)
+    const t2 = setTimeout(measure, 260) // after the page's slide-in animation settles
+    window.addEventListener("resize", measure)
+    return () => {
+      clearTimeout(t)
+      clearTimeout(t2)
+      window.removeEventListener("resize", measure)
+    }
+  }, [open, measure, selected])
+
+  let mapStyle: CSSProperties | undefined
+  let mapMode: "full" | "card" | "hidden" | "inline" = "inline"
+  if (desktop && !open) {
+    mapMode = "full"
+    mapStyle = { top: 0, left: QUEUE_W, width: vp.w - QUEUE_W, height: vp.h }
+  } else if (desktop && open && wide && slot) {
+    mapMode = "card"
+    mapStyle = { top: slot.top, left: slot.left, width: slot.width, height: slot.height }
+  } else if (open) {
+    mapMode = "hidden"
+  }
 
   function select(sn: string | null) {
     setSelected(sn)
@@ -151,8 +199,8 @@ export function FtScreen() {
     }
     const next = [...log, entry]
     save(next)
-    toast(`${decisionLabel(entry)} · ${CURRENT_USER.name}`, {
-      description: d.title,
+    toast(`${action === "REJECTED" ? "Rejected" : "Approved"} by ${CURRENT_USER.name}`, {
+      description: `${d.title} · ${decisionLabel(entry).toLowerCase()}`,
       action: {
         label: "Undo",
         onClick: () => save([...next, { ...entry, at: new Date().toISOString(), action: "UNDONE" }]),
@@ -168,57 +216,52 @@ export function FtScreen() {
     a.click()
   }
 
+  const headerButtons = (
+    <>
+      <Button asChild variant="ghost" size="sm" aria-label="AI Audit" title="AI Audit">
+        <Link href="/audit">
+          <ReceiptTextIcon aria-hidden="true" />
+        </Link>
+      </Button>
+      <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)} aria-label="Decisions" title="Decisions">
+        <HistoryIcon aria-hidden="true" />
+        {decisions.size ? decisions.size : null}
+      </Button>
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button variant="ghost" size="icon-sm" aria-label={`Signed in as ${CURRENT_USER.name}`} title={CURRENT_USER.name} className="rounded-full">
+            <Avatar size="sm">
+              <AvatarFallback>{initials(CURRENT_USER.name)}</AvatarFallback>
+            </Avatar>
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent align="end" className="w-64">
+          <div className="flex items-center gap-3">
+            <Avatar>
+              <AvatarFallback>{initials(CURRENT_USER.name)}</AvatarFallback>
+            </Avatar>
+            <div className="flex min-w-0 flex-col">
+              <span className="text-sm font-medium">{CURRENT_USER.name}</span>
+              <span className="text-xs text-muted-foreground">{CURRENT_USER.role}</span>
+              <span className="text-xs text-muted-foreground">{CURRENT_USER.office}</span>
+            </div>
+          </div>
+        </PopoverContent>
+      </Popover>
+    </>
+  )
+
   return (
     <AuditProvider>
     <div className="flex h-svh flex-col md:flex-row">
-      {/* left: queue, shrinks to a rail when a bridge is open */}
-      <section
-        aria-label="Bridges"
-        className={cn(
-          "order-2 flex min-h-0 flex-1 flex-col border-r bg-background transition-[width] duration-200 ease-[var(--ease-standard)] md:order-1 md:flex-none",
-          open ? "md:w-[200px]" : "md:w-[360px]"
-        )}
-      >
-        <header className={cn("flex items-center gap-1 border-b py-2.5", open ? "px-2.5" : "px-4")}>
+      {/* queue */}
+      <section aria-label="Bridges" className="order-2 flex min-h-0 flex-1 flex-col border-r bg-background md:order-1 md:w-[360px] md:flex-none">
+        <header className="flex items-center gap-1 border-b px-4 py-2.5">
           <Link href="/" aria-label="Hindsight home" className="flex min-w-0">
-            <Wordmark compact={open} />
+            <Wordmark />
           </Link>
-          <div className="ml-auto flex items-center">
-            <Button asChild variant="ghost" size="sm" aria-label="AI Audit" title="AI Audit">
-              <Link href="/audit">
-                <ReceiptTextIcon aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)} aria-label="Decisions" title="Decisions">
-              <HistoryIcon aria-hidden="true" />
-              {decisions.size ? decisions.size : null}
-            </Button>
-            {open ? null : <ThemeToggle />}
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="ghost" size="icon-sm" aria-label={`Signed in as ${CURRENT_USER.name}`} title={CURRENT_USER.name} className="rounded-full">
-                  <Avatar size="sm">
-                    <AvatarFallback>{initials(CURRENT_USER.name)}</AvatarFallback>
-                  </Avatar>
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent align="end" className="w-64">
-                <div className="flex items-center gap-3">
-                  <Avatar>
-                    <AvatarFallback>{initials(CURRENT_USER.name)}</AvatarFallback>
-                  </Avatar>
-                  <div className="flex min-w-0 flex-col">
-                    <span className="text-sm font-medium">{CURRENT_USER.name}</span>
-                    <span className="text-xs text-muted-foreground">{CURRENT_USER.role}</span>
-                    <span className="text-xs text-muted-foreground">{CURRENT_USER.office}</span>
-                  </div>
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground">Demo profile. Signs every decision.</p>
-              </PopoverContent>
-            </Popover>
-          </div>
+          <div className="ml-auto flex shrink-0 items-center">{headerButtons}</div>
         </header>
-
         {error ? (
           <Alert variant="destructive" className="m-4 w-auto">
             <AlertTitle>No data yet</AlertTitle>
@@ -243,7 +286,7 @@ export function FtScreen() {
             onSearch={setSearch}
             selected={selected}
             onSelect={select}
-            compact={open}
+            compact={false}
             askSlot={
               ask ? (
                 <div className="flex items-center gap-2 rounded-lg bg-foreground/[0.05] px-2.5 py-1.5 text-xs">
@@ -260,17 +303,21 @@ export function FtScreen() {
         )}
       </section>
 
-      {/* right: map, with the detail panel sliding out over its left edge */}
-      <div className="relative order-1 h-52 shrink-0 overflow-hidden md:order-2 md:h-auto md:flex-1">
+      {/* map: fills the right side; on a bridge page it shrinks into the card at the top right */}
+      <div
+        style={mapStyle}
+        className={cn(
+          "order-1 overflow-hidden md:order-2",
+          mapMode === "inline" && "relative h-52 shrink-0",
+          mapMode === "full" && "fixed z-10 transition-[top,left,width,height,border-radius] duration-300 ease-[var(--ease-standard)]",
+          mapMode === "card" && "fixed z-30 rounded-2xl border shadow-xl transition-[top,left,width,height,border-radius] duration-300 ease-[var(--ease-standard)]",
+          mapMode === "hidden" && "pointer-events-none fixed inset-0 z-0 opacity-0"
+        )}
+      >
         <Map center={HOME} zoom={7.6} theme={resolvedTheme === "dark" ? "dark" : "light"}>
           {all.map((v) =>
             v.bridge.lon != null && v.bridge.lat != null ? (
-              <MapMarker
-                key={v.bridge.structure_number}
-                longitude={v.bridge.lon}
-                latitude={v.bridge.lat}
-                onClick={() => select(v.bridge.structure_number)}
-              >
+              <MapMarker key={v.bridge.structure_number} longitude={v.bridge.lon} latitude={v.bridge.lat} onClick={() => select(v.bridge.structure_number)}>
                 <MarkerContent className={visible.has(v.bridge.structure_number) || open ? "" : "opacity-25"}>
                   <AttentionDot attention={v.attention ?? "NONE"} selected={v.bridge.structure_number === selected} />
                 </MarkerContent>
@@ -282,43 +329,41 @@ export function FtScreen() {
               </MapMarker>
             ) : null
           )}
-          <FlyTo view={view} />
-          <MapControls position="top-right" showZoom />
+          <MapFollow view={view} layoutKey={`${mapMode}-${mapStyle?.width ?? 0}`} />
+          {mapMode === "card" ? null : <MapControls position="top-right" showZoom />}
         </Map>
-
-        <div className="glass absolute right-14 top-3 z-10 hidden items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium lg:flex">
-          {LEGEND.map((l) => (
-            <span key={l.a} className="flex items-center gap-1.5">
-              <AttentionDot attention={l.a} />
-              {l.label}
-            </span>
-          ))}
-        </div>
-
-        {/* detail panel (desktop) */}
-        <aside
-          aria-label="Bridge details"
-          aria-hidden={!open}
-          className={cn(
-            "absolute inset-y-0 left-0 z-20 hidden w-[460px] flex-col border-r bg-background shadow-2xl transition-transform duration-200 ease-[var(--ease-standard)] md:flex",
-            open ? "translate-x-0" : "pointer-events-none -translate-x-full"
-          )}
-        >
-          {view ? <FtDetail key={view.bridge.structure_number} view={view} decisions={decisions} onOpenDraft={setDraft} onClose={() => select(null)} /> : null}
-        </aside>
-
-        <div className="absolute right-3 bottom-3 z-30 hidden md:block">
-          <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} towns={towns} filter={ask} onFilter={setAsk} />
-        </div>
+        {mapMode === "full" ? (
+          <div className="glass absolute top-3 right-14 z-10 hidden items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium lg:flex">
+            {LEGEND.map((l) => (
+              <span key={l.a} className="flex items-center gap-1.5">
+                <AttentionDot attention={l.a} />
+                {l.label}
+              </span>
+            ))}
+          </div>
+        ) : null}
       </div>
 
-      {/* detail (phones): full-screen overlay */}
+      {/* bridge page: full screen */}
       {open && view ? (
-        <div className="fixed inset-0 z-40 flex flex-col bg-background md:hidden">
-          <FtDetail key={`m-${view.bridge.structure_number}`} view={view} decisions={decisions} onOpenDraft={setDraft} onClose={() => select(null)} />
+        <div className="fixed inset-0 z-20 flex flex-col bg-background duration-200 animate-in fade-in">
+          <header className="flex shrink-0 items-center gap-2 border-b px-3 py-2 md:px-6">
+            <Button variant="ghost" size="sm" onClick={() => select(null)}>
+              <ArrowLeftIcon aria-hidden="true" /> All bridges
+            </Button>
+            <span className="mx-1 hidden h-5 w-px bg-border sm:block" />
+            <Link href="/" aria-label="Hindsight home" className="hidden sm:flex">
+              <Wordmark />
+            </Link>
+            <div className="ml-auto flex shrink-0 items-center">{headerButtons}</div>
+          </header>
+          <div id="ft-detail-scroll" className="min-h-0 flex-1 overflow-y-auto">
+            <FtDetail key={view.bridge.structure_number} view={view} decisions={decisions} onOpenDraft={setDraft} />
+          </div>
         </div>
       ) : null}
-      <div className="fixed right-3 bottom-3 z-50 md:hidden">
+
+      <div className="fixed right-4 bottom-4 z-50">
         <FtChat bridges={all} selected={view} onSelect={select} open={chatOpen} onOpenChange={setChatOpen} towns={towns} filter={ask} onFilter={setAsk} />
       </div>
 
@@ -335,7 +380,7 @@ export function FtScreen() {
         <SheetContent className="flex flex-col data-[side=right]:w-full data-[side=right]:sm:max-w-md">
           <SheetHeader>
             <SheetTitle>Decisions</SheetTitle>
-            <SheetDescription>Saved in this browser. Nothing is sent.</SheetDescription>
+            <SheetDescription>Who approved or rejected what, and when. Saved in this browser. Nothing is sent.</SheetDescription>
           </SheetHeader>
           <div className="min-h-0 flex-1 overflow-y-auto px-4">
             {entries.length === 0 ? (

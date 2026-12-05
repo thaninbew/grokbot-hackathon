@@ -17,6 +17,7 @@ The product is called **Hindsight**; the Python package keeps its original name,
   - `drafts.py`: next steps, drafts and the `Attention` level.
   - `plain.py`: general-audience layer in `BridgeView.extra.plain`: friendly name, stats, summary, problems with history, steps, plan and funding. Wording comes from `config/plain_language.json`. `history_for()` gives each problem its first-report date, waiting time, matching repairs (between the two inspections, or after the latest one) and a timeline. Repair records run from Dec 2021 to Nov 2026.
   - `photos.py`: satellite photo per bridge (Esri World Imagery export), saved to `web/public/photos/<BDEPT>_<BIN>.jpg` and committed.
+  - `names.py`: everyday names from OpenStreetMap. One Overpass request (mail.ru mirror first) collects the bridge ways within 60 m of each bridge into the committed file `data/external/osm/bridge_names.json`. `plain.known_as()` keeps only names of the road the bridge itself carries (matched on route ref or shared words). `display_name()` leads with a structure name (Tobin Bridge, Bowker Overpass) or adds "Mass Pike" to I-90.
   - `llm.py`: **the only way to call Claude**. See "Calling Claude" below.
   - `pipeline.py`: builds `data/processed/dataset.json` and copies it to `web/public/data/dataset.json`. It also copies the report PDFs to `web/public/reports/`.
 - `config/rules.json`: reviewable rules that map findings to a work type, pay items and crew capability. Edit this file, not the code, to change a mapping.
@@ -86,6 +87,7 @@ written_by = f"llm:{default_model()}" if out else "template"
 - [x] Contract, fixture, pipeline: parse, compare, flags, funding, prices, crews, drafts and next steps.
 - [x] Web `/bridges` screen, v1: queue, map, detail tabs, draft sheet with Approve + Undo, approvals log with CSV export.
 - [x] v2 (`feat/simpler-ui`): text panel on the left (queue → detail with Back), map on the right, plain-language summary, satellite photos, contract 0.2.0 (`URGENCY_SEVERITY_MISMATCH`).
+- [x] v4 (`feat/fullscreen-detail`): full-screen bridge page with a map card, "What needs fixing" first, named approvals, everyday bridge names (OSM), team wording rules (Not in STIP = funding unconfirmed; contract work = district contract or competitive bid).
 - [x] v3 (`feat/hindsight`): Hindsight name and logo, compact queue rail plus a slide-out detail panel, follow-through history per problem, document-style drafts, the Ask Hindsight chat, and the "How labels work" popover.
 - Known: `pnpm check:contrast` fails on `main` too (`--info-fg` token missing in `globals.css`); `tsc` flags `LayoutProps` until `next build` generates route types.
 - Later (see `PROMPT.md` section 13): prioritization model; "why was this overlooked" explanations; OCR of the scanned PDFs; the real town reports; statewide scale; storm overlay; LLM wording with a no-new-numbers guard.
@@ -93,22 +95,24 @@ written_by = f"llm:{default_model()}" if out else "template"
 ## Web screen map (`/bridges`)
 
 - Layout (desktop):
-  - The queue sits on the left: 360 px wide, shrinking to a 200 px rail when a bridge is open.
-  - The map fills the rest of the screen.
-  - The detail panel (460 px) slides out over the map's left edge (200 ms transition), and `FlyTo` pads the map by 460 px so the bridge stays visible.
-  - The legend sits top-right, and the chat button and panel bottom-right.
-- Layout (phones): the map is on top, the queue below; the detail panel opens full-screen.
-- `ft-screen.tsx`: data loading, layout, map, approvals log.
-- `ft-queue.tsx`: full mode (figures, search, filters, **How labels work** from `ft-brand.tsx`) and `compact` rail mode (thumbnail with status dot and name; the headline appears in a tooltip).
-- `ft-detail.tsx`, in reading order:
-  1. photo, name and facts;
-  2. a red alert when urgent;
-  3. a 2×2 stat grid: open problems, **no follow-through since**, longest wait, funding;
+  - The queue (360 px) sits on the left; the map is a fixed element filling the rest.
+  - Clicking a bridge opens a full-screen bridge page (fixed overlay, fade-in). The map animates into a card over `#ft-map-slot`, the placeholder at the top of the page's sticky right column. `ft-screen.tsx` measures the slot; `MapFollow` calls `map.resize()` during the 300 ms transition, then flies to the bridge.
+  - Below 1024 px the right column is hidden and so is the map card.
+  - The chat button sits fixed at the bottom right, solid dark so it stands out on white.
+- Layout (phones): the map is on top and the queue below; the bridge page is full-screen without a map.
+- `ft-screen.tsx`: data loading, search (word-based; `FILLER` words ignored; `NICKNAMES` plus `plain.search_terms`), map modes (`full` / `card` / `hidden` / `inline`), the bridge-page header (AI Audit link, Decisions log, signed-in avatar) and `decide()` for approve/reject.
+- `ft-queue.tsx`: figures, search, filters and **How labels work** (from `ft-brand.tsx`). Compact mode exists but is unused now.
+- `ft-detail.tsx` (full page, two columns), in reading order:
+  1. name, official NBI name, "Also known as", facts;
+  2. the urgent alert;
+  3. four stats, including **no follow-through since**;
   4. the summary;
-  5. **What to do next**;
-  6. **What needs fixing**: tag, waiting time, problem, why it matters, history line and timeline;
-  7. **The plan**;
-  8. the accordion **How Hindsight decided (for engineers)**: an explanation, before/repairs/after rows, the rating chart with the Poor line, data checks and all drafts.
+  5. **What needs fixing**, then **What to do next** (this order matches the demo script);
+  6. **The plan**;
+  7. the accordion **How Hindsight decided (for engineers)**.
+
+  The right column holds the map slot, the photo, quick facts (latest and previous inspection, owner, funding) and the report button.
+- Decisions carry a person. The signed-in reviewer is `CURRENT_USER` in `lib/reviewers.ts` (a stand-in for real sign-in); `sampleLog()` adds labelled sample decisions by other reviewers. Each log entry stores `reviewer`, `role`, `edited` and `reason`, which show in the toast ("Approved by …"), the draft buttons ("Critical log approved by …"), the draft's "Reviewed by" stamp, the Decisions sheet and the CSV. `latestDecisions()` gives the standing decision per draft.
 - `ft-draft-sheet.tsx` + `ft-doc.tsx`: drafts render as a document. `ft-doc.tsx` parses the markdown dialect written by `drafts.py` (`#`, `##`, `>`, `- [ ]`, `- `, `1. `, `| k | v |`, `*note*`, `____` blanks). Edit/Preview toggle, Copy, Approve.
 - `ft-chat.tsx`: streaming chat. Bridge numbers in answers become links that open that bridge.
 - Attention labels: `POSSIBLE_CRITICAL` → red "Urgent"; `WORSENED` → amber "Getting worse"; `NOT_DONE` → amber "Not fixed"; `NEW` → neutral "To schedule"; `NONE` → green "Minor only". Per-problem tags also include "Check the report" (Minor/Moderate but Immediate) and "Repair logged since" (a repair logged after the latest inspection).

@@ -13,8 +13,12 @@
   - `flags.py`: plain-language consistency flags, plus the NBI history lookup (`history_for_report`, which matches on NBI Item 90 as MMYY).
   - `integrations.py`: STIP funding match, bid-price ranges and the crew planner.
   - `drafts.py`: next steps, drafts and the `Attention` level.
+  - `plain.py`: general-audience layer in `BridgeView.extra.plain` (friendly name, summary, problems, steps, plan, funding). Wording comes from `config/plain_language.json`.
+  - `photos.py`: satellite photo per bridge (Esri World Imagery export), saved to `web/public/photos/<BDEPT>_<BIN>.jpg` and committed.
   - `pipeline.py`: builds `data/processed/dataset.json` and copies it to `web/public/data/dataset.json`. It also copies the report PDFs to `web/public/reports/`.
 - `config/rules.json`: reviewable rules that map findings to a work type, pay items and crew capability. Edit this file, not the code, to change a mapping.
+- `config/plain_language.json`: inspector wording → everyday words ("problem" + "why"), plus a plain name for each repair. The first match wins, so put specific phrases first.
+- `README.md`: the plain-language explanation of the workflow for judges and teammates. Keep it in sync when the comparison logic changes.
 - `web/`: the Next.js 16 + shadcn app, and the only UI. Read `web/AGENTS.md` and `web/DESIGN_RULES.md` before any UI work.
   - `/` is the landing page and `/design` is the design system (both from a teammate).
   - The Follow-Through screen is `/bridges` (`web/app/bridges/page.tsx` and `web/components/app/ft-*.tsx`).
@@ -25,7 +29,8 @@
 
 ```bash
 uv venv --python 3.9 && uv pip install pypdf openpyxl        # once
-.venv/bin/python -m followthrough fetch                       # sparse-clone organizer data (~35 MB)
+.venv/bin/python -m followthrough fetch                       # organizer data (~35 MB), STIP, photos
+.venv/bin/python -m followthrough photos                      # (re)fetch missing bridge photos only
 FT_TODAY=2026-12-05 .venv/bin/python -m followthrough build   # parse 90 reports -> dataset.json (+ web copy)
 .venv/bin/python -m followthrough check                       # print the headline numbers
 .venv/bin/python -m unittest discover tests -v                # contract + pipeline tests
@@ -58,14 +63,24 @@ cd web && pnpm install && pnpm dev                            # http://localhost
 ## Status / TODO (keep current)
 
 - [x] Contract, fixture, pipeline: parse, compare, flags, funding, prices, crews, drafts and next steps.
-- [x] Web `/bridges` screen: queue, map, detail tabs (Next / Findings / Plan / Drafts), draft sheet with Approve + Undo, approvals log with CSV export.
+- [x] Web `/bridges` screen, v1: queue, map, detail tabs, draft sheet with Approve + Undo, approvals log with CSV export.
+- [x] v2 (`feat/simpler-ui`): text panel on the left (queue → detail with Back), map on the right, plain-language summary, satellite photos, contract 0.2.0 (`URGENCY_SEVERITY_MISMATCH`).
 - Known: `pnpm check:contrast` fails on `main` too (`--info-fg` token missing in `globals.css`); `tsc` flags `LayoutProps` until `next build` generates route types.
 - Later (see `PROMPT.md` section 13): prioritization model; "why was this overlooked" explanations; OCR of the scanned PDFs; the real town reports; statewide scale; storm overlay; LLM wording with a no-new-numbers guard.
 
 ## Web screen map (`/bridges`)
 
-- `ft-screen.tsx`: loads `/data/dataset.json`, renders the map, the top bar (headline numbers + Log), the queue and the detail panel. Selection flies the map to the bridge.
-- `ft-queue.tsx`: list in pipeline order (`sort_key`), filters All / Critical / Repeated / Other.
-- `ft-detail.tsx`: Next (numbered steps with draft buttons), Findings (NBI rating chart + comparisons), Plan (STIP, prices, crews), Drafts.
-- `ft-draft-sheet.tsx`: editable draft text, Copy, Approve. `lib/ft.ts` has labels, source links (PDFs open at `/reports/<file>#page=n`) and the localStorage approvals log.
-- Status mapping: `POSSIBLE_CRITICAL` → red "Critical?", `WORSENED`/`NOT_DONE` → amber, `NEW` → neutral, `NONE` → green "Clear".
+- Layout: a left text panel (440–480 px, solid background) and the map filling the right side. On phones the map sits on top (h-56) and the panel below. The only glass panel is the map legend.
+- `ft-screen.tsx`: loads `/data/dataset.json`. The left panel shows `FtQueue` until a bridge is picked, then `FtDetail` (its "All bridges" button returns). Picking flies the map to the bridge, and marker tooltips show the name plus the headline.
+- `ft-queue.tsx`: title, three figures (urgent / unfixed / poor and unfunded), search, filters All / Urgent / Not fixed / Other, and rows with a photo thumbnail, friendly name, town, headline and badge.
+- `ft-detail.tsx`, in reading order:
+  1. photo, name, facts;
+  2. a red "Needs attention today" alert when urgent;
+  3. the summary sentences;
+  4. **What to do next** (numbered steps with draft buttons);
+  5. **What needs fixing** (plain problems; minor items in an accordion);
+  6. **The plan** (repair, who, earliest start, cost; total; funding);
+  7. an accordion **Details for engineers** (rating chart, raw comparisons, all drafts).
+- `ft-draft-sheet.tsx`: editable draft text, Copy, Approve. `lib/ft.ts` has labels, friendly source names, the `Plain` types and the localStorage approvals log.
+- Attention labels: `POSSIBLE_CRITICAL` → red "Urgent"; `WORSENED` → amber "Getting worse"; `NOT_DONE` → amber "Not fixed"; `NEW` → neutral "To schedule"; `NONE` → green "Minor only".
+- Copy rule for this screen (overrides the "no helper paragraphs" design rule at the user's request): plain sentences for a general audience; jargon only inside "Details for engineers".

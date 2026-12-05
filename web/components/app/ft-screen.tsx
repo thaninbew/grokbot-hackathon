@@ -17,7 +17,7 @@ import { Map, MapControls, MapMarker, MarkerContent, MarkerTooltip, useMap } fro
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { BridgeView, Dataset, Draft } from "@/lib/contract"
-import { loadDataset, logToCsv, useApprovals, type LogEntry } from "@/lib/ft"
+import { draftSources, findingIndex, loadDataset, logToCsv, useApprovals, type LogEntry } from "@/lib/ft"
 
 function FlyTo({ lon, lat }: { lon?: number | null; lat?: number | null }) {
   const { map } = useMap()
@@ -80,6 +80,7 @@ export function FtScreen() {
       title: d.title,
       action: "APPROVED_NOT_SENT",
       body,
+      written_by: d.created_by ?? "template",
     }
     const next = [...log, entry]
     save(next)
@@ -189,6 +190,7 @@ export function FtScreen() {
       <FtDraftSheet
         draft={draft}
         approved={draft ? approved.has(draft.draft_id) : false}
+        sources={draft && view ? draftSources(draft, findingIndex(view)) : []}
         onClose={() => setDraft(null)}
         onApprove={approve}
       />

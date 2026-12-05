@@ -1,7 +1,6 @@
 "use client"
 
 import { ArrowLeftIcon, DownloadIcon, HistoryIcon, ReceiptTextIcon } from "lucide-react"
-import { useTheme } from "next-themes"
 import Link from "next/link"
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { toast } from "sonner"
@@ -121,7 +120,6 @@ const LEGEND = [
 ] as const
 
 export function FtScreen() {
-  const { resolvedTheme } = useTheme()
   const vp = useViewport()
   const [data, setData] = useState<Dataset | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -369,7 +367,7 @@ export function FtScreen() {
           EASE
         )}
       >
-        <Map center={HOME} zoom={7.6} maxPitch={75} theme={resolvedTheme === "dark" ? "dark" : "light"}>
+        <Map center={HOME} zoom={7.6} maxPitch={75} theme="light">
           {mapView === "3d" ? (
             <CityLayers
               bridges={all}

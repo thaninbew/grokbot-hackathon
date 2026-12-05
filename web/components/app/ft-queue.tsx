@@ -73,10 +73,14 @@ export function FtQueue({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {compact ? (
-        <div className="flex items-center justify-between px-3 pt-3 pb-2">
-          <span className="text-xs font-semibold text-muted-foreground uppercase">Bridges</span>
-          <span className="font-mono text-xs text-muted-foreground">{bridges.length}</span>
-        </div>
+        <>
+          <div className="flex items-center justify-between px-3 pt-3 pb-2">
+            <span className="text-xs font-semibold text-muted-foreground uppercase">Bridges</span>
+            <span className="font-mono text-xs text-muted-foreground">{bridges.length}</span>
+          </div>
+          {/* keep a chat filter visible (and clearable) while the rail is compact */}
+          {askSlot ? <div className="px-1.5 pb-2">{askSlot}</div> : null}
+        </>
       ) : (
         <div className="flex flex-col gap-3 px-4 pt-4 pb-2">
           <div className="flex items-end justify-between gap-2">

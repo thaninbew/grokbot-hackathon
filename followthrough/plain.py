@@ -99,7 +99,7 @@ def history_for(c, f: Finding, wt: Optional[str], rules: dict, work_orders, prio
     else:
         line = f"First reported {month_year(first)}."
         if not fixing:
-            line += " Needs a contractor; no repair of this kind on record."
+            line += " Needs contract work; no repair of this kind on record."
         elif last_fix:
             line += f" Last repair of this kind: {month_year(last_fix.date_opened)}, before this inspection."
         else:
@@ -138,7 +138,7 @@ def who_plain(crew: Optional[str], contractor: bool) -> str:
         return "No crew found"
     district = crew.split("-")[0].replace("D", "District ")
     if contractor:
-        return f"Hired contractor ({district})"
+        return f"{district} contract or competitive bid"
     return f"{district} bridge crew {crew.split('BRG')[-1]}" if "BRG" in crew else crew
 
 
@@ -207,19 +207,19 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
     if fm and fm.match_type == FundingMatchType.NAMED:
         p = fm.projects[0]
         years = sorted(set(p.extra.get("years", [p.year])))
-        funding = {"status": "in_plan", "label": "Funded", "project_id": p.project_id,
+        funding = {"status": "in_plan", "label": "In STIP", "project_id": p.project_id,
                    "text": f"The state's 5-year plan already includes a project for this bridge "
                            f"({years[0]}{'-' + str(years[-1]) if len(years) > 1 else ''}, "
                            f"{money_range(p.total_programmed_funds, p.total_programmed_funds)}).",
                    "detail": p.description}
     elif fm and fm.match_type == FundingMatchType.POSSIBLY_RELATED:
         p = fm.projects[0]
-        funding = {"status": "maybe", "label": "Maybe funded", "project_id": p.project_id,
+        funding = {"status": "maybe", "label": "Maybe in STIP", "project_id": p.project_id,
                    "text": "A planned project on the same road and town might cover this bridge. Someone needs to check.",
                    "detail": p.description}
     else:
-        funding = {"status": "not_in_plan", "label": "Not funded", "project_id": None,
-                   "text": "This bridge is not in the state's 5-year funding plan for repairs.", "detail": None}
+        funding = {"status": "not_in_plan", "label": "Not in STIP", "project_id": None,
+                   "text": "No project in the state's 5-year plan (the STIP) names this bridge, so funding for these repairs is unconfirmed.", "detail": None}
 
     # ---- summary --------------------------------------------------------------------------------
     n_open = len(problems)
@@ -264,12 +264,12 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
         cm, pe = crew.get(fid), price.get(fid)
         notes = []
         if cm and cm.contractor_needed:
-            notes.append("State crews can't do this; needs a contractor")
+            notes.append("State crews can't do this; needs contract work")
         if cm and cm.crew:
             c_obj = next((b for b in cm.blockers if "booked through" in b), None)
             if c_obj:
                 until = c_obj.split('booked through ')[1].rstrip('.')
-                notes.append(f"Booked until {MONTHS[int(until[5:7]) - 1][:3]} {int(until[8:10])}, {until[:4]}")
+                notes.append(f"{'District contract' if cm.contractor_needed else 'Crew'} booked until {MONTHS[int(until[5:7]) - 1][:3]} {int(until[8:10])}, {until[:4]}")
             if any("Winter rule" in b for b in cm.blockers):
                 notes.append("Winter rule: waits for April")
         if pe and pe.total_low is not None:
@@ -306,8 +306,8 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
         first = next(p for p in problems if p["finding_id"] == row["finding_ids"][0])
         if first["minor"]:
             continue
-        hire = row["who"].startswith("Hired")
-        verb = "Hire a contractor to" if hire else f"Ask {row['who']} to"
+        hire = "contract" in row["who"]
+        verb = "Arrange contract work to" if hire else f"Ask {row['who']} to"
         fix = row["fix"][0].lower() + row["fix"][1:]
         why = {"Getting worse": f"It got worse since {prior_year}.",
                "Repaired, but back": "It was repaired, but the problem came back.",
@@ -320,7 +320,7 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
     needs_money = funding["status"] != "in_plan" and (any("contract" in (r["work_type"] or "") for r in plan) or
                                                        (v.bridge.condition and v.bridge.condition.value == "P"))
     if needs_money:
-        steps.append({"when": "This month", "text": "Find money for the bigger repairs." if funding["status"] == "not_in_plan"
+        steps.append({"when": "This month", "text": "Confirm funding for the bigger repairs." if funding["status"] == "not_in_plan"
                       else "Check whether the nearby planned project covers this bridge.",
                       "why": funding["text"], "draft_ids": []})
     elif funding["status"] == "in_plan" and plan:
@@ -342,8 +342,8 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
          "tone": "warning" if no_follow else None},
         {"icon": "clock", "value": oldest["waiting"] if oldest else "None", "label": "longest wait for a repair", "tone": None},
         {"icon": "banknote", "value": funding["label"], "label": "in the state's 5-year plan" if funding["status"] == "in_plan"
-         else "no project in the state's 5-year plan" if funding["status"] == "not_in_plan" else "check the nearby project",
-         "tone": "success" if funding["status"] == "in_plan" else "critical" if funding["status"] == "not_in_plan" else "warning"},
+         else "funding unconfirmed: no STIP project names it" if funding["status"] == "not_in_plan" else "check the nearby project",
+         "tone": "success" if funding["status"] == "in_plan" else "warning"},
     ]
     return {"stats": stats, "no_follow_through_since": no_follow, "unfixed_count": len(unfixed),
             "name": display_name(friendly, aka), "official_name": friendly, "known_as": aka,

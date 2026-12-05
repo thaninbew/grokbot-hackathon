@@ -58,5 +58,14 @@ cd web && pnpm install && pnpm dev                            # http://localhost
 ## Status / TODO (keep current)
 
 - [x] Contract, fixture, pipeline: parse, compare, flags, funding, prices, crews, drafts and next steps.
-- [ ] Web `/bridges` screen: queue, map, detail, drafts, approvals log.
+- [x] Web `/bridges` screen: queue, map, detail tabs (Next / Findings / Plan / Drafts), draft sheet with Approve + Undo, approvals log with CSV export.
+- Known: `pnpm check:contrast` fails on `main` too (`--info-fg` token missing in `globals.css`); `tsc` flags `LayoutProps` until `next build` generates route types.
 - Later (see `PROMPT.md` section 13): prioritization model; "why was this overlooked" explanations; OCR of the scanned PDFs; the real town reports; statewide scale; storm overlay; LLM wording with a no-new-numbers guard.
+
+## Web screen map (`/bridges`)
+
+- `ft-screen.tsx`: loads `/data/dataset.json`, renders the map, the top bar (headline numbers + Log), the queue and the detail panel. Selection flies the map to the bridge.
+- `ft-queue.tsx`: list in pipeline order (`sort_key`), filters All / Critical / Repeated / Other.
+- `ft-detail.tsx`: Next (numbered steps with draft buttons), Findings (NBI rating chart + comparisons), Plan (STIP, prices, crews), Drafts.
+- `ft-draft-sheet.tsx`: editable draft text, Copy, Approve. `lib/ft.ts` has labels, source links (PDFs open at `/reports/<file>#page=n`) and the localStorage approvals log.
+- Status mapping: `POSSIBLE_CRITICAL` → red "Critical?", `WORSENED`/`NOT_DONE` → amber, `NEW` → neutral, `NONE` → green "Clear".

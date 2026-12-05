@@ -134,6 +134,8 @@ export type LogEntry = {
   action: "APPROVED_NOT_SENT" | "UNDONE"
   body: string
   written_by?: string
+  approved_by?: string
+  approver_role?: string
 }
 
 const KEY = "ft-approvals-v1" // key kept so earlier approvals survive the rename
@@ -153,17 +155,25 @@ export function useApprovals() {
     localStorage.setItem(KEY, JSON.stringify(next))
   }, [])
   const approved = new Set<string>()
+  const approvals: Record<string, LogEntry> = {}
   for (const e of log) {
-    if (e.action === "APPROVED_NOT_SENT") approved.add(e.draft_id)
-    else approved.delete(e.draft_id)
+    if (e.action === "APPROVED_NOT_SENT") {
+      approved.add(e.draft_id)
+      approvals[e.draft_id] = e
+    } else {
+      approved.delete(e.draft_id)
+      delete approvals[e.draft_id]
+    }
   }
-  return { log, save, approved }
+  return { log, save, approved, approvals }
 }
 
 export function logToCsv(log: LogEntry[]): string {
   const esc = (s: string) => `"${s.replaceAll('"', '""')}"`
-  const rows = log.map((e) => [e.at, e.draft_id, e.bdept, e.title, e.action, e.written_by ?? "", e.body].map(esc).join(","))
-  return ["at,draft_id,bridge,title,action,written_by,body", ...rows].join("\n")
+  const rows = log.map((e) =>
+    [e.at, e.draft_id, e.bdept, e.title, e.action, e.approved_by ?? "", e.approver_role ?? "", e.written_by ?? "", e.body].map(esc).join(",")
+  )
+  return ["at,draft_id,bridge,title,action,approved_by,approver_role,written_by,body", ...rows].join("\n")
 }
 
 // ---------------- plain-language layer (BridgeView.extra.plain, built by followthrough/plain.py) ----------------
@@ -213,6 +223,9 @@ export type PlainPlanRow = {
 export type PlainStat = { icon: "alert" | "history" | "clock" | "banknote"; value: string; label: string; tone: Tone | null }
 
 export type Plain = {
+  official_name: string
+  known_as: string[]
+  search_terms: string[]
   stats: PlainStat[]
   no_follow_through_since: string | null
   unfixed_count: number
@@ -251,3 +264,32 @@ export function monthYear(iso: string | null | undefined): string {
 
 /** Bridge numbers like B-16-061 inside free text (chat answers) → structure numbers. */
 export const BDEPT_RE = /\b([A-Z]-\d{2}-\d{3})\b/g
+
+// ---------------- who is approving (browser only; a stand-in for real sign-in) ----------------
+
+export type Approver = { name: string; role: string }
+const APPROVER_KEY = "hindsight-approver-v1"
+
+export function useApprover() {
+  const [approver, setApprover] = useState<Approver | null>(null)
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(APPROVER_KEY)
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from localStorage after mount
+      if (raw) setApprover(JSON.parse(raw))
+    } catch {
+      /* ignore */
+    }
+  }, [])
+  const save = useCallback((a: Approver | null) => {
+    setApprover(a)
+    if (a) localStorage.setItem(APPROVER_KEY, JSON.stringify(a))
+    else localStorage.removeItem(APPROVER_KEY)
+  }, [])
+  return { approver, saveApprover: save }
+}
+
+export function whenText(iso: string): string {
+  const d = new Date(iso)
+  return d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })
+}

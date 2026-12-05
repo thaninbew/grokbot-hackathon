@@ -82,7 +82,7 @@ export function FtQueue({
           <div className="grid grid-cols-3 gap-2 rounded-xl bg-foreground/[0.04] p-3">
             <Figure n={urgent} label="need a call today" className="text-critical-fg" />
             <Figure n={unfixed} label="have old problems unfixed" className="text-warning-fg" />
-            <Figure n={`${summary.poor_bridges_unfunded}/${summary.poor_bridges_total}`} label="poor bridges, no funding" />
+            <Figure n={`${summary.poor_bridges_unfunded}/${summary.poor_bridges_total}`} label="poor bridges not in the STIP" />
           </div>
           <InputGroup>
             <InputGroupAddon>

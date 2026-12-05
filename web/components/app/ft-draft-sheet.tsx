@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckIcon, CopyIcon, EyeIcon, FileCogIcon, PencilIcon, SparklesIcon } from "lucide-react"
+import { BadgeCheckIcon, CheckIcon, CopyIcon, EyeIcon, FileCogIcon, PencilIcon, SparklesIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -12,17 +12,21 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
 import type { Draft, SourceRef } from "@/lib/contract"
-import { DRAFT_KIND, writtenBy } from "@/lib/ft"
+import { DRAFT_KIND, whenText, writtenBy, type Approver, type LogEntry } from "@/lib/ft"
 
 export function FtDraftSheet({
   draft,
   approved,
+  approval,
+  approver,
   sources,
   onClose,
   onApprove,
 }: {
   draft: Draft | null
   approved: boolean
+  approval?: LogEntry
+  approver: Approver | null
   sources: SourceRef[]
   onClose: () => void
   onApprove: (d: Draft, body: string) => void
@@ -30,20 +34,41 @@ export function FtDraftSheet({
   return (
     <Sheet open={!!draft} onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="flex flex-col gap-0 bg-muted p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-2xl">
-        {draft ? <DraftBody key={draft.draft_id} draft={draft} approved={approved} sources={sources} onApprove={onApprove} /> : null}
+        {draft ? <DraftBody key={draft.draft_id} draft={draft} approved={approved} approval={approval} approver={approver} sources={sources} onApprove={onApprove} /> : null}
       </SheetContent>
     </Sheet>
   )
 }
 
-function DraftBody({ draft, approved, sources, onApprove }: { draft: Draft; approved: boolean; sources: SourceRef[]; onApprove: (d: Draft, body: string) => void }) {
+function DraftBody({
+  draft,
+  approved,
+  approval,
+  approver,
+  sources,
+  onApprove,
+}: {
+  draft: Draft
+  approved: boolean
+  approval?: LogEntry
+  approver: Approver | null
+  sources: SourceRef[]
+  onApprove: (d: Draft, body: string) => void
+}) {
   const [body, setBody] = useState(draft.body_markdown ?? "")
   const [editing, setEditing] = useState(false)
   return (
     <>
       <div className="flex items-center gap-2 border-b bg-background px-5 py-3 pr-12">
         <SheetTitle className="text-sm font-semibold">{DRAFT_KIND[draft.kind]}</SheetTitle>
-        {approved ? <Badge variant="success">Approved, not sent</Badge> : <Badge variant="secondary">Draft for review</Badge>}
+        {approved ? (
+          <Badge variant="success">
+            <BadgeCheckIcon data-icon="inline-start" aria-hidden="true" />
+            Approved{approval?.approved_by ? ` by ${approval.approved_by}` : ""}
+          </Badge>
+        ) : (
+          <Badge variant="secondary">Draft for review</Badge>
+        )}
         <SheetDescription className="sr-only">{draft.title}</SheetDescription>
         <Button variant="ghost" size="sm" className="ml-auto" onClick={() => setEditing((e) => !e)}>
           {editing ? <EyeIcon aria-hidden="true" /> : <PencilIcon aria-hidden="true" />}
@@ -68,13 +93,19 @@ function DraftBody({ draft, approved, sources, onApprove }: { draft: Draft; appr
               <span className="font-mono text-[0.6875rem] text-muted-foreground">{draft.draft_id}</span>
             </div>
             <DocView markdown={body} />
-            <Stamp draft={draft} sources={sources} />
+            <Stamp draft={draft} sources={sources} approval={approved ? approval : undefined} />
           </article>
         )}
       </div>
 
       <div className="flex items-center justify-end gap-2 border-t bg-background px-5 py-3">
-        <span className="mr-auto text-xs text-muted-foreground">Nothing is sent. Approving records your sign-off.</span>
+        <span className="mr-auto text-xs text-muted-foreground">
+          {approved && approval?.approved_by
+            ? `Signed off by ${approval.approved_by} · ${whenText(approval.at)} · not sent`
+            : approver
+              ? `You are signing as ${approver.name}. Nothing is sent.`
+              : "Nothing is sent. Approving records your name and role."}
+        </span>
         <Button
           variant="outline"
           onClick={() => {
@@ -85,14 +116,14 @@ function DraftBody({ draft, approved, sources, onApprove }: { draft: Draft; appr
           <CopyIcon aria-hidden="true" /> Copy
         </Button>
         <Button disabled={approved} onClick={() => onApprove(draft, body)}>
-          <CheckIcon aria-hidden="true" /> {approved ? "Approved" : "Approve"}
+          <CheckIcon aria-hidden="true" /> {approved ? "Approved" : approver ? `Approve as ${approver.name.split(" ")[0]}` : "Approve"}
         </Button>
       </div>
     </>
   )
 }
 
-function Stamp({ draft, sources }: { draft: Draft; sources: SourceRef[] }) {
+function Stamp({ draft, sources, approval }: { draft: Draft; sources: SourceRef[]; approval?: LogEntry }) {
   const writer = writtenBy(draft.created_by)
   const WriterIcon = writer.model ? SparklesIcon : FileCogIcon
   const date = draft.created_at?.slice(0, 10)
@@ -105,6 +136,22 @@ function Stamp({ draft, sources }: { draft: Draft; sources: SourceRef[] }) {
           {writer.label}
         </span>
         {date ? <span className="font-mono text-muted-foreground">{date}</span> : null}
+      </dd>
+      <dt className="text-muted-foreground">Reviewed by</dt>
+      <dd>
+        {approval?.approved_by ? (
+          <span className="inline-flex flex-wrap items-center gap-x-2">
+            <span className="inline-flex items-center gap-1 font-medium">
+              <BadgeCheckIcon className="size-3.5 text-success-fg" aria-hidden="true" />
+              {approval.approved_by}
+            </span>
+            <span className="text-muted-foreground">{approval.approver_role}</span>
+            <span className="font-mono text-muted-foreground">{whenText(approval.at)}</span>
+            <span className="text-muted-foreground">Approved, not sent</span>
+          </span>
+        ) : (
+          <span className="text-muted-foreground">Not yet reviewed</span>
+        )}
       </dd>
       <dt className="text-muted-foreground">Sources</dt>
       <dd className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">

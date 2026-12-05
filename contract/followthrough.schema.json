@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "followthrough.schema.json",
-  "title": "Follow-Through data contract v0.1.0",
+  "title": "Follow-Through data contract v0.2.0",
   "$ref": "#/$defs/Dataset",
   "$defs": {
     "SourceLabel": {
@@ -121,6 +121,15 @@
         "APPROVE",
         "EDIT",
         "REJECT"
+      ]
+    },
+    "LlmDecision": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "APPROVED",
+        "EDITED",
+        "REJECTED"
       ]
     },
     "SourceRef": {
@@ -1602,7 +1611,7 @@
     },
     "Flag": {
       "type": "object",
-      "description": "Flag(code: 'FlagCode', plain_text: 'str', finding_id: 'Optional[str]' = None, evidence: 'List[SourceRef]' = <factory>, extra: 'Dict[str, Any]' = <factory>)",
+      "description": "Flag(code: 'FlagCode', plain_text: 'str', finding_id: 'Optional[str]' = None, evidence: 'List[SourceRef]' = <factory>, explanation: 'Optional[str]' = None, audit_record_id: 'Optional[str]' = None, extra: 'Dict[str, Any]' = <factory>)",
       "properties": {
         "code": {
           "$ref": "#/$defs/FlagCode"
@@ -1625,6 +1634,26 @@
           "items": {
             "$ref": "#/$defs/SourceRef"
           }
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "audit_record_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "extra": {
           "type": "object",
@@ -1670,6 +1699,16 @@
         },
         "written_by": {
           "type": "string"
+        },
+        "audit_record_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "extra": {
           "type": "object",
@@ -1719,6 +1758,16 @@
           "type": "string"
         },
         "created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "audit_record_id": {
           "anyOf": [
             {
               "type": "string"
@@ -1791,6 +1840,316 @@
         "draft_id",
         "structure_number",
         "action"
+      ],
+      "additionalProperties": true
+    },
+    "LlmUsage": {
+      "type": "object",
+      "description": "Token counts as the provider reported them. None when it did not report one.",
+      "properties": {
+        "input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "thinking_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cache_read_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "LlmHumanDecision": {
+      "type": "object",
+      "description": "The person's decision on what the call produced. Mirrors the approvals log.",
+      "properties": {
+        "decision": {
+          "$ref": "#/$defs/LlmDecision"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "LlmAuditRecord": {
+      "type": "object",
+      "description": "One LLM call, provider-neutral (Claude API, grok CLI, ...). Written by followthrough/audit.py.",
+      "properties": {
+        "record_id": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "effort": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "structure_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bdepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "finding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "draft_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "system_prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "user_prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt_chars": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt_truncated": {
+          "type": "boolean"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "output_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_json": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {}
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "usage": {
+          "$ref": "#/$defs/LlmUsage"
+        },
+        "cost_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latency_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cache_hit": {
+          "type": "boolean"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "$ref": "#/$defs/LlmHumanDecision"
+        },
+        "is_sample": {
+          "type": "boolean"
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "record_id",
+        "created_at",
+        "provider",
+        "model",
+        "purpose"
+      ],
+      "additionalProperties": true
+    },
+    "LlmAuditLog": {
+      "type": "object",
+      "description": "Top-level file: data/processed/audit.json, served as web/public/data/audit.json.",
+      "properties": {
+        "generated_at": {
+          "type": "string"
+        },
+        "contract_version": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LlmAuditRecord"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "generated_at"
       ],
       "additionalProperties": true
     },

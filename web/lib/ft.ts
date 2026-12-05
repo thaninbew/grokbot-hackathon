@@ -288,3 +288,16 @@ export function whenText(iso: string): string {
   const d = new Date(iso)
   return d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })
 }
+
+// ---------------- Hindsight card (BridgeView.extra.hindsight, built by followthrough/hindsight.py) ----------------
+
+export type HindsightCard = {
+  timeline: TimelineEvent[]
+  act_today: boolean
+  headline: string | null
+  urgent: { inspector_words: string | null; source: SourceRef | null } | null
+}
+
+export function hindsightOf(v: BridgeView): HindsightCard | null {
+  return (v.extra?.hindsight as HindsightCard | undefined) ?? null
+}

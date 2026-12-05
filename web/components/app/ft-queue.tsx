@@ -4,7 +4,7 @@ import type * as React from "react"
 
 import { SearchIcon } from "lucide-react"
 
-import { AttentionBadge, AttentionDot } from "@/components/app/ft-bits"
+import { AttentionDot, TierChip } from "@/components/app/ft-bits"
 import { LabelsHelp } from "@/components/app/ft-brand"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
@@ -190,7 +190,7 @@ export function FtQueue({
                       </span>
                     </span>
                     <span className="flex shrink-0 flex-col items-end gap-1">
-                      <AttentionBadge attention={v.attention ?? "NONE"} className="shrink-0" />
+                      <TierChip priority={v.extra?.priority as { tier?: string; reason?: string } | undefined} />
                     </span>
                   </Button>
                 </li>

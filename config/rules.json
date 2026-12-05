@@ -1,0 +1,38 @@
+{
+  "_note": "Reviewable rules. Each rule maps report findings to a WORK_TYPE, then to pay items and crew capability. Edit freely; the pipeline reads this file. First matching rule wins, so specific rules go first.",
+  "work_type_rules": [
+    {"id": "posting", "match_any": ["posting required", "posting sign"], "work_type": "Install / replace signs (clearance, posting, object markers)", "note": "Load posting must happen within 30 days of the rating (23 CFR 650.313(l)(2))."},
+    {"id": "graffiti", "match_any": ["graffiti"], "work_type": "Remove graffiti"},
+    {"id": "scour", "match_any": ["undermin", "scour", "bank erosion", "riprap displaced"], "work_type": "Scour countermeasures (contract)"},
+    {"id": "culvert", "components": ["CULVERT"], "match_any": ["section loss", "perforat", "rusted through", "voids"], "work_type": "Culvert repair (contract)"},
+    {"id": "steel", "match_any": ["section loss", "perforat", "load path", "rusted-through bolts", "rusted through bolts"], "work_type": "Structural steel repair (contract)"},
+    {"id": "bearing_replace", "match_any": ["frozen and tipped", "replace 4 elastomeric", "replace bearing", "jack superstructure"], "work_type": "Bearing replacement (contract)"},
+    {"id": "paint", "match_any": ["paint", "corrosion"], "work_type": "Spot-paint corroded steel"},
+    {"id": "railing", "match_any": ["railing", "guardrail"], "work_type": "Repair guardrail / bridge railing after collision"},
+    {"id": "joint", "components": ["DECK"], "match_any": ["joint seal", "joint"], "work_type": "Reseal deck joint"},
+    {"id": "deck_major", "components": ["DECK"], "match_any": ["full-depth", "partial-depth"], "work_type": "Deck repair (contract)"},
+    {"id": "deck_patch", "components": ["DECK"], "match_any": ["pothole", "delaminated", "spalls with exposed rebar"], "work_type": "Patch potholes on bridge deck"},
+    {"id": "deck_cracks", "components": ["DECK"], "match_any": ["crack"], "work_type": "Seal deck cracks"},
+    {"id": "debris", "match_any": ["debris accumulation", "debris at"], "work_type": "Remove debris at piers / upstream face"},
+    {"id": "concrete", "components": ["SUB", "SUPER"], "match_any": ["spall", "crack", "rotation", "exposed rebar", "efflorescence"], "work_type": "Concrete repair (contract)"}
+  ],
+  "work_types": {
+    "Structural steel repair (contract)": {"pay_items": ["107.97", "960.904"], "capability": "contract", "done_by_work_orders": [], "related_work_orders": ["Emergency shoring / temporary repair"]},
+    "Bearing replacement (contract)": {"pay_items": ["106.88"], "price_note": "Only jacking and shoring is priced in the dataset; the bearings themselves are not.", "capability": "contract", "done_by_work_orders": [], "related_work_orders": ["Clean and lubricate bearings"]},
+    "Scour countermeasures (contract)": {"pay_items": ["983.12", "983."], "capability": "contract", "done_by_work_orders": [], "related_work_orders": ["Remove debris at piers / upstream face", "Emergency shoring / temporary repair"]},
+    "Culvert repair (contract)": {"pay_items": [], "capability": "contract", "done_by_work_orders": [], "related_work_orders": ["Emergency shoring / temporary repair"]},
+    "Concrete repair (contract)": {"pay_items": ["909.5"], "capability": "contract", "done_by_work_orders": [], "related_work_orders": [], "contractor_note": "Contractor winter rule: concrete placement only with cold-weather protection."},
+    "Deck repair (contract)": {"pay_items": ["127.4"], "capability": "contract", "done_by_work_orders": [], "related_work_orders": ["Patch potholes on bridge deck"], "contractor_note": "Contractor winter rule: concrete placement only with cold-weather protection."},
+    "Spot-paint corroded steel": {"pay_items": [], "price_note": "The only painting item in the dataset (961.201) is a lump sum for a whole bridge, so it is not used.", "capability": "history", "done_by_work_orders": ["Spot-paint corroded steel"]},
+    "Repair guardrail / bridge railing after collision": {"pay_items": ["620.13"], "price_note": "Closest unit-priced item is roadside guardrail TL-3; bridge railing repair may cost differently.", "capability": "railing", "done_by_work_orders": ["Repair guardrail / bridge railing after collision"]},
+    "Reseal deck joint": {"pay_items": ["482.31"], "capability": "joints", "winter_restricted": true, "done_by_work_orders": ["Reseal deck joint"], "related_work_orders": ["Sweep deck and remove debris at joints"]},
+    "Patch potholes on bridge deck": {"pay_items": ["451."], "capability": "deck patching", "winter_restricted": true, "done_by_work_orders": ["Patch potholes on bridge deck"]},
+    "Seal deck cracks": {"pay_items": [], "capability": "deck patching", "winter_restricted": true, "done_by_work_orders": ["Seal deck cracks"]},
+    "Remove debris at piers / upstream face": {"pay_items": [], "capability": "history", "done_by_work_orders": ["Remove debris at piers / upstream face"]},
+    "Install / replace signs (clearance, posting, object markers)": {"pay_items": ["847.1"], "capability": "signs", "done_by_work_orders": ["Install / replace signs (clearance, posting, object markers)"]},
+    "Remove graffiti": {"pay_items": [], "capability": "history", "done_by_work_orders": ["Remove graffiti"]}
+  },
+  "unit_conversions": {"LF->FT": 1.0, "FT->FT": 1.0, "SF->SY": 0.1111111111, "SY->SY": 1.0, "EA->EA": 1.0, "TON->TON": 1.0, "CY->CY": 1.0},
+  "match_threshold": 0.85,
+  "quantity_worse_pct": 10
+}

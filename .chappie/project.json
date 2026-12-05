@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "previewProfiles": {
+    "web": {
+      "workingDirectory": "web",
+      "setupCommand": ["pnpm", "install", "--frozen-lockfile"],
+      "startCommand": ["sh", "-c", "pnpm build && exec pnpm start -H 127.0.0.1 -p \"$1\"", "sh", "{port}"],
+      "healthCheck": {"path": "/design", "expectedStatus": 200, "timeoutSeconds": 240},
+      "openPath": "/design",
+      "exposure": {
+        "provider": "tailscale",
+        "pathNamespace": "previews",
+        "basePathEnvironment": "PUBLIC_BASE_PATH",
+        "identityPolicy": {"trustedUsers": ["thaninbew@github"]}
+      }
+    }
+  }
+}

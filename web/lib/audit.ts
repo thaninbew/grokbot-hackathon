@@ -1,5 +1,7 @@
 // LLM audit trail helpers over the generated contract (lib/contract.ts).
 import type { LlmAuditLog, LlmAuditRecord, LlmDecision } from "@/lib/contract"
+import type { LogEntry } from "@/lib/ft"
+import { reviewerLabel } from "@/lib/reviewers"
 
 export async function loadAudit(): Promise<LlmAuditLog> {
   const res = await fetch("/data/audit.json")
@@ -25,12 +27,15 @@ export function purposeVerb(purpose: string): string {
 export type EffectiveDecision = { decision: LlmDecision; by: string | null; at: string | null; local: boolean }
 
 /** File decision, overlaid with this browser's approvals log for drafts the call wrote. */
-export function decisionFor(r: LlmAuditRecord, approvedAt: Map<string, string>): EffectiveDecision {
+export function decisionFor(r: LlmAuditRecord, decisions: Map<string, LogEntry>): EffectiveDecision {
   const file = r.decision
   const decided = file?.decision ?? "PENDING"
   if (decided !== "PENDING") return { decision: decided, by: file?.by ?? null, at: file?.at ?? null, local: false }
-  const hit = (r.draft_ids ?? []).find((id) => approvedAt.has(id))
-  if (hit) return { decision: "APPROVED", by: "Engineer (this browser)", at: approvedAt.get(hit) ?? null, local: true }
+  const hit = (r.draft_ids ?? []).map((id) => decisions.get(id)).find((e) => e != null)
+  if (hit) {
+    const decision: LlmDecision = hit.action === "REJECTED" ? "REJECTED" : hit.edited ? "EDITED" : "APPROVED"
+    return { decision, by: reviewerLabel(hit), at: hit.at, local: true }
+  }
   return { decision: "PENDING", by: null, at: null, local: false }
 }
 
@@ -80,7 +85,7 @@ export function answerText(r: LlmAuditRecord): string | null {
   return typeof out.explanation === "string" ? out.explanation : typeof first === "string" ? first : null
 }
 
-export function auditToCsv(records: LlmAuditRecord[], approvedAt: Map<string, string>): string {
+export function auditToCsv(records: LlmAuditRecord[], decisions: Map<string, LogEntry>): string {
   const esc = (v: unknown) => `"${String(v ?? "").replaceAll('"', '""')}"`
   const head = [
     "record_id", "created_at", "provider", "model", "effort", "purpose", "bridges", "finding_ids", "draft_ids", "target",
@@ -88,7 +93,7 @@ export function auditToCsv(records: LlmAuditRecord[], approvedAt: Map<string, st
     "error", "decision", "decided_by", "decided_at", "prompt_sha256", "sources", "answer",
   ]
   const rows = records.map((r) => {
-    const d = decisionFor(r, approvedAt)
+    const d = decisionFor(r, decisions)
     return [
       r.record_id, r.created_at, r.provider, r.model, r.effort, r.purpose, (r.bdepts ?? []).join(" "),
       (r.finding_ids ?? []).join(" "), (r.draft_ids ?? []).join(" "), r.target, r.usage?.input_tokens,

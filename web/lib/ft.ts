@@ -131,9 +131,14 @@ export type LogEntry = {
   draft_id: string
   bdept: string
   title: string
-  action: "APPROVED_NOT_SENT" | "UNDONE"
+  action: "APPROVED_NOT_SENT" | "REJECTED" | "UNDONE"
   body: string
   written_by?: string
+  reviewer?: string
+  role?: string
+  edited?: boolean
+  reason?: string
+  sample?: boolean
 }
 
 const KEY = "ft-approvals-v1" // key kept so earlier approvals survive the rename
@@ -156,18 +161,34 @@ export function useApprovals() {
     setLog(next)
     localStorage.setItem(KEY, JSON.stringify(next))
   }, [])
-  const approved = new Set<string>()
-  for (const e of log) {
-    if (e.action === "APPROVED_NOT_SENT") approved.add(e.draft_id)
-    else approved.delete(e.draft_id)
+  return { log, save }
+}
+
+/** Latest standing decision per draft; an UNDONE entry clears it. */
+export function latestDecisions(entries: LogEntry[]): Map<string, LogEntry> {
+  const m = new Map<string, LogEntry>()
+  for (const e of entries) {
+    if (e.action === "UNDONE") m.delete(e.draft_id)
+    else m.set(e.draft_id, e)
   }
-  return { log, save, approved }
+  return m
+}
+
+export function decisionLabel(e: LogEntry): string {
+  if (e.action === "UNDONE") return "Undone"
+  if (e.action === "REJECTED") return "Rejected"
+  return e.edited ? "Approved with edits, not sent" : "Approved, not sent"
 }
 
 export function logToCsv(log: LogEntry[]): string {
   const esc = (s: string) => `"${s.replaceAll('"', '""')}"`
-  const rows = log.map((e) => [e.at, e.draft_id, e.bdept, e.title, e.action, e.written_by ?? "", e.body].map(esc).join(","))
-  return ["at,draft_id,bridge,title,action,written_by,body", ...rows].join("\n")
+  const head = "at,draft_id,bridge,title,action,edited,reviewer,role,reason,written_by,sample,body"
+  const rows = log.map((e) =>
+    [e.at, e.draft_id, e.bdept, e.title, e.action, e.edited ? "yes" : "no", e.reviewer ?? "", e.role ?? "", e.reason ?? "", e.written_by ?? "", e.sample ? "yes" : "no", e.body]
+      .map(esc)
+      .join(",")
+  )
+  return [head, ...rows].join("\n")
 }
 
 // ---------------- plain-language layer (BridgeView.extra.plain, built by followthrough/plain.py) ----------------

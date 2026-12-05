@@ -48,7 +48,7 @@ function Total({ n, label }: { n: string | number; label: string }) {
 const uniq = (xs: string[]) => [...new Set(xs)].sort()
 
 function AuditList() {
-  const { log, error, approvedAt, open } = useAudit()
+  const { log, error, decisions, open } = useAudit()
   const [q, setQ] = useState("")
   const [bridge, setBridge] = useState(ALL)
   const [purpose, setPurpose] = useState(ALL)
@@ -59,7 +59,7 @@ function AuditList() {
   const rows = useMemo(() => {
     const s = q.trim().toLowerCase()
     return records.filter((r) => {
-      const d = decisionFor(r, approvedAt).decision
+      const d = decisionFor(r, decisions).decision
       const hay = `${r.record_id} ${r.purpose} ${r.model} ${(r.bdepts ?? []).join(" ")} ${answerText(r) ?? ""} ${r.user_prompt ?? ""}`.toLowerCase()
       return (
         (bridge === ALL || (r.bdepts ?? []).includes(bridge)) &&
@@ -69,7 +69,7 @@ function AuditList() {
         (!s || hay.includes(s))
       )
     })
-  }, [records, approvedAt, q, bridge, purpose, model, decision])
+  }, [records, decisions, q, bridge, purpose, model, decision])
 
   const cost = rows.reduce((a, r) => a + (r.cost_usd ?? 0), 0)
   const tok = rows.reduce((a, r) => a + tokens(r), 0)
@@ -90,7 +90,7 @@ function AuditList() {
         <Total n={rows.length} label="calls" />
         <Total n={tok.toLocaleString()} label="tokens" />
         <Total n={usd(cost)} label="cost" />
-        <Button className="ml-auto" disabled={rows.length === 0} onClick={() => downloadText("hindsight-ai-audit.csv", auditToCsv(rows, approvedAt))}>
+        <Button className="ml-auto" disabled={rows.length === 0} onClick={() => downloadText("hindsight-ai-audit.csv", auditToCsv(rows, decisions))}>
           <DownloadIcon aria-hidden="true" /> Export CSV
         </Button>
       </div>
@@ -151,7 +151,7 @@ function AuditList() {
                 <TableCell className="text-xs whitespace-nowrap">{modelName(r.model)}</TableCell>
                 <TableCell className="text-right font-mono text-xs">{usd(r.cost_usd)}</TableCell>
                 <TableCell>
-                  <DecisionBadge d={decisionFor(r, approvedAt)} />
+                  <DecisionBadge d={decisionFor(r, decisions)} />
                 </TableCell>
               </TableRow>
             ))}

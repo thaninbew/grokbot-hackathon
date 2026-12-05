@@ -1,0 +1,868 @@
+{
+ "credit": "© OpenStreetMap contributors (ODbL)",
+ "radius_m": 60,
+ "bridges": {
+  "B-16-044": {
+   "bridge_names": [],
+   "roads": [
+    "Arlington Street",
+    "Tremont Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Arlington Street"
+    },
+    {
+     "name": "Tremont Street"
+    }
+   ]
+  },
+  "B-16-081": {
+   "bridge_names": [],
+   "roads": [
+    "Arlington Street",
+    "Tremont Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Arlington Street"
+    },
+    {
+     "name": "Tremont Street"
+    }
+   ]
+  },
+  "B-16-080": {
+   "bridge_names": [],
+   "roads": [
+    "Shawmut Avenue"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Shawmut Avenue"
+    }
+   ]
+  },
+  "B-16-181": {
+   "bridge_names": [],
+   "roads": [
+    "West Roxbury Parkway"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "West Roxbury Parkway"
+    }
+   ]
+  },
+  "B-16-365": {
+   "bridge_names": [],
+   "roads": [
+    "Massachusetts Turnpike",
+    "Commonwealth Avenue",
+    "Bowker Overpass"
+   ],
+   "refs": [
+    "I 90",
+    "MA 2"
+   ],
+   "ways": [
+    {
+     "name": "Massachusetts Turnpike",
+     "ref": "I 90"
+    },
+    {
+     "name": "Commonwealth Avenue",
+     "ref": "MA 2"
+    },
+    {
+     "name": "Bowker Overpass"
+    }
+   ]
+  },
+  "C-01-039": {
+   "bridge_names": [
+    "Edwin H. Land Boulevard"
+   ],
+   "roads": [
+    "Memorial Drive",
+    "First Street",
+    "Dr. Paul Dudley White Path"
+   ],
+   "refs": [
+    "MA 3"
+   ],
+   "ways": [
+    {
+     "name": "Memorial Drive"
+    },
+    {
+     "name": "First Street",
+     "ref": "MA 3",
+     "official_name": "Edwin H. Land Boulevard"
+    },
+    {
+     "name": "Dr. Paul Dudley White Path"
+    }
+   ]
+  },
+  "S-17-036": {
+   "bridge_names": [],
+   "roads": [],
+   "refs": [
+    "I 93"
+   ],
+   "ways": [
+    {
+     "ref": "I 93"
+    }
+   ]
+  },
+  "B-16-052": {
+   "bridge_names": [],
+   "roads": [
+    "Ipswich Street",
+    "Massachusetts Turnpike",
+    "Worcester Main Line",
+    "Bowker Overpass",
+    "Charlesgate West",
+    "Charlesgate"
+   ],
+   "refs": [
+    "I 90"
+   ],
+   "ways": [
+    {
+     "name": "Ipswich Street"
+    },
+    {
+     "name": "Massachusetts Turnpike",
+     "ref": "I 90"
+    },
+    {
+     "name": "Worcester Main Line"
+    },
+    {
+     "name": "Bowker Overpass"
+    },
+    {
+     "name": "Charlesgate West"
+    },
+    {
+     "name": "Charlesgate"
+    }
+   ]
+  },
+  "B-16-129": {
+   "bridge_names": [],
+   "roads": [
+    "Dorchester Avenue"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Dorchester Avenue"
+    }
+   ]
+  },
+  "B-16-043": {
+   "bridge_names": [],
+   "roads": [
+    "Arlington Street",
+    "Tremont Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Arlington Street"
+    },
+    {
+     "name": "Tremont Street"
+    }
+   ]
+  },
+  "B-16-457": {
+   "bridge_names": [],
+   "roads": [],
+   "refs": [],
+   "ways": []
+  },
+  "B-16-078": {
+   "bridge_names": [],
+   "roads": [
+    "Harrison Avenue"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Harrison Avenue"
+    }
+   ]
+  },
+  "C-01-031": {
+   "bridge_names": [],
+   "roads": [
+    "Alewife Brook Parkway"
+   ],
+   "refs": [
+    "US 3;MA 2;MA 16"
+   ],
+   "ways": [
+    {
+     "name": "Alewife Brook Parkway",
+     "ref": "US 3;MA 2;MA 16"
+    }
+   ]
+  },
+  "B-16-061": {
+   "bridge_names": [],
+   "roads": [
+    "Massachusetts Turnpike",
+    "Boston Subdivision"
+   ],
+   "refs": [
+    "I 90"
+   ],
+   "ways": [
+    {
+     "name": "Massachusetts Turnpike",
+     "ref": "I 90"
+    },
+    {
+     "name": "Boston Subdivision"
+    }
+   ]
+  },
+  "S-17-009": {
+   "bridge_names": [],
+   "roads": [
+    "Sycamore Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Sycamore Street"
+    }
+   ]
+  },
+  "B-16-562": {
+   "bridge_names": [],
+   "roads": [
+    "Airport Road - Arrivals Level",
+    "Airport Road - Departures Level"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Airport Road - Arrivals Level"
+    },
+    {
+     "name": "Airport Road - Departures Level"
+    }
+   ]
+  },
+  "B-16-177": {
+   "bridge_names": [],
+   "roads": [
+    "Spring Street",
+    "Bridge Street"
+   ],
+   "refs": [
+    "MA 109"
+   ],
+   "ways": [
+    {
+     "name": "Spring Street",
+     "ref": "MA 109"
+    },
+    {
+     "name": "Bridge Street",
+     "ref": "MA 109"
+    }
+   ]
+  },
+  "B-16-659": {
+   "bridge_names": [],
+   "roads": [
+    "John F. Fitzgerald Expressway",
+    "West Broadway",
+    "James M. Kelly Bridge"
+   ],
+   "refs": [
+    "I 93;US 1;MA 3"
+   ],
+   "ways": [
+    {
+     "name": "John F. Fitzgerald Expressway",
+     "ref": "I 93;US 1;MA 3"
+    },
+    {
+     "name": "West Broadway"
+    },
+    {
+     "name": "James M. Kelly Bridge"
+    }
+   ]
+  },
+  "B-16-016": {
+   "bridge_names": [],
+   "roads": [
+    "North Washington Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "North Washington Street"
+    }
+   ]
+  },
+  "B-16-068": {
+   "bridge_names": [],
+   "roads": [
+    "Main Street"
+   ],
+   "refs": [
+    "I 93"
+   ],
+   "ways": [
+    {
+     "ref": "I 93"
+    },
+    {
+     "name": "Main Street"
+    }
+   ]
+  },
+  "S-17-012": {
+   "bridge_names": [],
+   "roads": [
+    "Cedar Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Cedar Street"
+    }
+   ]
+  },
+  "B-16-649": {
+   "bridge_names": [],
+   "roads": [
+    "General Casimir Pulaski Skyway"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "General Casimir Pulaski Skyway"
+    }
+   ]
+  },
+  "B-16-117": {
+   "bridge_names": [],
+   "roads": [
+    "Bellevue Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Bellevue Street"
+    }
+   ]
+  },
+  "S-17-019": {
+   "bridge_names": [],
+   "roads": [
+    "Beacon Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Beacon Street"
+    }
+   ]
+  },
+  "B-16-097": {
+   "bridge_names": [],
+   "roads": [],
+   "refs": [],
+   "ways": []
+  },
+  "B-16-645": {
+   "bridge_names": [],
+   "roads": [
+    "South Boston Bypass Road"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "South Boston Bypass Road"
+    }
+   ]
+  },
+  "B-16-095": {
+   "bridge_names": [],
+   "roads": [],
+   "refs": [],
+   "ways": []
+  },
+  "B-16-385": {
+   "bridge_names": [],
+   "roads": [
+    "New Cedar Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "New Cedar Street"
+    }
+   ]
+  },
+  "B-16-126": {
+   "bridge_names": [],
+   "roads": [
+    "West Fourth Street",
+    "West Fourth Street Bridge"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "West Fourth Street"
+    },
+    {
+     "name": "West Fourth Street Bridge"
+    }
+   ]
+  },
+  "B-16-017": {
+   "bridge_names": [],
+   "roads": [
+    "Tobin Bridge"
+   ],
+   "refs": [
+    "US 1"
+   ],
+   "ways": [
+    {
+     "name": "Tobin Bridge",
+     "ref": "US 1"
+    }
+   ]
+  },
+  "B-16-558": {
+   "bridge_names": [],
+   "roads": [
+    "Airport Road - Arrivals Level",
+    "Airport Road - Departures Level"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Airport Road - Arrivals Level"
+    },
+    {
+     "name": "Airport Road - Departures Level"
+    }
+   ]
+  },
+  "B-16-611": {
+   "bridge_names": [],
+   "roads": [
+    "Leverett Circle Connector",
+    "Leverett Connector",
+    "Leverett Connector South"
+   ],
+   "refs": [
+    "US 1",
+    "I 93"
+   ],
+   "ways": [
+    {
+     "ref": "US 1"
+    },
+    {
+     "ref": "I 93"
+    },
+    {
+     "name": "Leverett Circle Connector"
+    },
+    {
+     "name": "Leverett Connector"
+    },
+    {
+     "name": "Leverett Connector South"
+    }
+   ]
+  },
+  "S-17-039": {
+   "bridge_names": [],
+   "roads": [
+    "McGrath Highway",
+    "McCarthy Overpass"
+   ],
+   "refs": [
+    "MA 28"
+   ],
+   "ways": [
+    {
+     "name": "McGrath Highway",
+     "ref": "MA 28"
+    },
+    {
+     "name": "McCarthy Overpass"
+    }
+   ]
+  },
+  "B-16-034": {
+   "bridge_names": [],
+   "roads": [
+    "Summer Street",
+    "Boston HarborWalk"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Summer Street"
+    },
+    {
+     "name": "Boston HarborWalk"
+    }
+   ]
+  },
+  "S-17-011": {
+   "bridge_names": [],
+   "roads": [
+    "Lowell Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Lowell Street"
+    }
+   ]
+  },
+  "B-16-590": {
+   "bridge_names": [],
+   "roads": [
+    "Massachusetts Turnpike"
+   ],
+   "refs": [
+    "I 90"
+   ],
+   "ways": [
+    {
+     "name": "Massachusetts Turnpike",
+     "ref": "I 90"
+    }
+   ]
+  },
+  "B-16-667": {
+   "bridge_names": [],
+   "roads": [
+    "John F. Fitzgerald Expressway",
+    "Albany Street"
+   ],
+   "refs": [
+    "I 93;US 1;MA 3"
+   ],
+   "ways": [
+    {
+     "name": "John F. Fitzgerald Expressway",
+     "ref": "I 93;US 1;MA 3"
+    },
+    {
+     "name": "Albany Street"
+    }
+   ]
+  },
+  "B-16-596": {
+   "bridge_names": [],
+   "roads": [
+    "D Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "D Street"
+    }
+   ]
+  },
+  "B-16-671": {
+   "bridge_names": [],
+   "roads": [
+    "John F. Fitzgerald Expressway",
+    "Frontage Road"
+   ],
+   "refs": [
+    "I 93;US 1;MA 3"
+   ],
+   "ways": [
+    {
+     "name": "John F. Fitzgerald Expressway",
+     "ref": "I 93;US 1;MA 3"
+    },
+    {
+     "name": "Frontage Road"
+    }
+   ]
+  },
+  "B-16-586": {
+   "bridge_names": [],
+   "roads": [
+    "Station Corridor",
+    "Massachusetts Turnpike"
+   ],
+   "refs": [
+    "I 90"
+   ],
+   "ways": [
+    {
+     "name": "Station Corridor"
+    },
+    {
+     "name": "Massachusetts Turnpike",
+     "ref": "I 90"
+    }
+   ]
+  },
+  "A-13-001": {
+   "bridge_names": [],
+   "roads": [
+    "Ashfield Mountain Road"
+   ],
+   "refs": [
+    "MA 112"
+   ],
+   "ways": [
+    {
+     "name": "Ashfield Mountain Road",
+     "ref": "MA 112"
+    }
+   ]
+  },
+  "A-13-014": {
+   "bridge_names": [],
+   "roads": [],
+   "refs": [],
+   "ways": []
+  },
+  "A-13-027": {
+   "bridge_names": [],
+   "roads": [],
+   "refs": [],
+   "ways": []
+  },
+  "C-10-003": {
+   "bridge_names": [],
+   "roads": [
+    "Sandmill Road"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Sandmill Road"
+    }
+   ]
+  },
+  "C-20-004": {
+   "bridge_names": [],
+   "roads": [],
+   "refs": [],
+   "ways": []
+  },
+  "B-03-052": {
+   "bridge_names": [],
+   "roads": [
+    "High Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "High Street"
+    }
+   ]
+  },
+  "B-28-004": {
+   "bridge_names": [],
+   "roads": [
+    "Ashfield Road"
+   ],
+   "refs": [
+    "MA 112"
+   ],
+   "ways": [
+    {
+     "name": "Ashfield Road",
+     "ref": "MA 112"
+    }
+   ]
+  },
+  "C-15-003": {
+   "bridge_names": [],
+   "roads": [
+    "Cross Road"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Cross Road"
+    }
+   ]
+  },
+  "N-08-005": {
+   "bridge_names": [],
+   "roads": [
+    "Campbell Falls Road"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Campbell Falls Road"
+    }
+   ]
+  },
+  "N-14-007": {
+   "bridge_names": [],
+   "roads": [
+    "Brown Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Brown Street"
+    }
+   ]
+  },
+  "H-05-010": {
+   "bridge_names": [],
+   "roads": [
+    "Hancock Road"
+   ],
+   "refs": [
+    "MA 43"
+   ],
+   "ways": [
+    {
+     "name": "Hancock Road",
+     "ref": "MA 43"
+    }
+   ]
+  },
+  "P-10-065": {
+   "bridge_names": [],
+   "roads": [
+    "West Housatonic Street"
+   ],
+   "refs": [
+    "US 20"
+   ],
+   "ways": [
+    {
+     "name": "West Housatonic Street",
+     "ref": "US 20"
+    }
+   ]
+  },
+  "N-05-009": {
+   "bridge_names": [],
+   "roads": [],
+   "refs": [],
+   "ways": []
+  },
+  "S-26-015": {
+   "bridge_names": [],
+   "roads": [
+    "Massachusetts Turnpike"
+   ],
+   "refs": [
+    "I 90"
+   ],
+   "ways": [
+    {
+     "name": "Massachusetts Turnpike",
+     "ref": "I 90"
+    }
+   ]
+  },
+  "P-10-060": {
+   "bridge_names": [],
+   "roads": [
+    "Hungerford Street"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Hungerford Street"
+    }
+   ]
+  },
+  "C-18-036": {
+   "bridge_names": [],
+   "roads": [
+    "Heath Road"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Heath Road"
+    }
+   ]
+  },
+  "S-03-002": {
+   "bridge_names": [],
+   "roads": [
+    "New Boston Sandisfield Road"
+   ],
+   "refs": [
+    "MA 57"
+   ],
+   "ways": [
+    {
+     "name": "New Boston Sandisfield Road",
+     "ref": "MA 57"
+    }
+   ]
+  },
+  "S-10-034": {
+   "bridge_names": [],
+   "roads": [],
+   "refs": [
+    "US 7"
+   ],
+   "ways": [
+    {
+     "ref": "US 7"
+    }
+   ]
+  },
+  "W-22-007": {
+   "bridge_names": [],
+   "roads": [
+    "Main Street"
+   ],
+   "refs": [
+    "MA 41;MA 102"
+   ],
+   "ways": [
+    {
+     "name": "Main Street",
+     "ref": "MA 41;MA 102"
+    }
+   ]
+  },
+  "W-09-009": {
+   "bridge_names": [],
+   "roads": [
+    "Frost Road"
+   ],
+   "refs": [],
+   "ways": [
+    {
+     "name": "Frost Road"
+    }
+   ]
+  }
+ }
+}

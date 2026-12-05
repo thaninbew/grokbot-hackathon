@@ -143,7 +143,7 @@ def who_plain(crew: Optional[str], contractor: bool) -> str:
 
 
 def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[str, Optional[str]], cfg: dict,
-                today: date, rules: dict, records_start: str) -> dict:
+                today: date, rules: dict, records_start: str, osm: Optional[dict] = None) -> dict:
     cur, prior = v.current_report, v.prior_report
     prior_year = (prior.inspection_date or "")[:4] if prior else None
     crew = {c.finding_id: c for c in v.crew_matches}
@@ -331,6 +331,8 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
     facts = [f"Built {b.year_built}" if b.year_built else None,
              f"{b.adt:,} vehicles a day" if b.adt else None,
              {"G": "Good condition", "F": "Fair condition", "P": "Poor condition"}.get(b.condition.value) if b.condition else None]
+    friendly = friendly_name(b.facility_carried, b.feature_intersected)
+    aka = known_as(b, friendly, osm)
     stats = [
         {"icon": "alert", "value": str(n_open), "label": "open problem" + ("s" if n_open != 1 else ""),
          "tone": "critical" if urgent else None},
@@ -344,7 +346,9 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
          "tone": "success" if funding["status"] == "in_plan" else "critical" if funding["status"] == "not_in_plan" else "warning"},
     ]
     return {"stats": stats, "no_follow_through_since": no_follow, "unfixed_count": len(unfixed),
-            "name": friendly_name(b.facility_carried, b.feature_intersected), "facts": [x for x in facts if x],
+            "name": display_name(friendly, aka), "official_name": friendly, "known_as": aka,
+            "search_terms": sorted({*aka, *(osm or {}).get("roads", []), *(osm or {}).get("bridge_names", [])}),
+            "facts": [x for x in facts if x],
             "inspected": nice_date(cur.inspection_date), "headline": headline, "summary": summary, "problems": problems, "steps": steps[:4], "plan": plan,
             "plan_total": total, "funding": funding, "counts": {"open": n_open, "urgent": len(urgent),
                                                                 "repeated": len(repeated),
@@ -415,3 +419,57 @@ def friendly_name(facility: Optional[str], feature: Optional[str]) -> str:
         feat = " and ".join(_nice(x) for x in feat.split("&") if x.strip())
     name = f"{fac} over {feat}" if feat else fac
     return name[:1].upper() + name[1:]
+
+
+# ---- names people actually use (OpenStreetMap, see followthrough/names.py) -----------------------
+
+import re as _re
+
+NAMEWORTHY = _re.compile(r"Bridge|Skyway|Overpass|Viaduct|Turnpike|Expressway|Parkway|Connector|Tunnel", _re.I)
+NICK = {"Massachusetts Turnpike": "Mass Pike"}
+STOP = {"st", "street", "rd", "road", "ave", "avenue", "hwy", "the", "of", "over", "and", "n", "s", "e", "w"}
+
+
+def _route_keys(text: str) -> set:
+    """'I 90 WB' -> {'I90'}, 'ST 28 SB' -> {'MA28'}, 'US 1 RAMP' -> {'US1'}; OSM refs 'I 90;US 1' likewise."""
+    keys = set()
+    for kind, num in _re.findall(r"\b(I|US|ST|SR|MA|RT)[ -]?(\d+[A-Z]?)\b", text.upper()):
+        keys.add(("MA" if kind in ("ST", "SR", "RT", "MA") else kind) + num)
+    return keys
+
+
+def _words_of(text: str) -> set:
+    return {w for w in _re.findall(r"[a-z]{3,}", text.lower()) if w not in STOP}
+
+
+def known_as(bridge, friendly: str, osm: Optional[dict]) -> List[str]:
+    """Names of the road or structure the bridge itself carries, e.g. ['Massachusetts Turnpike'] or ['Tobin Bridge']."""
+    if not osm:
+        return []
+    fac_routes = _route_keys(bridge.facility_carried or "")
+    fac_words = _words_of(f"{bridge.facility_carried} {friendly.split(' over ')[0]}")
+    out: List[str] = []
+    for w in osm.get("ways", []):
+        names = [w[k] for k in ("bridge:name", "official_name", "name") if w.get(k)]
+        if not names:
+            continue
+        same_route = bool(fac_routes & _route_keys(w.get("ref", "")))
+        same_words = any(fac_words & _words_of(n) for n in names)
+        if not (same_route or same_words):
+            continue
+        for n in names:
+            if NAMEWORTHY.search(n) and not _re.search(r"\b(Street|Road|Avenue|Way)$", n) and n not in out:
+                out.append(n)
+    return out
+
+
+def display_name(friendly: str, aka: List[str]) -> str:
+    """Lead with a famous structure name (Tobin Bridge); add a road nickname (Mass Pike) to interstates."""
+    struct = next((n for n in aka if _re.search(r"\b(Bridge|Skyway|Overpass|Viaduct)$", n)), None)
+    if struct:
+        return struct
+    nick = next((NICK[n] for n in aka if n in NICK), None)
+    if nick and friendly.startswith(("I-", "US-")):
+        head, _, rest = friendly.partition(" ")
+        return f"{nick} ({head}) {rest}".strip()
+    return friendly

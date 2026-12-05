@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-05T18:02:29+00:00",
+    "generated_at": "2026-12-05T18:37:26+00:00",
     "contract_version": "0.2.0",
     "is_fixture": false,
     "reports_read": 90,
@@ -1797,6 +1797,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Route 112 Ashfield Mtn over Clesson Brook",
+          "official_name": "Route 112 Ashfield Mtn over Clesson Brook",
+          "known_as": [],
+          "search_terms": [
+            "Ashfield Mountain Road"
+          ],
           "facts": [
             "Built 1900",
             "3,376 vehicles a day",
@@ -3598,15 +3603,15 @@
       "flags": [
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
+          "plain_text": "Bearings: \"Bearings frozen and tipped; masonry plate corroded\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#2",
           "evidence": [
             {
               "label": "SIMULATED",
               "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
               "page": 1,
               "row_id": null,
-              "quote": "Paint system failed; active corrosion at fascia beams",
+              "quote": "Bearings frozen and tipped; masonry plate corroded",
               "note": null,
               "extra": {}
             }
@@ -3632,15 +3637,15 @@
         },
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Bearings: \"Bearings frozen and tipped; masonry plate corroded\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#2",
+          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
           "evidence": [
             {
               "label": "SIMULATED",
               "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
               "page": 1,
               "row_id": null,
-              "quote": "Bearings frozen and tipped; masonry plate corroded",
+              "quote": "Paint system failed; active corrosion at fascia beams",
               "note": null,
               "extra": {}
             }
@@ -3651,14 +3656,14 @@
       "next_steps": [
         {
           "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the beams/girders today.",
-          "reason": "The 2023-09-09 report says \"Paint system failed; active corrosion at fascia beams\".",
+          "action": "Call the District Bridge Inspection Engineer about the bearings today.",
+          "reason": "The 2023-09-09 report says \"Bearings frozen and tipped; masonry plate corroded\".",
           "finding_ids": [
-            "N-14-007_01G_North_Adams_routine_2023-09-09#4"
+            "N-14-007_01G_North_Adams_routine_2023-09-09#2"
           ],
           "draft_ids": [
-            "DRAFT-CDL-N-14-007-3",
-            "DRAFT-FHWA-N-14-007-3"
+            "DRAFT-CDL-N-14-007-1",
+            "DRAFT-FHWA-N-14-007-1"
           ],
           "evidence": [
             {
@@ -3666,7 +3671,7 @@
               "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
               "page": 1,
               "row_id": null,
-              "quote": "Paint system failed; active corrosion at fascia beams",
+              "quote": "Bearings frozen and tipped; masonry plate corroded",
               "note": null,
               "extra": {}
             }
@@ -4005,6 +4010,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Brown St over Hoosic River",
+          "official_name": "Brown St over Hoosic River",
+          "known_as": [],
+          "search_terms": [
+            "Brown Street"
+          ],
           "facts": [
             "Built 1952",
             "1,138 vehicles a day",
@@ -6283,23 +6293,6 @@
       "flags": [
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#2",
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Diaphragm connections with rusted-through bolts",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "extra": {}
-        },
-        {
-          "code": "POSSIBLE_CRITICAL_FINDING",
           "plain_text": "Beams/girders: \"Section loss on bottom flanges near bearings\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
           "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#3",
           "evidence": [
@@ -6331,20 +6324,11 @@
             }
           ],
           "extra": {}
-        }
-      ],
-      "next_steps": [
+        },
         {
-          "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the diaphragms today.",
-          "reason": "The 2025-02-07 report says \"Diaphragm connections with rusted-through bolts\".",
-          "finding_ids": [
-            "C-20-004_0F1_Conway_routine_2025-02-07#2"
-          ],
-          "draft_ids": [
-            "DRAFT-CDL-C-20-004-1",
-            "DRAFT-FHWA-C-20-004-1"
-          ],
+          "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#2",
           "evidence": [
             {
               "label": "SIMULATED",
@@ -6352,6 +6336,32 @@
               "page": 1,
               "row_id": null,
               "quote": "Diaphragm connections with rusted-through bolts",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        }
+      ],
+      "next_steps": [
+        {
+          "step_no": 1,
+          "action": "Call the District Bridge Inspection Engineer about the beams/girders today.",
+          "reason": "The 2025-02-07 report says \"Section loss on bottom flanges near bearings\".",
+          "finding_ids": [
+            "C-20-004_0F1_Conway_routine_2025-02-07#3"
+          ],
+          "draft_ids": [
+            "DRAFT-CDL-C-20-004-2",
+            "DRAFT-FHWA-C-20-004-2"
+          ],
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Section loss on bottom flanges near bearings",
               "note": null,
               "extra": {}
             }
@@ -6747,6 +6757,9 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "N Poland Rd over Poland Brook",
+          "official_name": "N Poland Rd over Poland Brook",
+          "known_as": [],
+          "search_terms": [],
           "facts": [
             "Built 1940",
             "776 vehicles a day",
@@ -9380,7 +9393,15 @@
           ],
           "no_follow_through_since": "2022-04-20",
           "unfixed_count": 2,
-          "name": "I-90 westbound over Parsons St",
+          "name": "Mass Pike (I-90) westbound over Parsons St",
+          "official_name": "I-90 westbound over Parsons St",
+          "known_as": [
+            "Massachusetts Turnpike"
+          ],
+          "search_terms": [
+            "Boston Subdivision",
+            "Massachusetts Turnpike"
+          ],
           "facts": [
             "Built 1964",
             "66,035 vehicles a day",
@@ -10772,6 +10793,11 @@
           "no_follow_through_since": "2021-11-27",
           "unfixed_count": 2,
           "name": "Frost Rd over Depot Brook",
+          "official_name": "Frost Rd over Depot Brook",
+          "known_as": [],
+          "search_terms": [
+            "Frost Road"
+          ],
           "facts": [
             "Built 2017",
             "258 vehicles a day",
@@ -13553,6 +13579,11 @@
           "no_follow_through_since": "2022-06-15",
           "unfixed_count": 3,
           "name": "Sand Mill Rd over Dry Brook",
+          "official_name": "Sand Mill Rd over Dry Brook",
+          "known_as": [],
+          "search_terms": [
+            "Sandmill Road"
+          ],
           "facts": [
             "Built 1939",
             "517 vehicles a day",
@@ -15787,6 +15818,11 @@
           "no_follow_through_since": "2022-10-13",
           "unfixed_count": 3,
           "name": "Route 57 Sandisfield Rd over Clam River",
+          "official_name": "Route 57 Sandisfield Rd over Clam River",
+          "known_as": [],
+          "search_terms": [
+            "New Boston Sandisfield Road"
+          ],
           "facts": [
             "Built 1938",
             "1,034 vehicles a day",
@@ -17925,6 +17961,9 @@
           "no_follow_through_since": "2021-08-19",
           "unfixed_count": 3,
           "name": "Apple Valley over Upper Branch Clesson Brook",
+          "official_name": "Apple Valley over Upper Branch Clesson Brook",
+          "known_as": [],
+          "search_terms": [],
           "facts": [
             "Built 1938",
             "388 vehicles a day",
@@ -20387,6 +20426,9 @@
           "no_follow_through_since": "2021-06-28",
           "unfixed_count": 2,
           "name": "Beldingville over Bear River",
+          "official_name": "Beldingville over Bear River",
+          "known_as": [],
+          "search_terms": [],
           "facts": [
             "Built 1940",
             "129 vehicles a day",
@@ -22159,6 +22201,11 @@
           "no_follow_through_since": "2023-01-18",
           "unfixed_count": 1,
           "name": "Hungerford over SW Branch Housatonic River",
+          "official_name": "Hungerford over SW Branch Housatonic River",
+          "known_as": [],
+          "search_terms": [
+            "Hungerford Street"
+          ],
           "facts": [
             "Built 1947",
             "429 vehicles a day",
@@ -24462,6 +24509,13 @@
           "no_follow_through_since": "2022-08-11",
           "unfixed_count": 2,
           "name": "W Roxbury Pkwy over MBTA railroad",
+          "official_name": "W Roxbury Pkwy over MBTA railroad",
+          "known_as": [
+            "West Roxbury Parkway"
+          ],
+          "search_terms": [
+            "West Roxbury Parkway"
+          ],
           "facts": [
             "Built 1921",
             "27,414 vehicles a day",
@@ -27194,6 +27248,12 @@
           "no_follow_through_since": "2019-11-17",
           "unfixed_count": 2,
           "name": "Arlington St over I-90 and Amtrak",
+          "official_name": "Arlington St over I-90 and Amtrak",
+          "known_as": [],
+          "search_terms": [
+            "Arlington Street",
+            "Tremont Street"
+          ],
           "facts": [
             "Built 1965",
             "25,800 vehicles a day",
@@ -29942,6 +30002,14 @@
           "no_follow_through_since": "2022-05-13",
           "unfixed_count": 2,
           "name": "Route 3 NB/MEMORL Dr over Charles River",
+          "official_name": "Route 3 NB/MEMORL Dr over Charles River",
+          "known_as": [],
+          "search_terms": [
+            "Dr. Paul Dudley White Path",
+            "Edwin H. Land Boulevard",
+            "First Street",
+            "Memorial Drive"
+          ],
           "facts": [
             "Built 1956",
             "18,750 vehicles a day",
@@ -32561,6 +32629,11 @@
           "no_follow_through_since": "2018-05-11",
           "unfixed_count": 2,
           "name": "Dorchester Ave over MBTA and Red Line",
+          "official_name": "Dorchester Ave over MBTA and Red Line",
+          "known_as": [],
+          "search_terms": [
+            "Dorchester Avenue"
+          ],
           "facts": [
             "Built 1924",
             "11,800 vehicles a day",
@@ -34993,6 +35066,11 @@
           "no_follow_through_since": "2019-11-15",
           "unfixed_count": 1,
           "name": "Shawmut Ave over I-90 and AMTRK/ORNG",
+          "official_name": "Shawmut Ave over I-90 and AMTRK/ORNG",
+          "known_as": [],
+          "search_terms": [
+            "Shawmut Avenue"
+          ],
           "facts": [
             "Built 1965",
             "10,100 vehicles a day",
@@ -38141,6 +38219,13 @@
           "no_follow_through_since": "2021-06-02",
           "unfixed_count": 3,
           "name": "Commonwealth Ave off-ramp over Muddy River",
+          "official_name": "Commonwealth Ave off-ramp over Muddy River",
+          "known_as": [],
+          "search_terms": [
+            "Bowker Overpass",
+            "Commonwealth Avenue",
+            "Massachusetts Turnpike"
+          ],
           "facts": [
             "Built 1965",
             "7,300 vehicles a day",
@@ -41243,6 +41328,11 @@
           "no_follow_through_since": "2021-07-31",
           "unfixed_count": 2,
           "name": "Cross Rd over Hudson Brook",
+          "official_name": "Cross Rd over Hudson Brook",
+          "known_as": [],
+          "search_terms": [
+            "Cross Road"
+          ],
           "facts": [
             "Built 1928",
             "714 vehicles a day",
@@ -43936,6 +44026,11 @@
           "no_follow_through_since": "2019-11-20",
           "unfixed_count": 2,
           "name": "Mystic Ave over Orange and MBTA/BMRR",
+          "official_name": "Mystic Ave over Orange and MBTA/BMRR",
+          "known_as": [],
+          "search_terms": [
+            "Main Street"
+          ],
           "facts": [
             "Built 1953",
             "31,293 vehicles a day",
@@ -46345,6 +46440,12 @@
           "no_follow_through_since": "2022-06-07",
           "unfixed_count": 2,
           "name": "Route 28 SB/MCGRATH over Medford St",
+          "official_name": "Route 28 SB/MCGRATH over Medford St",
+          "known_as": [],
+          "search_terms": [
+            "McCarthy Overpass",
+            "McGrath Highway"
+          ],
           "facts": [
             "Built 1951",
             "18,135 vehicles a day",
@@ -48537,6 +48638,11 @@
           "no_follow_through_since": "2022-09-17",
           "unfixed_count": 2,
           "name": "US-20 W Housatonic over SW Branch Housatonic River",
+          "official_name": "US-20 W Housatonic over SW Branch Housatonic River",
+          "known_as": [],
+          "search_terms": [
+            "West Housatonic Street"
+          ],
           "facts": [
             "Built 1932",
             "10,603 vehicles a day",
@@ -50739,6 +50845,11 @@
           "no_follow_through_since": "2021-11-10",
           "unfixed_count": 3,
           "name": "Cedar St over MBTA/BMRR railroad",
+          "official_name": "Cedar St over MBTA/BMRR railroad",
+          "known_as": [],
+          "search_terms": [
+            "Cedar Street"
+          ],
           "facts": [
             "Built 1999",
             "9,400 vehicles a day",
@@ -52831,6 +52942,9 @@
           "no_follow_through_since": "2021-10-21",
           "unfixed_count": 1,
           "name": "US-7 New Ashford over Green River",
+          "official_name": "US-7 New Ashford over Green River",
+          "known_as": [],
+          "search_terms": [],
           "facts": [
             "Built 1945",
             "4,849 vehicles a day",
@@ -55034,6 +55148,11 @@
           "no_follow_through_since": "2022-08-12",
           "unfixed_count": 2,
           "name": "Heath Rd over Taylor Brook",
+          "official_name": "Heath Rd over Taylor Brook",
+          "known_as": [],
+          "search_terms": [
+            "Heath Road"
+          ],
           "facts": [
             "Built 1939",
             "387 vehicles a day",
@@ -57157,6 +57276,11 @@
           "no_follow_through_since": "2022-02-10",
           "unfixed_count": 2,
           "name": "N Washington St over Water St",
+          "official_name": "N Washington St over Water St",
+          "known_as": [],
+          "search_terms": [
+            "North Washington Street"
+          ],
           "facts": [
             "Built 1900",
             "36,206 vehicles a day",
@@ -58807,6 +58931,11 @@
           "no_follow_through_since": "2022-05-22",
           "unfixed_count": 3,
           "name": "D St over Haul Rd and CSX",
+          "official_name": "D St over Haul Rd and CSX",
+          "known_as": [],
+          "search_terms": [
+            "D Street"
+          ],
           "facts": [
             "Built 2005",
             "23,300 vehicles a day",
@@ -60781,6 +60910,13 @@
           "no_follow_through_since": "2020-08-31",
           "unfixed_count": 2,
           "name": "US-1 ramp S-tb over ramp Ns Ct Tl and MBTA",
+          "official_name": "US-1 ramp S-tb over ramp Ns Ct Tl and MBTA",
+          "known_as": [],
+          "search_terms": [
+            "Leverett Circle Connector",
+            "Leverett Connector",
+            "Leverett Connector South"
+          ],
           "facts": [
             "Built 2001",
             "15,137 vehicles a day",
@@ -62298,6 +62434,11 @@
           "no_follow_through_since": "2021-02-18",
           "unfixed_count": 2,
           "name": "S Boston Bypass over Wydett Circle Acc Rd",
+          "official_name": "S Boston Bypass over Wydett Circle Acc Rd",
+          "known_as": [],
+          "search_terms": [
+            "South Boston Bypass Road"
+          ],
           "facts": [
             "Built 1995",
             "12,300 vehicles a day",
@@ -64208,6 +64349,11 @@
           "no_follow_through_since": "2020-10-20",
           "unfixed_count": 2,
           "name": "Cedar St over AMTRAK/MBTA and Orange Line",
+          "official_name": "Cedar St over AMTRAK/MBTA and Orange Line",
+          "known_as": [],
+          "search_terms": [
+            "New Cedar Street"
+          ],
           "facts": [
             "Built 1981",
             "9,257 vehicles a day",
@@ -65403,6 +65549,11 @@
           "no_follow_through_since": "2022-06-24",
           "unfixed_count": 2,
           "name": "Route 41 /ST102/ALBNY over Williams River",
+          "official_name": "Route 41 /ST102/ALBNY over Williams River",
+          "known_as": [],
+          "search_terms": [
+            "Main Street"
+          ],
           "facts": [
             "Built 2007",
             "9,052 vehicles a day",
@@ -67296,6 +67447,9 @@
           "no_follow_through_since": "2020-08-27",
           "unfixed_count": 2,
           "name": "Boylston St over AMTRAK/MBTA and Orange Line",
+          "official_name": "Boylston St over AMTRAK/MBTA and Orange Line",
+          "known_as": [],
+          "search_terms": [],
           "facts": [
             "Built 1981",
             "3,500 vehicles a day",
@@ -69180,6 +69334,11 @@
           "no_follow_through_since": "2022-01-23",
           "unfixed_count": 3,
           "name": "Route 43 Main Rd over Kinderhook Creek",
+          "official_name": "Route 43 Main Rd over Kinderhook Creek",
+          "known_as": [],
+          "search_terms": [
+            "Hancock Road"
+          ],
           "facts": [
             "Built 1969",
             "3,276 vehicles a day",
@@ -70809,7 +70968,15 @@
           ],
           "no_follow_through_since": null,
           "unfixed_count": 0,
-          "name": "I-90 eastbound over Route 14",
+          "name": "Mass Pike (I-90) eastbound over Route 14",
+          "official_name": "I-90 eastbound over Route 14",
+          "known_as": [
+            "Massachusetts Turnpike"
+          ],
+          "search_terms": [
+            "Massachusetts Turnpike",
+            "Station Corridor"
+          ],
           "facts": [
             "Built 2003",
             "Good condition"
@@ -73244,6 +73411,9 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Storrow Dr westbound over Storrow Dr eastbound",
+          "official_name": "Storrow Dr westbound over Storrow Dr eastbound",
+          "known_as": [],
+          "search_terms": [],
           "facts": [
             "Built 1951",
             "57,770 vehicles a day",
@@ -76448,7 +76618,19 @@
           ],
           "no_follow_through_since": null,
           "unfixed_count": 0,
-          "name": "Bowker interchange over I-90 and MBTA",
+          "name": "Bowker Overpass",
+          "official_name": "Bowker interchange over I-90 and MBTA",
+          "known_as": [
+            "Bowker Overpass"
+          ],
+          "search_terms": [
+            "Bowker Overpass",
+            "Charlesgate",
+            "Charlesgate West",
+            "Ipswich Street",
+            "Massachusetts Turnpike",
+            "Worcester Main Line"
+          ],
           "facts": [
             "Built 1965",
             "55,075 vehicles a day",
@@ -79309,6 +79491,12 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Trmnt-arlngt over AMTRAK/MBTA railroad",
+          "official_name": "Trmnt-arlngt over AMTRAK/MBTA railroad",
+          "known_as": [],
+          "search_terms": [
+            "Arlington Street",
+            "Tremont Street"
+          ],
           "facts": [
             "Built 1979",
             "30,400 vehicles a day",
@@ -82389,6 +82577,13 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "US-3 /ST2 over Red Line",
+          "official_name": "US-3 /ST2 over Red Line",
+          "known_as": [
+            "Alewife Brook Parkway"
+          ],
+          "search_terms": [
+            "Alewife Brook Parkway"
+          ],
           "facts": [
             "Built 1983",
             "25,732 vehicles a day",
@@ -85019,6 +85214,9 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "I-93 northbound off-ramp over Route 38 NB/MYSTIC Ave",
+          "official_name": "I-93 northbound off-ramp over Route 38 NB/MYSTIC Ave",
+          "known_as": [],
+          "search_terms": [],
           "facts": [
             "Built 1973",
             "19,267 vehicles a day",
@@ -87876,6 +88074,12 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Tremont St over I-90 and Amtrak",
+          "official_name": "Tremont St over I-90 and Amtrak",
+          "known_as": [],
+          "search_terms": [
+            "Arlington Street",
+            "Tremont Street"
+          ],
           "facts": [
             "Built 1965",
             "11,000 vehicles a day",
@@ -90209,6 +90413,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Harrison Ave over I-90 and AMTRAK/MBTA",
+          "official_name": "Harrison Ave over I-90 and AMTRAK/MBTA",
+          "known_as": [],
+          "search_terms": [
+            "Harrison Avenue"
+          ],
           "facts": [
             "Built 1965",
             "7,500 vehicles a day",
@@ -92699,6 +92908,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Bellevue St over MBTA railroad",
+          "official_name": "Bellevue St over MBTA railroad",
+          "known_as": [],
+          "search_terms": [
+            "Bellevue Street"
+          ],
           "facts": [
             "Built 1936",
             "3,100 vehicles a day",
@@ -95121,6 +95335,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Route 112 Ashfield Rd over Clesson Brook",
+          "official_name": "Route 112 Ashfield Rd over Clesson Brook",
+          "known_as": [],
+          "search_terms": [
+            "Ashfield Road"
+          ],
           "facts": [
             "Built 1938",
             "2,451 vehicles a day",
@@ -97605,6 +97824,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "High St over CSX/WESTFLD/PLSNT",
+          "official_name": "High St over CSX/WESTFLD/PLSNT",
+          "known_as": [],
+          "search_terms": [
+            "High Street"
+          ],
           "facts": [
             "Built 1941",
             "900 vehicles a day",
@@ -100207,6 +100431,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Campbell Fall over Whiting River",
+          "official_name": "Campbell Fall over Whiting River",
+          "known_as": [],
+          "search_terms": [
+            "Campbell Falls Road"
+          ],
           "facts": [
             "Built 1939",
             "129 vehicles a day",
@@ -102622,7 +102851,14 @@
           ],
           "no_follow_through_since": null,
           "unfixed_count": 0,
-          "name": "US-1 SB/TOLL Upper over US-1 NB/TOLL Plaza Lower",
+          "name": "Tobin Bridge",
+          "official_name": "US-1 SB/TOLL Upper over US-1 NB/TOLL Plaza Lower",
+          "known_as": [
+            "Tobin Bridge"
+          ],
+          "search_terms": [
+            "Tobin Bridge"
+          ],
           "facts": [
             "Built 1950",
             "37,289 vehicles a day",
@@ -104717,6 +104953,12 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Summer St over Reserve Channel",
+          "official_name": "Summer St over Reserve Channel",
+          "known_as": [],
+          "search_terms": [
+            "Boston HarborWalk",
+            "Summer Street"
+          ],
           "facts": [
             "Built 1892",
             "24,052 vehicles a day",
@@ -106510,7 +106752,14 @@
           ],
           "no_follow_through_since": null,
           "unfixed_count": 0,
-          "name": "I-90 westbound over US-7 East St",
+          "name": "Mass Pike (I-90) westbound over US-7 East St",
+          "official_name": "I-90 westbound over US-7 East St",
+          "known_as": [
+            "Massachusetts Turnpike"
+          ],
+          "search_terms": [
+            "Massachusetts Turnpike"
+          ],
           "facts": [
             "Built 1957",
             "17,712 vehicles a day",
@@ -108428,7 +108677,15 @@
           ],
           "no_follow_through_since": null,
           "unfixed_count": 0,
-          "name": "W Fourth St over Foundry St and MBTA and Amtk",
+          "name": "West Fourth Street Bridge",
+          "official_name": "W Fourth St over Foundry St and MBTA and Amtk",
+          "known_as": [
+            "West Fourth Street Bridge"
+          ],
+          "search_terms": [
+            "West Fourth Street",
+            "West Fourth Street Bridge"
+          ],
           "facts": [
             "Built 1893",
             "14,700 vehicles a day",
@@ -110362,6 +110619,9 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "US-7 S Main St over Housatonic River",
+          "official_name": "US-7 S Main St over Housatonic River",
+          "known_as": [],
+          "search_terms": [],
           "facts": [
             "Built 1959",
             "5,559 vehicles a day",
@@ -112164,6 +112424,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Sycamore St over MBTA/BMRR railroad",
+          "official_name": "Sycamore St over MBTA/BMRR railroad",
+          "known_as": [],
+          "search_terms": [
+            "Sycamore Street"
+          ],
           "facts": [
             "Built 1902",
             "1,160 vehicles a day",
@@ -113919,6 +114184,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Mass Ave connector over Relief",
+          "official_name": "Mass Ave connector over Relief",
+          "known_as": [],
+          "search_terms": [
+            "General Casimir Pulaski Skyway"
+          ],
           "facts": [
             "Built 2000",
             "42,900 vehicles a day",
@@ -115612,6 +115882,12 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Route 109 Spring St over Charles River",
+          "official_name": "Route 109 Spring St over Charles River",
+          "known_as": [],
+          "search_terms": [
+            "Bridge Street",
+            "Spring Street"
+          ],
           "facts": [
             "Built 1861",
             "40,200 vehicles a day",
@@ -116871,6 +117147,12 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Ramp T-A/D over Relief",
+          "official_name": "Ramp T-A/D over Relief",
+          "known_as": [],
+          "search_terms": [
+            "Airport Road - Arrivals Level",
+            "Airport Road - Departures Level"
+          ],
           "facts": [
             "Built 2001",
             "14,400 vehicles a day",
@@ -118676,6 +118958,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Beacon St over MBTA/BMRR railroad",
+          "official_name": "Beacon St over MBTA/BMRR railroad",
+          "known_as": [],
+          "search_terms": [
+            "Beacon Street"
+          ],
           "facts": [
             "Built 1899",
             "14,000 vehicles a day",
@@ -119970,6 +120257,12 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Ramp E-t over ramp S-a",
+          "official_name": "Ramp E-t over ramp S-a",
+          "known_as": [],
+          "search_terms": [
+            "Airport Road - Arrivals Level",
+            "Airport Road - Departures Level"
+          ],
           "facts": [
             "Built 1996",
             "13,360 vehicles a day",
@@ -121367,6 +121660,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Lowell St over MBTA/BMRR railroad",
+          "official_name": "Lowell St over MBTA/BMRR railroad",
+          "known_as": [],
+          "search_terms": [
+            "Lowell Street"
+          ],
           "facts": [
             "Built 2006",
             "6,077 vehicles a day",
@@ -123140,6 +123438,9 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Centre St over AMTRAK/MBTA and Orange Line",
+          "official_name": "Centre St over AMTRAK/MBTA and Orange Line",
+          "known_as": [],
+          "search_terms": [],
           "facts": [
             "Built 1982",
             "5,400 vehicles a day",
@@ -124672,6 +124973,15 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "I-93 ramp Xx over HOV eastbound",
+          "official_name": "I-93 ramp Xx over HOV eastbound",
+          "known_as": [
+            "John F. Fitzgerald Expressway"
+          ],
+          "search_terms": [
+            "James M. Kelly Bridge",
+            "John F. Fitzgerald Expressway",
+            "West Broadway"
+          ],
           "facts": [
             "Built 2001",
             "4,578 vehicles a day",
@@ -126183,6 +126493,14 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "I-93 ramp Mw over HOV eastbound and MBTA Wye",
+          "official_name": "I-93 ramp Mw over HOV eastbound and MBTA Wye",
+          "known_as": [
+            "John F. Fitzgerald Expressway"
+          ],
+          "search_terms": [
+            "Frontage Road",
+            "John F. Fitzgerald Expressway"
+          ],
           "facts": [
             "Built 2001",
             "2,594 vehicles a day",
@@ -127455,6 +127773,14 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "I-93 Rmps X Xe over AMTRAK/MBTA railroad",
+          "official_name": "I-93 Rmps X Xe over AMTRAK/MBTA railroad",
+          "known_as": [
+            "John F. Fitzgerald Expressway"
+          ],
+          "search_terms": [
+            "Albany Street",
+            "John F. Fitzgerald Expressway"
+          ],
           "facts": [
             "Built 2005",
             "2,316 vehicles a day",
@@ -128761,6 +129087,11 @@
           "no_follow_through_since": null,
           "unfixed_count": 0,
           "name": "Route 1 A/RP E-1ASB over I-90 westbound and Route 14",
+          "official_name": "Route 1 A/RP E-1ASB over I-90 westbound and Route 14",
+          "known_as": [],
+          "search_terms": [
+            "Massachusetts Turnpike"
+          ],
           "facts": [
             "Built 2002",
             "Good condition"

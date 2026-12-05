@@ -73,6 +73,10 @@ For each repair still needed:
 - **How much.** Prices come from MassDOT's real 2026 bid results for the same pay item (the range spans the engineer's estimate, the winning bid and the average of the other bids). Where the units line up, it multiplies by the quantity in the report (596 ft of railing at about $38 to $43 per ft, for example). Otherwise it says "needs a quote". These are rough planning ranges, not estimates.
 - **Funding.** The program searches the state's real 5-year funding plan (the STIP) for the bridge's number. Only 7 of the 39 bridges in Poor condition are named in it.
 
+### Names people actually use
+
+The federal records describe bridges in abbreviations ("I 90 WB over HWY PARSONS ST"). Hindsight spells them out ("I-90 westbound over Parsons St"). It also looks up the names of the mapped bridge or road at each location in OpenStreetMap, so bridges appear as **Tobin Bridge**, **Bowker Overpass** or **Mass Pike (I-90) westbound over Parsons St**. Search uses all of these names, so typing "pike bridge" or "tobin" finds the right bridge. The names are saved in `data/external/osm/bridge_names.json` (© OpenStreetMap contributors, ODbL).
+
 ### Step 5: Reword everything in plain language
 
 Inspector wording is precise but hard for most people to follow ("Spalled bridge seat; bearing area reduced"). A translation table, [`config/plain_language.json`](config/plain_language.json), turns each kind of finding into everyday words ("Concrete has broken off where the beams rest on the end wall") and says why it matters. The original wording is always one hover away.
@@ -85,7 +89,7 @@ From templates, the program fills in:
 - for possibly critical problems, a critical-deficiency log and the federal status report that 23 CFR 650.313(q) requires;
 - a follow-up notice when a serious problem from the last report is still there.
 
-An engineer opens a draft, can edit it, and presses **Approve**, which records "approved, not sent".
+An engineer opens a draft, can edit it, and presses **Approve**. The first time, Hindsight asks for the approver's name and role (a stand-in for a real sign-in). Every approval records who approved it, their role and when, marked "approved, not sent". That record shows in the draft's "Reviewed by" stamp and the approvals log, and it can be exported as a CSV for the audit trail.
 
 ### How labels and order are decided
 
@@ -178,6 +182,7 @@ The District Bridge Inspection Engineer checks that a report is correct. The DBE
 | Unit prices | MassDOT 2026 bid results (via organizers) | Real |
 | Funding plan | [MassDOT FFY 2026–2030 STIP, Revision 10](https://www.mass.gov/doc/ffy-2026-2030-stip-investments-report-highway-as-of-832026/download) | Real |
 | Bridge photos | Satellite view from Esri World Imagery, centred on each bridge's federal coordinates | Real |
+| Everyday bridge and road names | OpenStreetMap, within 60 m of each bridge | Real |
 
 The simulated records are not real bridge conditions.
 

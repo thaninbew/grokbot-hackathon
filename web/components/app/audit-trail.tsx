@@ -73,7 +73,7 @@ export function AuditProvider({ children }: { children: React.ReactNode }) {
             <AuditRecordBody key={record.record_id} r={record} d={decisionFor(record, approvedAt)} />
           ) : (
             <SheetHeader>
-              <SheetTitle>Audit trail</SheetTitle>
+              <SheetTitle>AI Audit</SheetTitle>
               <SheetDescription>No record with id {openId} in audit.json.</SheetDescription>
             </SheetHeader>
           )}
@@ -93,7 +93,7 @@ export function AuditButton({ recordId, className }: { recordId: string | null |
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Audit trail"
+          aria-label="AI Audit"
           data-audit-id={recordId}
           onClick={() => open(recordId)}
           className={cn("size-6 shrink-0 text-muted-foreground hover:text-foreground", className)}
@@ -101,7 +101,7 @@ export function AuditButton({ recordId, className }: { recordId: string | null |
           <ReceiptTextIcon className="size-3.5" aria-hidden="true" />
         </Button>
       </TooltipTrigger>
-      <TooltipContent>Audit trail</TooltipContent>
+      <TooltipContent>AI Audit</TooltipContent>
     </Tooltip>
   )
 }
@@ -188,7 +188,7 @@ function AuditRecordBody({ r, d }: { r: LlmAuditRecord; d: EffectiveDecision }) 
           </Badge>
           <DecisionBadge d={d} />
         </div>
-        <SheetTitle>Audit trail</SheetTitle>
+        <SheetTitle>AI Audit</SheetTitle>
         <SheetDescription className="text-[0.8125rem] leading-relaxed text-foreground">{summaryLine(r, d)}</SheetDescription>
       </SheetHeader>
       <div className="min-h-0 flex-1 divide-y overflow-y-auto px-4 pb-6">

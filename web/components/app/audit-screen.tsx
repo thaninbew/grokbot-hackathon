@@ -99,7 +99,7 @@ function AuditList() {
           <InputGroupAddon>
             <SearchIcon aria-hidden="true" />
           </InputGroupAddon>
-          <InputGroupInput placeholder="Search" aria-label="Search audit trail" value={q} onChange={(e) => setQ(e.target.value)} />
+          <InputGroupInput placeholder="Search" aria-label="Search AI Audit" value={q} onChange={(e) => setQ(e.target.value)} />
         </InputGroup>
         <Filter label="Bridges" value={bridge} onChange={setBridge} options={uniq(records.flatMap((r) => r.bdepts ?? [])).map((b) => [b, b])} />
         <Filter label="Purposes" value={purpose} onChange={setPurpose} options={uniq(records.map((r) => r.purpose)).map((p) => [p, p])} />
@@ -172,7 +172,7 @@ export function AuditScreen() {
               <ArrowLeftIcon aria-hidden="true" />
             </Link>
           </Button>
-          <h1 className="text-xl font-semibold tracking-tight">Audit trail</h1>
+          <h1 className="text-xl font-semibold tracking-tight">AI Audit</h1>
           <span className="hidden text-sm text-muted-foreground sm:inline">Every LLM call, newest first</span>
           <div className="ml-auto">
             <ThemeToggle />

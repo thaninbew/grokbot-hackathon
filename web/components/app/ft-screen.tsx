@@ -150,7 +150,7 @@ export function FtScreen() {
         <div className="ml-auto flex items-center gap-1">
           <Button asChild variant="ghost" size="sm">
             <Link href="/audit">
-              <ReceiptTextIcon aria-hidden="true" /> Audit
+              <ReceiptTextIcon aria-hidden="true" /> AI Audit
             </Link>
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setLogOpen(true)}>

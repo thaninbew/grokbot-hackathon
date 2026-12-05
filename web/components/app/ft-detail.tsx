@@ -1,34 +1,160 @@
 "use client"
 
-import { BanknoteIcon, CalendarClockIcon, FileTextIcon, HardHatIcon } from "lucide-react"
-import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
+import {
+  ArrowRightIcon,
+  BanknoteIcon,
+  CalendarIcon,
+  CheckIcon,
+  ClockIcon,
+  FileTextIcon,
+  HardHatIcon,
+  HistoryIcon,
+  MinusIcon,
+  SearchCheckIcon,
+  TriangleAlertIcon,
+  WrenchIcon,
+  XIcon,
+} from "lucide-react"
+import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts"
 
-import { AiNote, AuditButton } from "@/components/app/audit-trail"
-import { AttentionBadge, SourceLink, StatusBadge } from "@/components/app/ft-bits"
+import { AiNote } from "@/components/app/audit-trail"
+import { SourceLink, StatusBadge } from "@/components/app/ft-bits"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
-import { Separator } from "@/components/ui/separator"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import type { BridgeView, Comparison, Draft, Flag } from "@/lib/contract"
-import { DRAFT_KIND, STATUS_ORDER, findingIndex, money, sourceHref } from "@/lib/ft"
+import type { BridgeView, Comparison, Draft, Finding, Flag, WorkOrder } from "@/lib/contract"
+import {
+  DRAFT_ACTION,
+  DRAFT_KIND,
+  STATUS_ORDER,
+  findingIndex,
+  monthYear,
+  photoOf,
+  plainOf,
+  sourceHref,
+  type PlainProblem,
+  type PlainStat,
+} from "@/lib/ft"
 import { cn } from "@/lib/utils"
 
-const CONDITION = { G: "Good", F: "Fair", P: "Poor" } as const
+const STAT_ICON = { alert: TriangleAlertIcon, history: HistoryIcon, clock: ClockIcon, banknote: BanknoteIcon } as const
+const TONE_TEXT: Record<string, string> = {
+  critical: "text-critical-fg",
+  warning: "text-warning-fg",
+  success: "text-success-fg",
+}
 
-function Stat({ label, value }: { label: string; value: React.ReactNode }) {
+function StatTile({ s }: { s: PlainStat }) {
+  const Icon = STAT_ICON[s.icon]
   return (
-    <div className="flex min-w-0 flex-col">
-      <span className="text-xs text-muted-foreground">{label}</span>
-      <span className="truncate font-mono text-[0.8125rem] font-medium">{value}</span>
+    <div className="flex flex-col gap-1 rounded-xl bg-foreground/[0.04] p-3">
+      <Icon className={cn("size-4", s.tone ? TONE_TEXT[s.tone] : "text-muted-foreground")} aria-hidden="true" />
+      <span className={cn("text-xl leading-tight font-bold tracking-tight tabular-nums", s.tone && TONE_TEXT[s.tone])}>
+        {s.value}
+      </span>
+      <span className="text-xs leading-tight text-muted-foreground">{s.label}</span>
     </div>
   )
 }
 
+function Section({ title, icon: Icon, children, className }: { title: string; icon: React.ElementType; children: React.ReactNode; className?: string }) {
+  return (
+    <section className={cn("flex flex-col gap-3 border-t px-5 py-5", className)}>
+      <h3 className="flex items-center gap-2 text-base font-semibold tracking-tight">
+        <Icon className="size-4 text-muted-foreground" aria-hidden="true" />
+        {title}
+      </h3>
+      {children}
+    </section>
+  )
+}
+
+const DOT: Record<string, string> = {
+  report: "bg-foreground",
+  work: "bg-success",
+  related: "bg-muted-foreground",
+  pending: "border-2 border-muted-foreground bg-background",
+}
+
+function Timeline({ p }: { p: PlainProblem }) {
+  const events = p.timeline
+  if (events.length < 2 && !p.waiting) return null
+  const stillOpen = !p.fixed_since_first
+  return (
+    <ol className="flex flex-wrap items-start gap-y-2 pt-1">
+      {events.map((e, i) => (
+        <li key={i} className="flex items-start">
+          <div className="flex w-[5.5rem] flex-col gap-1">
+            <span className="flex items-center">
+              <span className={cn("size-2.5 shrink-0 rounded-full", DOT[e.kind])} />
+              {i < events.length - 1 || stillOpen ? <span className="mx-1 h-px flex-1 bg-border" /> : null}
+            </span>
+            <span className="text-[0.6875rem] font-medium">{monthYear(e.date)}</span>
+            <span className="line-clamp-2 text-[0.6875rem] leading-tight text-muted-foreground">
+              {e.kind === "report" ? e.text : e.text.replace(/ \(WO-[^)]+\)/, "")}
+            </span>
+          </div>
+        </li>
+      ))}
+      {stillOpen ? (
+        <li className="flex w-[5.5rem] flex-col gap-1">
+          <span className="size-2.5 rounded-full bg-warning" />
+          <span className="text-[0.6875rem] font-medium">Today</span>
+          <span className="text-[0.6875rem] leading-tight text-muted-foreground">Still waiting</span>
+        </li>
+      ) : null}
+    </ol>
+  )
+}
+
+function FlagNotes({ flags }: { flags: Flag[] }) {
+  const explained = flags.filter((fl) => fl.explanation)
+  if (!explained.length) return null
+  return (
+    <div className="flex flex-col gap-1.5">
+      {explained.map((fl, i) => (
+        <AiNote key={i} text={fl.explanation ?? ""} recordId={fl.audit_record_id} />
+      ))}
+    </div>
+  )
+}
+
+function ProblemRow({ p, flags }: { p: PlainProblem; flags: Flag[] }) {
+  const repeated = p.status !== "NEW" && p.status !== "NO_PRIOR_REPORT"
+  return (
+    <li className="flex flex-col gap-1.5 py-4 first:pt-0 last:pb-0">
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge variant={p.tone}>
+          {p.tone === "critical" ? <TriangleAlertIcon data-icon="inline-start" aria-hidden="true" /> : null}
+          {p.tag}
+        </Badge>
+        {p.waiting ? (
+          <span className={cn("flex items-center gap-1 text-xs font-semibold", repeated ? "text-warning-fg" : "text-muted-foreground")}>
+            <ClockIcon className="size-3.5" aria-hidden="true" /> Waiting {p.waiting}
+          </span>
+        ) : null}
+      </div>
+      <p className="text-[0.9375rem] leading-snug font-medium">{p.problem}</p>
+      {p.why ? <p className="text-sm text-muted-foreground">{p.why}</p> : null}
+      <FlagNotes flags={flags.filter((fl) => fl.finding_id === p.finding_id)} />
+      <p className="flex gap-1.5 text-[0.8125rem] leading-snug">
+        <HistoryIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <span>{p.history}</span>
+      </p>
+      {repeated ? <Timeline p={p} /> : null}
+      {p.source ? <SourceLink source={{ ...p.source, quote: `Inspector wrote: “${p.inspector_words}”` }} /> : null}
+    </li>
+  )
+}
+
+// ------------------------------------------------------------------ engineers ---------
+
 const chartConfig = {
-  deck: { label: "Deck", color: "var(--chart-1)" },
-  superstructure: { label: "Super", color: "var(--warning)" },
-  substructure: { label: "Sub", color: "var(--muted-foreground)" },
+  deck: { label: "Deck (road surface)", color: "var(--chart-1)" },
+  superstructure: { label: "Beams", color: "var(--warning)" },
+  substructure: { label: "Supports", color: "var(--muted-foreground)" },
 } satisfies ChartConfig
 
 function RatingChart({ v }: { v: BridgeView }) {
@@ -42,156 +168,208 @@ function RatingChart({ v }: { v: BridgeView }) {
     }))
   if (data.length < 2) return null
   return (
-    <div className="flex flex-col gap-1">
-      <span className="text-xs text-muted-foreground">NBI ratings (0–9)</span>
-      <ChartContainer config={chartConfig} className="aspect-auto h-28 w-full">
+    <div className="flex flex-col gap-2">
+      <p className="text-sm font-medium">Condition ratings over time</p>
+      <p className="text-xs text-muted-foreground">
+        Federal inspectors score each main part of the bridge from 0 (failed) to 9 (excellent). Below the dashed line
+        (4 or lower) a part counts as Poor.
+      </p>
+      <ChartContainer config={chartConfig} className="aspect-auto h-32 w-full">
         <LineChart data={data} margin={{ left: -28, right: 4, top: 4, bottom: 0 }}>
           <CartesianGrid vertical={false} />
           <XAxis dataKey="year" tickLine={false} axisLine={false} fontSize={10} />
           <YAxis domain={[2, 9]} ticks={[3, 5, 7, 9]} tickLine={false} axisLine={false} fontSize={10} />
+          <ReferenceLine y={4.5} stroke="var(--critical)" strokeDasharray="4 4" />
           <ChartTooltip content={<ChartTooltipContent />} />
           {Object.keys(chartConfig).map((k) => (
             <Line key={k} dataKey={k} type="stepAfter" stroke={`var(--color-${k})`} strokeWidth={2} dot={false} isAnimationActive={false} />
           ))}
         </LineChart>
       </ChartContainer>
+      <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+        {Object.entries(chartConfig).map(([k, c]) => (
+          <span key={k} className="flex items-center gap-1.5">
+            <span className="h-0.5 w-3 rounded" style={{ background: c.color }} />
+            {c.label}
+          </span>
+        ))}
+      </div>
     </div>
   )
 }
 
-function FlagNotes({ flags }: { flags: Flag[] }) {
-  const explained = flags.filter((fl) => fl.explanation)
-  if (!explained.length) return null
+function Cell({ label, f }: { label: string; f: Finding | undefined }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      {explained.map((fl, i) => (
-        <AiNote key={i} label={fl.plain_text} text={fl.explanation ?? ""} recordId={fl.audit_record_id} />
-      ))}
+    <div className="flex min-w-0 flex-col gap-0.5">
+      <span className="text-[0.6875rem] font-medium text-muted-foreground uppercase">{label}</span>
+      {f ? (
+        <>
+          <span className="text-xs leading-snug">{f.description}</span>
+          <span className="text-[0.6875rem] text-muted-foreground">
+            {f.severity} · {f.urgency}
+            {f.qty != null ? ` · ${f.qty} ${f.qty_unit}` : ""}
+          </span>
+        </>
+      ) : (
+        <span className="flex items-center gap-1 text-xs text-muted-foreground">
+          <MinusIcon className="size-3" aria-hidden="true" /> Not listed
+        </span>
+      )}
     </div>
   )
 }
 
-function FindingRow({ c, idx, flags }: { c: Comparison; idx: ReturnType<typeof findingIndex>; flags: Flag[] }) {
-  const f = idx[c.current_finding_id ?? c.prior_finding_id ?? ""]
-  if (!f) return null
-  const showNotes = (c.change_notes ?? []).filter((n) => !n.startsWith("Same as") && !n.startsWith("No earlier"))
+function ComparisonRow({ c, idx, wos, prevDate, curDate }: { c: Comparison; idx: Record<string, Finding>; wos: Record<string, WorkOrder>; prevDate?: string | null; curDate?: string | null }) {
+  const cur = c.current_finding_id ? idx[c.current_finding_id] : undefined
+  const prev = c.prior_finding_id ? idx[c.prior_finding_id] : undefined
+  const done = (c.matched_work_order_ids ?? []).map((id) => wos[id]).filter(Boolean)
+  const related = ((c.extra?.related_work_order_ids as string[] | undefined) ?? []).map((id) => wos[id]).filter(Boolean)
   return (
-    <li className="flex flex-col gap-1.5 py-3">
+    <li className="flex flex-col gap-2 py-3">
       <div className="flex items-center gap-2">
         <StatusBadge status={c.status} />
-        {f.severity ? (
-          <Badge variant={f.severity === "Critical" ? "critical" : "outline"}>
-            {f.severity} · {f.urgency}
-          </Badge>
-        ) : null}
+        <span className="text-xs text-muted-foreground">{(cur ?? prev)?.element}</span>
+        {c.similarity ? <span className="ml-auto text-[0.6875rem] text-muted-foreground">{Math.round(c.similarity)}% same wording</span> : null}
       </div>
-      <p className="text-[0.8125rem]">
-        <span className="font-medium">{f.element}: </span>
-        {f.description}
-        {f.qty != null ? <span className="font-mono text-muted-foreground"> ({f.qty} {f.qty_unit})</span> : null}
-      </p>
-      {showNotes.length ? <p className="text-xs font-medium">{showNotes.join(" · ")}</p> : null}
-      {c.work_order_note && c.status !== "RESOLVED" ? (
-        <p className="text-xs text-muted-foreground">{c.work_order_note}</p>
-      ) : null}
-      <FlagNotes flags={flags.filter((fl) => fl.finding_id === f.finding_id)} />
-      {f.source ? <SourceLink source={f.source} /> : null}
+      <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-start gap-2">
+        <Cell label={prevDate ? monthYear(prevDate) : "Earlier"} f={prev} />
+        <ArrowRightIcon className="mt-4 size-3 text-muted-foreground" aria-hidden="true" />
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <span className="text-[0.6875rem] font-medium text-muted-foreground uppercase">Repairs</span>
+          {done.length ? (
+            done.map((w) => (
+              <span key={w.work_order_id} className="flex gap-1 text-xs leading-snug">
+                <CheckIcon className="mt-0.5 size-3 shrink-0 text-success-fg" aria-hidden="true" />
+                {monthYear(w.date_opened)} · {w.work_type}
+              </span>
+            ))
+          ) : c.prior_finding_id ? (
+            <span className="flex gap-1 text-xs leading-snug text-muted-foreground">
+              <XIcon className="mt-0.5 size-3 shrink-0" aria-hidden="true" /> None logged
+            </span>
+          ) : (
+            <span className="text-xs text-muted-foreground">Not checked</span>
+          )}
+          {related.map((w) => (
+            <span key={w.work_order_id} className="text-[0.6875rem] text-muted-foreground">
+              Related: {w.work_type} ({monthYear(w.date_opened)})
+            </span>
+          ))}
+        </div>
+        <ArrowRightIcon className="mt-4 size-3 text-muted-foreground" aria-hidden="true" />
+        <Cell label={curDate ? monthYear(curDate) : "Latest"} f={cur} />
+      </div>
+      {cur?.source ? <SourceLink source={cur.source} /> : prev?.source ? <SourceLink source={prev.source} /> : null}
     </li>
   )
 }
+
+// ------------------------------------------------------------------ panel ---------
 
 export function FtDetail({
   view: v,
   approved,
   onOpenDraft,
-  className,
+  onClose,
 }: {
   view: BridgeView
   approved: Set<string>
   onOpenDraft: (d: Draft) => void
-  className?: string
+  onClose: () => void
 }) {
-  const b = v.bridge
+  const p = plainOf(v)
+  const photo = photoOf(v)
   const idx = findingIndex(v)
+  const wos = Object.fromEntries((v.work_orders ?? []).map((w) => [w.work_order_id, w]))
   const drafts = v.drafts ?? []
   const draftById = Object.fromEntries(drafts.map((d) => [d.draft_id, d]))
-  const comparisons = [...(v.comparisons ?? [])].sort(
-    (a, z) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(z.status)
-  )
-  const uniq = <T extends { work_type?: string | null }>(xs: T[]) => xs.filter((x, i) => xs.findIndex((y) => y.work_type === x.work_type) === i)
-  const prices = uniq(v.prices ?? [])
-  const crews = uniq(v.crew_matches ?? [])
   const reportHref = sourceHref(v.current_report?.source)
+  const major = p?.problems.filter((x) => !x.minor) ?? []
+  const minor = p?.problems.filter((x) => x.minor) ?? []
+  const urgent = p?.problems.find((x) => x.tone === "critical")
+  const comparisons = [...(v.comparisons ?? [])].sort((a, z) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(z.status))
+  const checks = (v.flags ?? []).filter((f) => ["EXTRACTED_RATING_DIFFERS_FROM_NBI", "RATING_FINDING_MISMATCH", "INSPECTOR_NOTED_INCONSISTENCY", "URGENCY_SEVERITY_MISMATCH", "NO_RULE_FOR_FINDING"].includes(f.code))
   const flags = v.flags ?? []
-  const fundingTone = v.funding?.match_type === "NAMED" ? "success" : v.funding?.match_type === "POSSIBLY_RELATED" ? "warning" : "critical"
+  const fundTone = p?.funding.status === "in_plan" ? "success" : p?.funding.status === "maybe" ? "warning" : "critical"
 
   return (
-    <aside aria-label="Bridge detail" className={cn("glass z-10 flex min-h-0 flex-col rounded-2xl", className)}>
-      <div className="flex flex-col gap-3 p-4 pb-2">
-        <div className="flex items-center gap-2">
-          <AttentionBadge attention={v.attention ?? "NONE"} />
-          <span className="font-mono text-xs text-muted-foreground">{b.bdept}</span>
-          {reportHref ? (
-            <Button asChild variant="ghost" size="sm" className="ml-auto h-7 px-2 text-xs">
-              <a href={reportHref} target="_blank" rel="noreferrer">
-                <FileTextIcon aria-hidden="true" /> Report
-              </a>
-            </Button>
-          ) : null}
-        </div>
-        <div>
-          <h3 className="text-lg leading-tight font-semibold tracking-tight">{b.facility_carried}</h3>
-          <p className="text-[0.8125rem] text-muted-foreground">
-            over {b.feature_intersected} · {b.town}
-          </p>
-        </div>
-        <div className="grid grid-cols-4 gap-2">
-          <Stat label="Condition" value={b.condition ? CONDITION[b.condition] : "—"} />
-          <Stat label="Daily traffic" value={b.adt?.toLocaleString() ?? "—"} />
-          <Stat label="Inspected" value={v.current_report?.inspection_date ?? "—"} />
-          <Stat label="Prior" value={v.prior_report?.inspection_date ?? "none"} />
-        </div>
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex items-center gap-1 border-b px-3 py-2">
+        {reportHref ? (
+          <Button asChild variant="ghost" size="sm">
+            <a href={reportHref} target="_blank" rel="noreferrer">
+              <FileTextIcon aria-hidden="true" /> Inspection report
+            </a>
+          </Button>
+        ) : null}
+        <Button variant="ghost" size="icon-sm" className="ml-auto" onClick={onClose} aria-label="Close">
+          <XIcon aria-hidden="true" />
+        </Button>
       </div>
 
-      <Tabs defaultValue="next" className="min-h-0 flex-1 gap-0">
-        <TabsList className="mx-4 grid grid-cols-4">
-          <TabsTrigger value="next">Next</TabsTrigger>
-          <TabsTrigger value="findings">Findings</TabsTrigger>
-          <TabsTrigger value="plan">Plan</TabsTrigger>
-          <TabsTrigger value="drafts">Drafts {drafts.length ? `(${drafts.length})` : ""}</TabsTrigger>
-        </TabsList>
+      <div id="ft-detail-scroll" className="min-h-0 flex-1 overflow-y-auto">
+        <div className="flex flex-col gap-4 px-5 pt-4 pb-5">
+          {photo ? (
+            <figure className="relative overflow-hidden rounded-xl">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static local file */}
+              <img src={photo.src} alt={`Satellite view of ${p?.name ?? "the bridge"}`} width={640} height={360} className="aspect-[2/1] w-full object-cover" />
+              <figcaption className="absolute right-2 bottom-2 rounded bg-black/55 px-1.5 py-0.5 text-[0.625rem] text-white">
+                {photo.credit}
+              </figcaption>
+            </figure>
+          ) : null}
+          <div className="flex flex-col gap-1">
+            <h2 className="text-xl leading-tight font-semibold tracking-tight">{p?.name}</h2>
+            <p className="text-sm text-muted-foreground">
+              {v.bridge.town} · Bridge {v.bridge.bdept} · {p?.facts.join(" · ")}
+            </p>
+          </div>
 
-        <TabsContent value="next" className="min-h-0 overflow-y-auto px-4 pb-4">
-          {(v.next_steps ?? []).length === 0 ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">Nothing open on this bridge.</p>
-          ) : (
-            <ol className="flex flex-col divide-y">
-              {(v.next_steps ?? []).map((s) => (
-                <li key={s.step_no} className="flex gap-3 py-3">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background">
-                    {s.step_no}
+          {urgent ? (
+            <Alert className="border-critical/30 bg-critical-tint text-critical-fg">
+              <TriangleAlertIcon aria-hidden="true" />
+              <AlertTitle>Needs attention today</AlertTitle>
+              <AlertDescription className="text-critical-fg">{urgent.problem}</AlertDescription>
+            </Alert>
+          ) : null}
+
+          {p ? (
+            <div className="grid grid-cols-2 gap-2">
+              {p.stats.map((s) => (
+                <StatTile key={s.icon} s={s} />
+              ))}
+            </div>
+          ) : null}
+
+          <div className="flex flex-col gap-2 text-[0.9375rem] leading-relaxed">
+            {(p?.summary ?? [])
+              .filter((s) => !urgent || !s.startsWith(urgent.problem))
+              .map((s) => (
+                <p key={s}>{s}</p>
+              ))}
+          </div>
+        </div>
+
+        {p && p.steps.length ? (
+          <Section title="What to do next" icon={CalendarIcon}>
+            <ol className="flex flex-col gap-4">
+              {p.steps.map((s, i) => (
+                <li key={i} className="flex gap-3">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
+                    {i + 1}
                   </span>
-                  <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                    <div className="flex items-start gap-1">
-                      <p className="flex-1 text-sm font-semibold">{s.action}</p>
-                      <AuditButton recordId={s.audit_record_id} />
-                    </div>
-                    <p className="text-[0.8125rem] text-muted-foreground">{s.reason}</p>
-                    {(() => {
-                      const fl = flags.find((x) => x.explanation && x.finding_id && (s.finding_ids ?? []).includes(x.finding_id))
-                      return fl ? <AiNote label="Why flagged:" text={fl.explanation ?? ""} recordId={fl.audit_record_id} /> : null
-                    })()}
-                    {(s.evidence ?? []).slice(0, 1).map((e, i) => (
-                      <SourceLink key={i} source={e} />
-                    ))}
-                    {(s.draft_ids ?? []).length ? (
-                      <div className="flex flex-wrap gap-1.5 pt-0.5">
-                        {(s.draft_ids ?? []).map((id) =>
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <p className="text-[0.9375rem] leading-snug font-semibold">{s.text}</p>
+                    <p className="text-sm text-muted-foreground">
+                      <span className="font-medium text-foreground">{s.when}.</span> {s.why}
+                    </p>
+                    {s.draft_ids.length ? (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {s.draft_ids.map((id) =>
                           draftById[id] ? (
-                            <Button key={id} variant="outline" size="sm" className="h-7 text-xs" onClick={() => onOpenDraft(draftById[id])}>
-                              <FileTextIcon aria-hidden="true" />
-                              {DRAFT_KIND[draftById[id].kind]}
-                              {approved.has(id) ? " · approved" : ""}
+                            <Button key={id} variant="outline" size="sm" onClick={() => onOpenDraft(draftById[id])}>
+                              {approved.has(id) ? <CheckIcon aria-hidden="true" /> : <FileTextIcon aria-hidden="true" />}
+                              {approved.has(id) ? `${DRAFT_KIND[draftById[id].kind]} approved` : DRAFT_ACTION[draftById[id].kind]}
                             </Button>
                           ) : null
                         )}
@@ -201,109 +379,149 @@ export function FtDetail({
                 </li>
               ))}
             </ol>
-          )}
-        </TabsContent>
+          </Section>
+        ) : null}
 
-        <TabsContent value="findings" className="min-h-0 overflow-y-auto px-4 pb-4">
-          <div className="flex flex-col gap-3 pt-3">
-            <RatingChart v={v} />
-            <FlagNotes flags={flags.filter((fl) => !fl.finding_id)} />
-          </div>
-          <ul className="flex flex-col divide-y">
-            {comparisons.map((c, i) => (
-              <FindingRow key={i} c={c} idx={idx} flags={flags} />
-            ))}
-          </ul>
-        </TabsContent>
-
-        <TabsContent value="plan" className="min-h-0 overflow-y-auto px-4 pb-4">
-          <section className="flex flex-col gap-1.5 py-3">
-            <h4 className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase">
-              <BanknoteIcon className="size-3.5" aria-hidden="true" /> Funding
-            </h4>
-            <div className="flex items-start gap-2">
-              <Badge variant={fundingTone}>
-                {v.funding?.match_type === "NAMED" ? "In STIP" : v.funding?.match_type === "POSSIBLY_RELATED" ? "Maybe" : "Unfunded"}
-              </Badge>
-              <p className="text-[0.8125rem]">{v.funding?.plain_text}</p>
-            </div>
-            {(v.funding?.projects ?? []).slice(0, 2).map((p) => (
-              <div key={p.project_id} className="flex flex-col gap-0.5 rounded-lg bg-foreground/[0.04] p-2">
-                <p className="text-xs">
-                  <span className="font-mono">{p.project_id}</span> · {p.description}
-                </p>
-                <p className="font-mono text-xs text-muted-foreground">
-                  {money(p.total_programmed_funds)} programmed · {String((p.extra?.years as number[] | undefined)?.join(", ") ?? p.year)}
-                </p>
-                {p.source ? <SourceLink source={p.source} /> : null}
-              </div>
-            ))}
-          </section>
-          <Separator />
-          <section className="flex flex-col gap-2 py-3">
-            <h4 className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase">
-              <BanknoteIcon className="size-3.5" aria-hidden="true" /> Planning prices
-            </h4>
-            {prices.length === 0 ? <p className="text-[0.8125rem] text-muted-foreground">No open repairs to price.</p> : null}
-            {prices.map((p) => (
-              <div key={p.finding_id} className="flex flex-col gap-0.5">
-                <p className="text-[0.8125rem] font-medium">{p.work_type}</p>
-                <p className="text-xs">{p.plain_text}</p>
-                {p.basis_note ? <p className="text-xs text-muted-foreground">{p.basis_note}</p> : null}
-                {(p.sources ?? []).slice(0, 1).map((s, i) => (
-                  <SourceLink key={i} source={s} />
-                ))}
-              </div>
-            ))}
-            <p className="text-xs text-muted-foreground">Planning-level, not an estimate.</p>
-          </section>
-          <Separator />
-          <section className="flex flex-col gap-2 py-3">
-            <h4 className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase">
-              <HardHatIcon className="size-3.5" aria-hidden="true" /> Crews
-            </h4>
-            {crews.map((c) => (
-              <div key={c.finding_id} className="flex flex-col gap-0.5">
-                <p className="text-[0.8125rem] font-medium">{c.work_type}</p>
-                <p className="flex items-center gap-1.5 text-xs">
-                  <CalendarClockIcon className="size-3.5" aria-hidden="true" />
-                  {c.plain_text}
-                  {c.est_hours_median ? <span className="text-muted-foreground"> · ~{c.est_hours_median} h</span> : null}
-                </p>
-                {(c.blockers ?? []).map((x) => (
-                  <p key={x} className="text-xs text-muted-foreground">{x}</p>
-                ))}
-              </div>
-            ))}
-            {crews.length === 0 ? <p className="text-[0.8125rem] text-muted-foreground">No crew needed.</p> : null}
-          </section>
-        </TabsContent>
-
-        <TabsContent value="drafts" className="min-h-0 overflow-y-auto px-4 pb-4">
-          {drafts.length === 0 ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">No paperwork needed.</p>
+        <Section title="What needs fixing" icon={WrenchIcon}>
+          {major.length === 0 && minor.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Nothing open on this bridge.</p>
           ) : (
             <ul className="flex flex-col divide-y">
-              {drafts.map((d) => (
-                <li key={d.draft_id}>
-                  <Button
-                    variant="ghost"
-                    onClick={() => onOpenDraft(d)}
-                    className="h-auto w-full justify-start gap-3 rounded-lg px-2 py-2.5 text-left font-normal"
-                  >
-                    <FileTextIcon className="text-muted-foreground" aria-hidden="true" />
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate text-[0.8125rem] font-medium">{d.title}</span>
-                      <span className="font-mono text-xs text-muted-foreground">{d.draft_id}</span>
-                    </span>
-                    {approved.has(d.draft_id) ? <Badge variant="success">Approved</Badge> : <Badge variant="outline">{DRAFT_KIND[d.kind]}</Badge>}
-                  </Button>
-                </li>
+              {major.map((x) => (
+                <ProblemRow key={x.finding_id} p={x} flags={flags} />
               ))}
             </ul>
           )}
-        </TabsContent>
-      </Tabs>
-    </aside>
+          {minor.length ? (
+            <Accordion type="single" collapsible>
+              <AccordionItem value="minor" className="border-b-0">
+                <AccordionTrigger className="py-2 text-sm text-muted-foreground">
+                  {minor.length} smaller upkeep item{minor.length > 1 ? "s" : ""}
+                </AccordionTrigger>
+                <AccordionContent>
+                  <ul className="flex flex-col divide-y">
+                    {minor.map((x) => (
+                      <ProblemRow key={x.finding_id} p={x} flags={flags} />
+                    ))}
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          ) : null}
+        </Section>
+
+        {p && p.plan.length ? (
+          <Section title="The plan" icon={HardHatIcon}>
+            <ul className="flex flex-col divide-y">
+              {p.plan.map((r) => (
+                <li key={r.work_type} className="flex flex-col gap-0.5 py-3 first:pt-0">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="text-[0.9375rem] font-medium">{r.fix}</span>
+                    <span className={cn("shrink-0 text-sm tabular-nums", r.cost.startsWith("$") ? "font-mono font-semibold" : "text-muted-foreground")} title={r.cost_detail}>
+                      {r.cost}
+                    </span>
+                  </div>
+                  <span className="text-sm text-muted-foreground">
+                    {r.who} · earliest {r.when}
+                  </span>
+                  {r.notes.length ? <span className="text-xs text-muted-foreground">{r.notes.join(" · ")}</span> : null}
+                </li>
+              ))}
+            </ul>
+            {p.plan_total ? (
+              <p className="text-sm">
+                <span className="font-medium">Priced so far: {p.plan_total.text}</span>
+                <span className="text-muted-foreground">
+                  {" "}
+                  ({p.plan_total.priced} of {p.plan_total.of} repairs; the rest need a quote)
+                </span>
+              </p>
+            ) : null}
+            <div className="flex items-start gap-2 rounded-lg bg-foreground/[0.04] p-3">
+              <BanknoteIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <div className="flex flex-col gap-1">
+                <Badge variant={fundTone}>{p.funding.label}</Badge>
+                <p className="text-sm">{p.funding.text}</p>
+                {p.funding.detail ? (
+                  <p className="text-xs text-muted-foreground">
+                    Project {p.funding.project_id}: {p.funding.detail}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Costs are rough ranges from MassDOT&apos;s 2026 bid results, not estimates. Crew dates come from the
+              district&apos;s crew calendar.
+            </p>
+          </Section>
+        ) : null}
+
+        <Accordion type="single" collapsible className="border-t px-5">
+          <AccordionItem value="eng" className="border-b-0">
+            <AccordionTrigger className="text-sm">
+              <span className="flex items-center gap-2">
+                <SearchCheckIcon className="size-4 text-muted-foreground" aria-hidden="true" /> How Hindsight decided (for engineers)
+              </span>
+            </AccordionTrigger>
+            <AccordionContent className="flex flex-col gap-5">
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Hindsight lines up the{" "}
+                <span className="font-medium text-foreground">{monthYear(v.prior_report?.inspection_date) || "previous"}</span> report
+                with the <span className="font-medium text-foreground">{monthYear(v.current_report?.inspection_date)}</span> report,
+                problem by problem. Two entries count as the same problem when they are on the same part of the bridge and
+                at least 85% of the wording matches. It then checks the repair log for matching work in between. Each row
+                below reads left to right: before, repairs, after.
+              </p>
+              <ul className="flex flex-col divide-y">
+                {comparisons.map((c, i) => (
+                  <ComparisonRow
+                    key={i}
+                    c={c}
+                    idx={idx}
+                    wos={wos}
+                    prevDate={v.prior_report?.inspection_date}
+                    curDate={v.current_report?.inspection_date}
+                  />
+                ))}
+              </ul>
+              <RatingChart v={v} />
+              {checks.length ? (
+                <div className="flex flex-col gap-1.5">
+                  <p className="text-sm font-medium">Data checks</p>
+                  <p className="text-xs text-muted-foreground">Places where the paperwork disagrees with itself or with federal records.</p>
+                  <ul className="flex flex-col gap-1.5">
+                    {checks.map((f, i) => (
+                      <li key={i} className="flex flex-col gap-1">
+                        <span className="flex gap-1.5 text-xs leading-snug">
+                          <TriangleAlertIcon className="mt-0.5 size-3 shrink-0 text-warning-fg" aria-hidden="true" />
+                          {f.plain_text}
+                        </span>
+                        {!f.finding_id && f.explanation ? <AiNote text={f.explanation} recordId={f.audit_record_id} /> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {drafts.length ? (
+                <div className="flex flex-col gap-1.5">
+                  <p className="text-sm font-medium">All draft paperwork</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {drafts.map((d) => (
+                      <Button key={d.draft_id} variant="outline" size="sm" onClick={() => onOpenDraft(d)}>
+                        <FileTextIcon aria-hidden="true" /> {d.title}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        <p className="px-5 pt-2 pb-6 text-xs text-muted-foreground">
+          Inspection findings, work orders and crews are simulated hackathon data. Ratings, prices and funding are public
+          records.
+        </p>
+      </div>
+    </div>
   )
 }

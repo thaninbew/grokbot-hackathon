@@ -90,7 +90,7 @@ function AuditList() {
         <Total n={rows.length} label="calls" />
         <Total n={tok.toLocaleString()} label="tokens" />
         <Total n={usd(cost)} label="cost" />
-        <Button className="ml-auto" disabled={rows.length === 0} onClick={() => downloadText("follow-through-llm-audit.csv", auditToCsv(rows, approvedAt))}>
+        <Button className="ml-auto" disabled={rows.length === 0} onClick={() => downloadText("hindsight-ai-audit.csv", auditToCsv(rows, approvedAt))}>
           <DownloadIcon aria-hidden="true" /> Export CSV
         </Button>
       </div>

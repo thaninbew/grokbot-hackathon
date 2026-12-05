@@ -12,7 +12,6 @@ from followthrough.models import (
     FundingMatchType, NextStep, PriceEstimate, Report, Severity, SourceLabel, SourceRef, Urgency,
 )
 
-HEADER = "DRAFT prepared by Follow-Through for engineer review. Not sent. AI-assisted: no (template)."
 OPEN_STATUSES = {FindingStatus.NEW, FindingStatus.WORSENED, FindingStatus.REPEATED_NOT_DONE,
                  FindingStatus.REPEATED_WORK_LOGGED, FindingStatus.NO_PRIOR_REPORT}
 
@@ -26,10 +25,25 @@ def _page(f: Finding) -> str:
     return f"report {f.report_id.rsplit('_', 1)[-1]}, page {f.source.page if f.source and f.source.page else 1}, item {f.item_no}"
 
 
+def _d(iso: Optional[str]) -> str:
+    from followthrough.plain import nice_date
+    return nice_date(iso) if iso else "Not set"
+
+
+def _bridge_line(bridge: Bridge) -> str:
+    from followthrough.plain import friendly_name
+    return (f"**{friendly_name(bridge.facility_carried, bridge.feature_intersected)}**, {bridge.town} · "
+            f"Bridge {bridge.bdept} · Prepared {_d(_TODAY[0])}")
+
+
+_TODAY = [None]
+
+
 def build_drafts(bridge: Bridge, current: Report, prior: Optional[Report], findings: Dict[str, Finding],
                  comparisons: List[Comparison], work_types: Dict[str, Optional[str]], crew: Dict[str, CrewMatch],
                  prices: Dict[str, PriceEstimate], today: date, est_hours: Dict[str, Optional[float]]) -> List[Draft]:
     drafts: List[Draft] = []
+    _TODAY[0] = today.isoformat()
     now = f"{today.isoformat()}T12:00:00+00:00"
     open_ids = [c.current_finding_id for c in comparisons if c.current_finding_id and c.status in OPEN_STATUSES]
     by_prior = {c.current_finding_id: c for c in comparisons if c.current_finding_id}
@@ -46,19 +60,24 @@ def build_drafts(bridge: Bridge, current: Report, prior: Optional[Report], findi
                     "classification": None, "classification_options": ["C-S (Critical-Structural)", "C-H (Critical-Hazard)"],
                     "recommended_immediate_actions": None},
             body_markdown=(
-                f"{HEADER}\n\n**Critical Deficiency Activity Log / Verification Form (draft)**\n\n"
-                f"- Bridge: {bridge.bdept} (BIN {bridge.bin}), {bridge.facility_carried} over {bridge.feature_intersected}, {bridge.town}\n"
-                f"- Owner: {bridge.owner}\n- Date of finding: {f.report_id.rsplit('_', 1)[-1]}\n"
-                f"- Deficiency: {f.description}\n- Location: {loc}\n"
-                f"- Severity / urgency in report: {f.severity.value if f.severity else '?'} / {f.urgency.value if f.urgency else '?'}\n"
-                "- Classification (engineer selects): C-S Critical-Structural / C-H Critical-Hazard\n"
-                "- Immediate actions taken or recommended: ____\n\n"
-                "**Notification chain** (time each step):\n"
-                "1. Team Leader to District Bridge Inspection Engineer: ____\n"
-                "2. DBIE to District Bridge Engineer and Area Engineer: ____\n"
-                "3. Area Engineer to Bridge Inspection Engineer: ____\n"
-                "4. Bridge Inspection Engineer to State Bridge Engineer and FHWA: ____\n\n"
-                "Use the official Attachment 4-13 form for submission (MassDOT Bridge Inspection Handbook, ch. 4, s. 4.7)."),
+                f"# Critical Deficiency Activity Log\n\n"
+                f"{_bridge_line(bridge)}\n\n"
+                "## The finding\n\n"
+                "| | |\n|---|---|\n"
+                f"| Bridge | {bridge.bdept} (BIN {bridge.bin}) |\n| Owner | {bridge.owner} |\n"
+                f"| Date of finding | {_d(f.report_id.rsplit('_', 1)[-1])} |\n| Location | {loc} |\n"
+                f"| Severity / urgency | {f.severity.value if f.severity else '?'} / {f.urgency.value if f.urgency else '?'} |\n\n"
+                f"> {f.description}\n\n"
+                "## Engineer to complete\n\n"
+                "- [ ] Classification: C-S (Critical-Structural) or C-H (Critical-Hazard)\n"
+                "- [ ] Immediate actions taken or recommended: ____\n\n"
+                "## Notification chain\n\n"
+                "Record the date and time of each call.\n\n"
+                "1. Team Leader → District Bridge Inspection Engineer: ____\n"
+                "2. District Bridge Inspection Engineer → District Bridge Engineer and Area Engineer: ____\n"
+                "3. Area Engineer → Bridge Inspection Engineer: ____\n"
+                "4. Bridge Inspection Engineer → State Bridge Engineer and FHWA: ____\n\n"
+                "*Submit on the official Attachment 4-13 form (MassDOT Bridge Inspection Handbook, ch. 4, s. 4.7).*"),
             created_at=now))
         nhs = ("This bridge is on the National Highway System. If the finding warrants closure, or involves a "
                "fracture-critical member rated 3 or less, FHWA must be notified within 24 hours "
@@ -71,11 +90,18 @@ def build_drafts(bridge: Bridge, current: Report, prior: Optional[Report], findi
                     "corrective_actions": None, "status": "Active", "estimated_completion_date": None,
                     "completion_date": None, "nhs": bridge.nhs},
             body_markdown=(
-                f"{HEADER}\n\n**Critical finding status report (23 CFR 650.313(q)(2)(ii))**\n\n{nhs}"
-                f"| Field | Value |\n|---|---|\n| Owner | {bridge.owner} |\n| NBI Structure Number | {bridge.structure_number} |\n"
-                f"| Date of finding | {f.report_id.rsplit('_', 1)[-1]} |\n| Description | {f.description} |\n| Photos | Not in dataset |\n"
-                "| Corrective actions (completed, temporary, planned) | ____ |\n| Status | Active |\n"
-                "| Estimated completion date | ____ |\n| Completion date | ____ |\n"),
+                "# Critical Finding Status Report\n\n"
+                f"{_bridge_line(bridge)}\n\n"
+                + (f"> {nhs.strip()}\n\n" if nhs else "")
+                + "## Report fields (23 CFR 650.313(q)(2)(ii))\n\n"
+                "| | |\n|---|---|\n"
+                f"| Owner | {bridge.owner} |\n| NBI structure number | {bridge.structure_number} |\n"
+                f"| Date of finding | {_d(f.report_id.rsplit('_', 1)[-1])} |\n| Description | {f.description} |\n"
+                "| Photos | Not in the dataset |\n| Status | Active |\n\n"
+                "## Engineer to complete\n\n"
+                "- [ ] Corrective actions (completed, temporary, planned): ____\n"
+                "- [ ] Estimated completion date: ____\n"
+                "- [ ] Completion date: ____"),
             created_at=now))
     # follow-up notices: serious findings from the previous report that are still there
     if prior:
@@ -89,11 +115,17 @@ def build_drafts(bridge: Bridge, current: Report, prior: Optional[Report], findi
                     f"Follow-up notice: {pf.element}", [fid],
                     fields={"first_reported": prior.inspection_date, "still_reported": current.inspection_date,
                             "deficiency": pf.description},
-                    body_markdown=(f"{HEADER}\n\n**Follow-Up Critical Deficiency Notification (draft)**\n\n"
-                                   f"{pf.element} on {bridge.bdept}: \"{pf.description}\" was reported "
-                                   f"{pf.urgency.value if pf.urgency else ''} on {prior.inspection_date} and is still reported on "
-                                   f"{current.inspection_date}. {c.work_order_note or ''}\n\n"
-                                   "Repeat this notice while the deficiency is uncorrected (MassDOT handbook ch. 4, s. 4.7.3)."),
+                    body_markdown=(
+                        "# Follow-Up Deficiency Notice\n\n"
+                        f"{_bridge_line(bridge)}\n\n"
+                        "## Still not corrected\n\n"
+                        f"> {pf.description}\n\n"
+                        "| | |\n|---|---|\n"
+                        f"| Part of bridge | {pf.element} |\n"
+                        f"| First reported | {_d(prior.inspection_date)} ({pf.urgency.value if pf.urgency else 'no urgency given'}) |\n"
+                        f"| Still reported | {_d(current.inspection_date)} |\n"
+                        f"| Repair records | {c.work_order_note or 'Not checked'} |\n\n"
+                        "*Repeat this notice while the deficiency is uncorrected (MassDOT handbook ch. 4, s. 4.7.3).*"),
                     created_at=now))
     # work orders, grouped by work type, for open findings that are Prioritize or worse, or Moderate or worse
     groups: Dict[str, List[str]] = {}
@@ -110,9 +142,9 @@ def build_drafts(bridge: Bridge, current: Report, prior: Optional[Report], findi
             f, c = findings[fid], by_prior.get(fid)
             hist = ""
             if c and c.status in (FindingStatus.REPEATED_NOT_DONE, FindingStatus.REPEATED_WORK_LOGGED, FindingStatus.WORSENED):
-                hist = f" Also reported on {prior.inspection_date if prior else 'the previous inspection'}."
-            lines.append(f"- {f.element}: {f.description} ({f.qty:g} {f.qty_unit}; {_page(f)}).{hist}" if f.qty is not None
-                         else f"- {f.element}: {f.description} ({_page(f)}).{hist}")
+                hist = f" Also reported on {_d(prior.inspection_date) if prior else 'the previous inspection'}."
+            qty = f" · {f.qty:g} {f.qty_unit}" if f.qty is not None else ""
+            lines.append(f"- **{f.element}**: {f.description}{qty} *({_page(f)}).{hist}*")
         price = prices.get(fids[0])
         drafts.append(Draft(
             f"DRAFT-WO-{bridge.bdept}-{n}", DraftKind.WORK_ORDER, bridge.structure_number, f"Work order: {wt}", fids,
@@ -120,13 +152,17 @@ def build_drafts(bridge: Bridge, current: Report, prior: Optional[Report], findi
                     "BDEPT": bridge.bdept, "TOWN": bridge.town, "DATE_OPENED": today.isoformat(), "WORK_TYPE": wt,
                     "CATEGORY": "Repair", "CREW": cm.crew if cm else None, "EST_HOURS": est_hours.get(wt),
                     "STATUS": "Draft, awaiting approval"},
-            body_markdown=(f"{HEADER}\n\n**Work order (draft): {wt}**\n\n"
-                           f"Bridge {bridge.bdept}, {bridge.facility_carried} over {bridge.feature_intersected}, {bridge.town}\n\n"
-                           + "\n".join(lines)
-                           + f"\n\n- Crew: {cm.plain_text if cm else 'not assigned'}"
-                           + (f"\n- Blockers: {'; '.join(cm.blockers)}" if cm and cm.blockers else "")
-                           + (f"\n- Planning price: {price.plain_text}" if price and price.plain_text else "")
-                           + (f"\n- Estimated hours: {est_hours.get(wt)} (median of past work orders)" if est_hours.get(wt) else "")),
+            body_markdown=(
+                f"# Work Order: {wt.replace(' (contract)', '')}\n\n"
+                f"{_bridge_line(bridge)}\n\n"
+                "## Work to do\n\n" + "\n".join(lines) + "\n\n"
+                "## Crew and timing\n\n"
+                "| | |\n|---|---|\n"
+                f"| Crew | {cm.crew if cm and cm.crew else 'Not assigned'}{' (contractor)' if cm and cm.contractor_needed else ''} |\n"
+                f"| Earliest start | {_d(cm.earliest_start) if cm and cm.earliest_start else 'Not set'} |\n"
+                + (f"| Estimated hours | {est_hours.get(wt)} (median of past work orders) |\n" if est_hours.get(wt) else "")
+                + (f"| Planning price | {price.plain_text} |\n" if price and price.plain_text else "")
+                + ("\n" + "\n".join(f"> {b}" for b in cm.blockers) if cm and cm.blockers else "")),
             created_at=now))
     return drafts
 

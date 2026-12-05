@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "followthrough.schema.json",
-  "title": "Follow-Through data contract v0.2.0",
+  "title": "Follow-Through data contract v0.3.0",
   "$ref": "#/$defs/Dataset",
   "$defs": {
     "SourceLabel": {
@@ -95,7 +95,8 @@
         "EXTRACTED_RATING_DIFFERS_FROM_NBI",
         "NEEDS_OCR",
         "PARSE_INCOMPLETE",
-        "NO_RULE_FOR_FINDING"
+        "NO_RULE_FOR_FINDING",
+        "URGENCY_SEVERITY_MISMATCH"
       ]
     },
     "DraftKind": {

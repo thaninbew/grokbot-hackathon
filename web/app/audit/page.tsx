@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { AuditScreen } from "@/components/app/audit-screen"
 
 export const metadata: Metadata = {
-  title: "Follow-Through · AI Audit",
+  title: "Hindsight · AI Audit",
   description: "Every LLM call behind the AI-written text, with its prompt, sources, answer and decision.",
 }
 

@@ -2006,8 +2006,8 @@
           "steps": [
             {
               "when": "Today",
-              "text": "Tell the district bridge engineer about the urgent problem.",
-              "why": "Rules require possible critical problems to be reported right away, so an engineer can decide whether to limit traffic.",
+              "text": "Decide how to keep traffic safe while the urgent problem is checked.",
+              "why": "Possible critical findings must be acted on right away; the critical paperwork is drafted below.",
               "draft_ids": [
                 "DRAFT-CDL-A-13-001-1",
                 "DRAFT-FHWA-A-13-001-1"
@@ -4232,8 +4232,8 @@
           "steps": [
             {
               "when": "Today",
-              "text": "Tell the district bridge engineer about the urgent problem.",
-              "why": "Rules require possible critical problems to be reported right away, so an engineer can decide whether to limit traffic.",
+              "text": "Decide how to keep traffic safe while the urgent problem is checked.",
+              "why": "Possible critical findings must be acted on right away; the critical paperwork is drafted below.",
               "draft_ids": [
                 "DRAFT-CDL-N-14-007-1",
                 "DRAFT-FHWA-N-14-007-1"
@@ -7147,8 +7147,8 @@
           "steps": [
             {
               "when": "Today",
-              "text": "Tell the district bridge engineer about the urgent problem.",
-              "why": "Rules require possible critical problems to be reported right away, so an engineer can decide whether to limit traffic.",
+              "text": "Decide how to keep traffic safe while the urgent problem is checked.",
+              "why": "Possible critical findings must be acted on right away; the critical paperwork is drafted below.",
               "draft_ids": [
                 "DRAFT-CDL-C-20-004-1",
                 "DRAFT-FHWA-C-20-004-1"
@@ -9673,8 +9673,8 @@
           "steps": [
             {
               "when": "Today",
-              "text": "Tell the district bridge engineer about the urgent problem.",
-              "why": "Rules require possible critical problems to be reported right away, so an engineer can decide whether to limit traffic.",
+              "text": "Decide how to keep traffic safe while the urgent problem is checked.",
+              "why": "Possible critical findings must be acted on right away; the critical paperwork is drafted below.",
               "draft_ids": [
                 "DRAFT-CDL-B-16-061-1",
                 "DRAFT-FHWA-B-16-061-1"
@@ -10978,8 +10978,8 @@
           "steps": [
             {
               "when": "Today",
-              "text": "Tell the district bridge engineer about the urgent problem.",
-              "why": "Rules require possible critical problems to be reported right away, so an engineer can decide whether to limit traffic.",
+              "text": "Decide how to keep traffic safe while the urgent problem is checked.",
+              "why": "Possible critical findings must be acted on right away; the critical paperwork is drafted below.",
               "draft_ids": [
                 "DRAFT-CDL-W-09-009-1",
                 "DRAFT-FHWA-W-09-009-1"

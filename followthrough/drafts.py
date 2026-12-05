@@ -159,7 +159,7 @@ def next_steps_for(bridge: Bridge, current: Report, prior: Optional[Report], fin
         mismatch = next((fl for fl in flags if fl.finding_id == f.finding_id and fl.code == FlagCode.RATING_FINDING_MISMATCH), None)
         reason = f"The {f.report_id.rsplit('_', 1)[-1]} report says \"{_short(f.description, 70)}\"."
         if mismatch:
-            reason += " " + mismatch.plain_text.replace(" Check the rating.", ".")
+            reason += " " + mismatch.plain_text.replace(" Check the rating.", "")
         drafts_for = [d for d in by_finding.get(f.finding_id, []) if "CDL" in d or "FHWA" in d]
         steps.append(NextStep(len(steps) + 1, f"Call the District Bridge Inspection Engineer about the {f.element.lower() if f.element else 'finding'} today.",
                               reason, [f.finding_id], drafts_for, [f.source] if f.source else []))

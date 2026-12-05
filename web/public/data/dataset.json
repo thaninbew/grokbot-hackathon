@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-05T16:47:03+00:00",
+    "generated_at": "2026-12-05T16:53:41+00:00",
     "contract_version": "0.1.0",
     "is_fixture": false,
     "reports_read": 90,
@@ -3260,23 +3260,6 @@
         },
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Paint system failed; active corrosion at fascia beams",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "extra": {}
-        },
-        {
-          "code": "POSSIBLE_CRITICAL_FINDING",
           "plain_text": "Bearings: \"Bearings frozen and tipped; masonry plate corroded\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
           "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#2",
           "evidence": [
@@ -3286,6 +3269,23 @@
               "page": 1,
               "row_id": null,
               "quote": "Bearings frozen and tipped; masonry plate corroded",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        },
+        {
+          "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "Beams/girders: \"Paint system failed; active corrosion at fascia beams\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "N-14-007_01G_North_Adams_routine_2023-09-09#4",
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/N-14-007_01G_North_Adams_routine_2023-09-09.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Paint system failed; active corrosion at fascia beams",
               "note": null,
               "extra": {}
             }
@@ -5538,23 +5538,6 @@
       "flags": [
         {
           "code": "POSSIBLE_CRITICAL_FINDING",
-          "plain_text": "Beams/girders: \"Section loss on bottom flanges near bearings\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
-          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#3",
-          "evidence": [
-            {
-              "label": "SIMULATED",
-              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
-              "page": 1,
-              "row_id": null,
-              "quote": "Section loss on bottom flanges near bearings",
-              "note": null,
-              "extra": {}
-            }
-          ],
-          "extra": {}
-        },
-        {
-          "code": "POSSIBLE_CRITICAL_FINDING",
           "plain_text": "Diaphragms: \"Diaphragm connections with rusted-through bolts\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
           "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#2",
           "evidence": [
@@ -5586,20 +5569,11 @@
             }
           ],
           "extra": {}
-        }
-      ],
-      "next_steps": [
+        },
         {
-          "step_no": 1,
-          "action": "Call the District Bridge Inspection Engineer about the beams/girders today.",
-          "reason": "The 2025-02-07 report says \"Section loss on bottom flanges near bearings\".",
-          "finding_ids": [
-            "C-20-004_0F1_Conway_routine_2025-02-07#3"
-          ],
-          "draft_ids": [
-            "DRAFT-CDL-C-20-004-2",
-            "DRAFT-FHWA-C-20-004-2"
-          ],
+          "code": "POSSIBLE_CRITICAL_FINDING",
+          "plain_text": "Beams/girders: \"Section loss on bottom flanges near bearings\" (Critical, Immediate). An engineer should decide whether this is a critical deficiency.",
+          "finding_id": "C-20-004_0F1_Conway_routine_2025-02-07#3",
           "evidence": [
             {
               "label": "SIMULATED",
@@ -5607,6 +5581,32 @@
               "page": 1,
               "row_id": null,
               "quote": "Section loss on bottom flanges near bearings",
+              "note": null,
+              "extra": {}
+            }
+          ],
+          "extra": {}
+        }
+      ],
+      "next_steps": [
+        {
+          "step_no": 1,
+          "action": "Call the District Bridge Inspection Engineer about the diaphragms today.",
+          "reason": "The 2025-02-07 report says \"Diaphragm connections with rusted-through bolts\".",
+          "finding_ids": [
+            "C-20-004_0F1_Conway_routine_2025-02-07#2"
+          ],
+          "draft_ids": [
+            "DRAFT-CDL-C-20-004-1",
+            "DRAFT-FHWA-C-20-004-1"
+          ],
+          "evidence": [
+            {
+              "label": "SIMULATED",
+              "file": "data/bridges/docs/SIMULATED_inspection_reports/C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+              "page": 1,
+              "row_id": null,
+              "quote": "Diaphragm connections with rusted-through bolts",
               "note": null,
               "extra": {}
             }
@@ -9217,7 +9217,7 @@
         {
           "step_no": 1,
           "action": "Call the District Bridge Inspection Engineer about the beams/girders today.",
-          "reason": "The 2024-03-20 report says \"Fascia beam 1: 100% section loss of bottom flange over 3 ft near...\". The report rates the superstructure 5 (Fair) but lists a Critical finding in it..",
+          "reason": "The 2024-03-20 report says \"Fascia beam 1: 100% section loss of bottom flange over 3 ft near...\". The report rates the superstructure 5 (Fair) but lists a Critical finding in it.",
           "finding_ids": [
             "B-16-061_4RM_Boston_routine_2024-03-20#5"
           ],

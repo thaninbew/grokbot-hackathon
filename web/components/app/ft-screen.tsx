@@ -36,7 +36,7 @@ import {
   useApprovals,
   type LogEntry,
 } from "@/lib/ft"
-import { CURRENT_USER, initials, reviewerLabel, sampleLog } from "@/lib/reviewers"
+import { CURRENT_USER, initials, reviewerLabel } from "@/lib/reviewers"
 import { cn } from "@/lib/utils"
 
 const HOME: [number, number] = [-71.9, 42.38]
@@ -146,7 +146,8 @@ export function FtScreen() {
     )
   }, [all, filter, search, ask])
   const towns = useMemo(() => townsOf(all), [all])
-  const entries = useMemo(() => [...(data ? sampleLog(data) : []), ...log].sort((a, b) => a.at.localeCompare(b.at)), [data, log])
+  // Only decisions made in this browser; no seeded sample entries.
+  const entries = useMemo(() => [...log].sort((a, b) => a.at.localeCompare(b.at)), [log])
   const decisions = useMemo(() => latestDecisions(entries), [entries])
   const view = all.find((v) => v.bridge.structure_number === selected)
   const open = !!view

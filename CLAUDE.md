@@ -6,13 +6,14 @@
 
 ## Layout
 
-- `followthrough/`: the Python pipeline. It uses only the standard library plus `pypdf` and `openpyxl`, and runs on Python 3.9 or newer.
+- `followthrough/`: the Python pipeline. It uses only the standard library plus `pypdf` and `openpyxl`, and runs on Python 3.9 or newer. Calling Claude (`llm.py`) needs Python 3.10+ and `anthropic`.
   - `models.py`: **the data contract**. See `docs/CONTRACT.md`. Changes are additive only. After editing it, run `python -m followthrough.contract_export`.
   - `parse_report.py`: deterministic parser for the templated simulated PDFs. It uses no LLM.
   - `compare.py`: matches current findings with prior ones and checks the work orders in between.
   - `flags.py`: plain-language consistency flags, plus the NBI history lookup (`history_for_report`, which matches on NBI Item 90 as MMYY).
   - `integrations.py`: STIP funding match, bid-price ranges and the crew planner.
   - `drafts.py`: next steps, drafts and the `Attention` level.
+  - `llm.py`: **the only way to call Claude**. See "Calling Claude" below.
   - `pipeline.py`: builds `data/processed/dataset.json` and copies it to `web/public/data/dataset.json`. It also copies the report PDFs to `web/public/reports/`.
 - `config/rules.json`: reviewable rules that map findings to a work type, pay items and crew capability. Edit this file, not the code, to change a mapping.
 - `web/`: the Next.js 16 + shadcn app, and the only UI. Read `web/AGENTS.md` and `web/DESIGN_RULES.md` before any UI work.
@@ -24,11 +25,12 @@
 ## Commands
 
 ```bash
-uv venv --python 3.9 && uv pip install pypdf openpyxl        # once
+uv venv --python 3.12 && uv pip install pypdf openpyxl anthropic   # once; put your key in .env (see .env.example)
 .venv/bin/python -m followthrough fetch                       # sparse-clone organizer data (~35 MB)
 FT_TODAY=2026-12-05 .venv/bin/python -m followthrough build   # parse 90 reports -> dataset.json (+ web copy)
 .venv/bin/python -m followthrough check                       # print the headline numbers
-.venv/bin/python -m unittest discover tests -v                # contract + pipeline tests
+.venv/bin/python -m unittest discover tests -v                # contract + pipeline + llm tests
+.venv/bin/python scripts/llm_smoke.py                         # one real Claude call (Haiku, low), prints seconds and cost
 cd web && pnpm install && pnpm dev                            # http://localhost:3000/bridges
 ```
 
@@ -42,6 +44,20 @@ cd web && pnpm install && pnpm dev                            # http://localhost
 - **NBI history:** a report's ratings show up in the NBI row whose `DATE_OF_INSPECT_090` matches the inspection month and year, often the following NBI year. Extraction check: 248 of 260 ratings match.
 - **STIP:** this is Revision 10. Bridge numbers sit inside the project descriptions and are matched with the regex `[A-Z]-dd-ddd`. Of the 39 Poor bridges, 32 are not named in it.
 - **Crews:** state crews cannot do structural steel, bearing replacement or scour work, which needs the district contractor. The winter rule (no deck concrete or joint work, Dec 1 to Mar 31) applies to state crews.
+
+## Calling Claude
+
+```python
+from followthrough.llm import ask_claude, default_model
+out = ask_claude(system=SYSTEM, user=finding_text, schema=SCHEMA)   # dict matching SCHEMA, or None
+written_by = f"llm:{default_model()}" if out else "template"
+```
+
+- Always go through `followthrough/llm.py`; do not build another client. It uses the official `anthropic` SDK, structured JSON output, adaptive thinking and prompt caching on the system prompt.
+- Key: `ANTHROPIC_API_KEY` from the environment or the repo-root `.env` (see `.env.example`). Never commit it or expose it to the browser (no `NEXT_PUBLIC_`). If the web app ever needs Claude, add a server-only route handler that calls the Python output or the API server-side.
+- Models: Haiku 5.5 at `low` effort by default (bulk work, about $0.0005 and 3 to 5 s per call). Pass `model=JUDGMENT_MODEL` (Sonnet 5.5, about $0.007 per call) for judgment calls. Override with `LLM_MODEL` / `LLM_EFFORT`.
+- Reruns are free: answers are cached in `data/cache/llm/` by a hash of model, effort, system, user and schema. Every call (model, effort, tokens, USD, seconds, outcome) is logged to `data/cache/llm/calls.jsonl`.
+- `None` means no answer (no key, no SDK, API error, refusal, truncation). Show "not in the data"; never fill in a value the model did not return. Keep numbers from the pipeline, not the model.
 
 ## Demo bridges
 

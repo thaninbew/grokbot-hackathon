@@ -1,10 +1,10 @@
 "use client"
 
-import { ArrowLeftIcon } from "lucide-react"
+import { ArrowLeftIcon, RotateCcwIcon, RotateCwIcon } from "lucide-react"
 import Link from "next/link"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
-import { CityLayers, fitAll } from "@/components/app/city-map"
+import { CityLayers, fitAll, PITCH, type ViewMode } from "@/components/app/city-map"
 import { AttentionDot } from "@/components/app/ft-bits"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
@@ -13,8 +13,10 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Map, MapControls, useMap } from "@/components/ui/map"
 import { Skeleton } from "@/components/ui/skeleton"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { Attention, BridgeView, Dataset, Draft } from "@/lib/contract"
-import { approveDraft, loadDataset, useApprovals } from "@/lib/ft"
+import { approveDraft, loadDataset, loadSpans, useApprovals, type BridgeSpans } from "@/lib/ft"
 
 const LEGEND: { attention: Attention; label: string }[] = [
   { attention: "POSSIBLE_CRITICAL", label: "Critical?" },
@@ -23,21 +25,24 @@ const LEGEND: { attention: Attention; label: string }[] = [
   { attention: "NONE", label: "Clear" },
 ]
 
-function Camera({ view, bridges, onBack }: { view: BridgeView | undefined; bridges: BridgeView[]; onBack: () => void }) {
+function Camera({ view, bridges, mode, onBack }: { view: BridgeView | undefined; bridges: BridgeView[]; mode: ViewMode; onBack: () => void }) {
   const { map, isLoaded } = useMap()
   const lon = view?.bridge.lon
   const lat = view?.bridge.lat
   const wasFocused = useRef(false)
   useEffect(() => {
     if (!map || !isLoaded) return
+    map.setMaxPitch(mode === "3d" ? 75 : 0)
     if (lon != null && lat != null) {
       wasFocused.current = true
-      map.flyTo({ center: [lon, lat], zoom: 15.6, pitch: 62, bearing: -24, duration: 2200, essential: true })
+      map.flyTo({ center: [lon, lat], zoom: 18.7, pitch: mode === "3d" ? 55 : 0, bearing: mode === "3d" ? -24 : 0, duration: 2200, essential: true })
     } else if (wasFocused.current) {
       wasFocused.current = false
-      fitAll(map, bridges, 1600)
+      fitAll(map, bridges, 1600, mode)
+    } else {
+      map.easeTo({ pitch: PITCH[mode], duration: 700 })
     }
-  }, [map, isLoaded, lon, lat, bridges])
+  }, [map, isLoaded, lon, lat, bridges, mode])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onBack()
@@ -48,6 +53,32 @@ function Camera({ view, bridges, onBack }: { view: BridgeView | undefined; bridg
   return null
 }
 
+function ViewControls({ mode, onMode }: { mode: ViewMode; onMode: (m: ViewMode) => void }) {
+  const { map } = useMap()
+  const rotate = (deg: number) => map?.easeTo({ bearing: map.getBearing() + deg, duration: 500 })
+  return (
+    <div className="glass absolute top-3 right-3 z-10 flex items-center gap-1 rounded-xl p-1">
+      <ToggleGroup type="single" size="sm" value={mode} onValueChange={(v) => v && onMode(v as ViewMode)} aria-label="View">
+        <ToggleGroupItem value="2d" className="px-2.5 font-mono text-xs">2D</ToggleGroupItem>
+        <ToggleGroupItem value="3d" className="px-2.5 font-mono text-xs">3D</ToggleGroupItem>
+      </ToggleGroup>
+      {[
+        { deg: -45, label: "Rotate left", Icon: RotateCcwIcon },
+        { deg: 45, label: "Rotate right", Icon: RotateCwIcon },
+      ].map(({ deg, label, Icon }) => (
+        <Tooltip key={label}>
+          <TooltipTrigger asChild>
+            <Button variant="ghost" size="icon-sm" aria-label={label} onClick={() => rotate(deg)}>
+              <Icon aria-hidden="true" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{label}</TooltipContent>
+        </Tooltip>
+      ))}
+    </div>
+  )
+}
+
 export function CityScreen() {
   const [data, setData] = useState<Dataset | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -55,12 +86,17 @@ export function CityScreen() {
   const [search, setSearch] = useState("")
   const [selected, setSelected] = useState<string | null>(null)
   const [draft, setDraft] = useState<Draft | null>(null)
+  const [mode, setMode] = useState<ViewMode>("3d")
+  const [spans, setSpans] = useState<BridgeSpans>({})
   const { log, save, approved } = useApprovals()
 
   useEffect(() => {
     loadDataset()
       .then(setData)
       .catch((e) => setError(String(e)))
+    loadSpans()
+      .then(setSpans)
+      .catch(() => setSpans({}))
   }, [])
 
   const bridges = useMemo(() => data?.bridges ?? [], [data])
@@ -121,13 +157,14 @@ export function CityScreen() {
         <Map
           center={[-71.9, 42.3]}
           zoom={7.4}
-          pitch={48}
+          pitch={PITCH["3d"]}
           maxPitch={75}
           canvasContextAttributes={{ antialias: true }}
           theme="light"
         >
-          <CityLayers bridges={bridges} selected={selected} onSelect={setSelected} />
-          <Camera view={view} bridges={bridges} onBack={back} />
+          <CityLayers bridges={bridges} spans={spans} mode={mode} selected={selected} onSelect={setSelected} />
+          <Camera view={view} bridges={bridges} mode={mode} onBack={back} />
+          <ViewControls mode={mode} onMode={setMode} />
           <MapControls position="bottom-right" showZoom showCompass />
         </Map>
         <ul aria-label="Legend" className="glass absolute bottom-3 left-3 z-10 hidden flex-col gap-1.5 rounded-xl px-3 py-2 md:flex">

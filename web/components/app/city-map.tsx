@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 
 import { useMap } from "@/components/ui/map"
 import type { Attention, BridgeView } from "@/lib/contract"
-import { ATTENTION } from "@/lib/ft"
+import { ATTENTION, type BridgeSpans } from "@/lib/ft"
 
 type Rgb = [number, number, number]
 type Tier = { token: string; px: number; radius: number; alpha: number }
@@ -21,11 +21,13 @@ const TIER: Record<Attention, Tier> = {
   NONE: { token: "--success", px: 12, radius: 4.5, alpha: 150 },
 }
 
-const OVERVIEW = { pitch: 42, bearing: 0 }
+export type ViewMode = "2d" | "3d"
+export const PITCH: Record<ViewMode, number> = { "2d": 0, "3d": 42 }
 const BUILDINGS = "city-buildings-3d"
 
 function rgb(token: string): Rgb {
-  const hex = getComputedStyle(document.documentElement).getPropertyValue(token).trim().replace("#", "")
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(token).trim().replace("#", "")
+  const hex = raw.length === 3 ? [...raw].map((c) => c + c).join("") : raw
   const n = Number.parseInt(hex.slice(0, 6), 16)
   return Number.isNaN(n) ? [128, 128, 128] : [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }
@@ -34,7 +36,7 @@ function attentionOf(v: BridgeView): Attention {
   return v.attention ?? "NONE"
 }
 
-export function fitAll(map: MapLibreMap, bridges: BridgeView[], duration: number) {
+export function fitAll(map: MapLibreMap, bridges: BridgeView[], duration: number, mode: ViewMode) {
   const pts = bridges.filter((v) => v.bridge.lon != null && v.bridge.lat != null)
   if (!pts.length) return
   const lons = pts.map((v) => v.bridge.lon as number)
@@ -47,7 +49,7 @@ export function fitAll(map: MapLibreMap, bridges: BridgeView[], duration: number
     { padding: { top: 190, bottom: 70, left: 50, right: 80 } }
   )
   if (!cam) return
-  map.easeTo({ center: cam.center, zoom: cam.zoom ?? 8, ...OVERVIEW, duration })
+  map.easeTo({ center: cam.center, zoom: cam.zoom ?? 8, pitch: PITCH[mode], bearing: 0, duration })
 }
 
 function Buildings() {
@@ -75,12 +77,46 @@ function Buildings() {
   return null
 }
 
+const SPAN = "city-bridge-span"
+
+function BridgeSpan({ lines, token }: { lines: [number, number][][] | undefined; token: string | null }) {
+  const { map, isLoaded } = useMap()
+  useEffect(() => {
+    if (!map || !isLoaded || !lines?.length || !token) return
+    const color = getComputedStyle(document.documentElement).getPropertyValue(token).trim()
+    map.addSource(SPAN, {
+      type: "geojson",
+      data: { type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: lines } },
+    })
+    const layout = { "line-cap": "round", "line-join": "round" } as const
+    map.addLayer({ id: `${SPAN}-glow`, type: "line", source: SPAN, layout, paint: { "line-color": color, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 10, 18, 36], "line-opacity": 0.35, "line-blur": 6 } })
+    map.addLayer({ id: `${SPAN}-core`, type: "line", source: SPAN, layout, paint: { "line-color": color, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 4, 18, 12] } })
+    let frame = 0
+    const pulse = (t: number) => {
+      if (map.getLayer(`${SPAN}-glow`)) map.setPaintProperty(`${SPAN}-glow`, "line-opacity", 0.25 + 0.2 * (1 + Math.sin(t / 450)) / 2)
+      frame = requestAnimationFrame(pulse)
+    }
+    if (token === "--critical") frame = requestAnimationFrame(pulse)
+    return () => {
+      cancelAnimationFrame(frame)
+      if (map.getLayer(`${SPAN}-glow`)) map.removeLayer(`${SPAN}-glow`)
+      if (map.getLayer(`${SPAN}-core`)) map.removeLayer(`${SPAN}-core`)
+      if (map.getSource(SPAN)) map.removeSource(SPAN)
+    }
+  }, [map, isLoaded, lines, token])
+  return null
+}
+
 export function CityLayers({
   bridges,
   selected,
   onSelect,
+  mode,
+  spans,
 }: {
   bridges: BridgeView[]
+  spans: BridgeSpans
+  mode: ViewMode
   selected: string | null
   onSelect: (sn: string) => void
 }) {
@@ -115,8 +151,8 @@ export function CityLayers({
   useEffect(() => {
     if (!map || !isLoaded || fitted.current || !bridges.length) return
     fitted.current = true
-    fitAll(map, bridges, 0)
-  }, [map, isLoaded, bridges])
+    fitAll(map, bridges, 0, mode)
+  }, [map, isLoaded, bridges, mode])
 
   const placed = useMemo(
     () =>
@@ -132,8 +168,33 @@ export function CityLayers({
     const isSel = (v: BridgeView) => v.bridge.structure_number === selected
     const fill = (v: BridgeView): [number, number, number, number] => {
       const t = TIER[attentionOf(v)]
-      return [...colors[t.token], isSel(v) ? 255 : t.alpha]
+      return [...colors[t.token], isSel(v) ? (spans[v.bridge.structure_number] ? 70 : 255) : t.alpha]
     }
+    const onClick = (info: PickingInfo<BridgeView>) => {
+      if (info.object) onSelect(info.object.bridge.structure_number)
+    }
+    const markers =
+      mode === "2d"
+        ? [
+            new ScatterplotLayer<BridgeView>({
+              id: "bridge-dots",
+              data: [...placed].reverse(),
+              pickable: true,
+              getPosition: (v) => [v.bridge.lon as number, v.bridge.lat as number],
+              radiusUnits: "pixels",
+              getRadius: (v) => TIER[attentionOf(v)].radius + (isSel(v) ? 3 : 1),
+              stroked: true,
+              getFillColor: fill,
+              getLineColor: [...colors["--background"], 255],
+              lineWidthUnits: "pixels",
+              getLineWidth: 2,
+              autoHighlight: true,
+              highlightColor: [...colors["--foreground"], 60],
+              onClick,
+              updateTriggers: { getFillColor: [selected, colors], getRadius: selected },
+            }),
+          ]
+        : null
     overlay.current.setProps({
       layers: [
         new ScatterplotLayer<BridgeView>({
@@ -144,12 +205,12 @@ export function CityLayers({
           radiusUnits: "pixels",
           stroked: true,
           filled: true,
-          getFillColor: [...colors["--foreground"], 28],
+          getFillColor: [...colors["--foreground"], 0],
           getLineColor: [...colors["--foreground"], 220],
           lineWidthUnits: "pixels",
           getLineWidth: 2,
         }),
-        ...[
+        ...(markers ?? [
           { id: "low", radius: 4.5, rows: placed.filter((v) => !isSel(v) && TIER[attentionOf(v)].radius < 6) },
           { id: "watch", radius: 6, rows: placed.filter((v) => !isSel(v) && TIER[attentionOf(v)].radius === 6) },
           { id: "critical", radius: 7, rows: placed.filter((v) => !isSel(v) && TIER[attentionOf(v)].radius > 6) },
@@ -171,12 +232,10 @@ export function CityLayers({
               material: { ambient: 0.55, diffuse: 0.55, shininess: 24, specularColor: [255, 255, 255] },
               autoHighlight: true,
               highlightColor: [...colors["--foreground"], 60],
-              onClick: (info: PickingInfo<BridgeView>) => {
-                if (info.object) onSelect(info.object.bridge.structure_number)
-              },
+              onClick,
               updateTriggers: { getFillColor: [selected, colors], getElevation: selected },
             })
-        ),
+        )),
       ],
       getCursor: ({ isHovering }) => (isHovering ? "pointer" : "grab"),
       getTooltip: ({ object }: PickingInfo<BridgeView>) =>
@@ -188,7 +247,16 @@ export function CityLayers({
             }
           : null,
     })
-  }, [placed, selected, colors, zoom, onSelect])
+  }, [placed, selected, colors, zoom, onSelect, mode, spans])
 
-  return <Buildings />
+  const sel = placed.find((v) => v.bridge.structure_number === selected)
+  return (
+    <>
+      <Buildings />
+      <BridgeSpan
+        lines={selected ? spans[selected]?.lines : undefined}
+        token={sel ? TIER[attentionOf(sel)].token : null}
+      />
+    </>
+  )
 }

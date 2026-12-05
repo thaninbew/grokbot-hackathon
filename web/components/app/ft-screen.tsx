@@ -23,6 +23,36 @@ import { loadDataset, logToCsv, nameOf, plainOf, useApprovals, type LogEntry } f
 import { cn } from "@/lib/utils"
 
 const HOME: [number, number] = [-71.9, 42.38]
+
+// Search: every typed word must appear somewhere; filler words are ignored, and common nicknames work
+// ("pike bridge" finds the I-90 bridges, "b16061" finds B-16-061).
+const FILLER = new Set(["bridge", "bridges", "the", "over", "on", "in", "at", "of", "a"])
+const NICKNAMES: [RegExp, string][] = [
+  [/\bi-? ?90\b/i, "mass pike masspike turnpike interstate 90 i90"],
+  [/\bi-? ?93\b/i, "interstate 93 i93 expressway central artery"],
+  [/\bstorrow\b/i, "storrow drive"],
+  [/\bmbta|amtrak|railroad|red line|orange line\b/i, "train rail tracks t"],
+  [/\briver|brook|creek|channel\b/i, "water stream"],
+]
+
+function searchWords(q: string): string[] {
+  return q
+    .toLowerCase()
+    .split(/[\s,]+/)
+    .filter((w) => w && !FILLER.has(w))
+}
+
+const hayCache = new WeakMap<BridgeView, string>()
+function haystack(v: BridgeView): string {
+  let h = hayCache.get(v)
+  if (h) return h
+  const b = v.bridge
+  h = `${nameOf(v)} ${b.bdept} ${b.bdept.replaceAll("-", "")} ${b.facility_carried} ${b.feature_intersected} ${b.town}`
+  for (const [re, extra] of NICKNAMES) if (re.test(h)) h += ` ${extra}`
+  h = h.toLowerCase()
+  hayCache.set(v, h)
+  return h
+}
 const DETAIL_W = 460 // px, keep in sync with md:w-[460px] below
 
 function FlyTo({ view }: { view: BridgeView | undefined }) {
@@ -66,15 +96,8 @@ export function FtScreen() {
 
   const all = useMemo(() => data?.bridges ?? [], [data])
   const list = useMemo(() => {
-    const s = search.trim().toLowerCase()
-    return all.filter(
-      (v) =>
-        matchesFilter(v, filter) &&
-        (!s ||
-          `${nameOf(v)} ${v.bridge.bdept} ${v.bridge.facility_carried} ${v.bridge.feature_intersected} ${v.bridge.town}`
-            .toLowerCase()
-            .includes(s))
-    )
+    const words = searchWords(search)
+    return all.filter((v) => matchesFilter(v, filter) && (!words.length || words.every((w) => haystack(v).includes(w))))
   }, [all, filter, search])
   const view = all.find((v) => v.bridge.structure_number === selected)
   const open = !!view

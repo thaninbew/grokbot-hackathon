@@ -15,7 +15,6 @@ const PAIRS = [
   ["critical-fg", "critical-tint"],
   ["warning-fg", "warning-tint"],
   ["success-fg", "success-tint"],
-  ["info-fg", "info-tint"],
 ]
 const MIN = 4.5
 

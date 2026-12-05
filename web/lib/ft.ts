@@ -239,6 +239,9 @@ export type PlainPlanRow = {
 export type PlainStat = { icon: "alert" | "history" | "clock" | "banknote"; value: string; label: string; tone: Tone | null }
 
 export type Plain = {
+  official_name: string
+  known_as: string[]
+  search_terms: string[]
   stats: PlainStat[]
   no_follow_through_since: string | null
   unfixed_count: number
@@ -279,6 +282,13 @@ export function monthYear(iso: string | null | undefined): string {
 /** Bridge numbers like B-16-061 inside free text (chat answers) → structure numbers. */
 export const BDEPT_RE = /\b([A-Z]-\d{2}-\d{3})\b/g
 
+// ---------------- who is approving (browser only; a stand-in for real sign-in) ----------------
+
+export function whenText(iso: string): string {
+  const d = new Date(iso)
+  return d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })
+}
+
 // ---------------- Hindsight card (BridgeView.extra.hindsight, built by followthrough/hindsight.py) ----------------
 
 export type HindsightCard = {
@@ -286,9 +296,6 @@ export type HindsightCard = {
   act_today: boolean
   headline: string | null
   urgent: { inspector_words: string | null; source: SourceRef | null } | null
-  text: string | null
-  audit_record_id: string | null
-  model: string | null
 }
 
 export function hindsightOf(v: BridgeView): HindsightCard | null {

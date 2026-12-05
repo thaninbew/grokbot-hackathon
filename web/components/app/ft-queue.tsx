@@ -1,8 +1,10 @@
 "use client"
 
+import type * as React from "react"
+
 import { SearchIcon } from "lucide-react"
 
-import { AttentionBadge, AttentionDot } from "@/components/app/ft-bits"
+import { AttentionBadge, AttentionDot, TierChip } from "@/components/app/ft-bits"
 import { LabelsHelp } from "@/components/app/ft-brand"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
@@ -51,6 +53,7 @@ export function FtQueue({
   selected,
   onSelect,
   compact,
+  askSlot,
 }: {
   all: BridgeView[]
   bridges: BridgeView[]
@@ -62,6 +65,7 @@ export function FtQueue({
   selected: string | null
   onSelect: (sn: string) => void
   compact: boolean
+  askSlot?: React.ReactNode
 }) {
   const urgent = all.filter((v) => v.attention === "POSSIBLE_CRITICAL").length
   const unfixed = all.filter((v) => v.attention === "WORSENED" || v.attention === "NOT_DONE").length
@@ -69,10 +73,14 @@ export function FtQueue({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {compact ? (
-        <div className="flex items-center justify-between px-3 pt-3 pb-2">
-          <span className="text-xs font-semibold text-muted-foreground uppercase">Bridges</span>
-          <span className="font-mono text-xs text-muted-foreground">{bridges.length}</span>
-        </div>
+        <>
+          <div className="flex items-center justify-between px-3 pt-3 pb-2">
+            <span className="text-xs font-semibold text-muted-foreground uppercase">Bridges</span>
+            <span className="font-mono text-xs text-muted-foreground">{bridges.length}</span>
+          </div>
+          {/* keep a chat filter visible (and clearable) while the rail is compact */}
+          {askSlot ? <div className="px-1.5 pb-2">{askSlot}</div> : null}
+        </>
       ) : (
         <div className="flex flex-col gap-3 px-4 pt-4 pb-2">
           <div className="flex items-end justify-between gap-2">
@@ -84,6 +92,12 @@ export function FtQueue({
             <Figure n={unfixed} label="have old problems unfixed" className="text-warning-fg" />
             <Figure n={`${summary.poor_bridges_unfunded}/${summary.poor_bridges_total}`} label="poor bridges, not in state plan" />
           </div>
+          {((summary.extra?.nbi_watchlist ?? []) as unknown[]).length ? (
+            <p className="-mt-1 px-1 text-[0.6875rem] text-muted-foreground">
+              Plus {(summary.extra?.nbi_watchlist as unknown[]).length} bridges with no report here whose public NBI record says closed,
+              shored, posted or rated 3 or lower. Ask the chat about them.
+            </p>
+          ) : null}
           <InputGroup>
             <InputGroupAddon>
               <SearchIcon aria-hidden="true" />
@@ -95,6 +109,7 @@ export function FtQueue({
               aria-label="Search bridges"
             />
           </InputGroup>
+          {askSlot}
           <ToggleGroup
             type="single"
             size="sm"
@@ -174,7 +189,10 @@ export function FtQueue({
                         {v.bridge.town} · {plainOf(v)?.headline}
                       </span>
                     </span>
-                    <AttentionBadge attention={v.attention ?? "NONE"} className="shrink-0" />
+                    <span className="flex shrink-0 flex-col items-end gap-1">
+                      <TierChip priority={v.extra?.priority as { tier?: string; reason?: string } | undefined} />
+                      <AttentionBadge attention={v.attention ?? "NONE"} className="shrink-0" />
+                    </span>
                   </Button>
                 </li>
               )

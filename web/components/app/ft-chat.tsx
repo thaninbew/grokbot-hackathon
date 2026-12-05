@@ -1,16 +1,18 @@
 "use client"
 
-import { ArrowUpIcon, MessageCircleIcon, RotateCcwIcon, XIcon } from "lucide-react"
+import { ArrowUpIcon, FilterIcon, MessageCircleIcon, RotateCcwIcon, XIcon } from "lucide-react"
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react"
 
 import { AIMark } from "@/components/app/ai"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import { compile, validatePlan, type AskQuery, type Checked } from "@/lib/ask"
 import type { BridgeView } from "@/lib/contract"
 import { BDEPT_RE, nameOf } from "@/lib/ft"
 import { cn, withBasePath } from "@/lib/utils"
 
-type Msg = { role: "user" | "assistant"; content: string }
+// `filter` is set when the question also worked as a queue filter (LLM proposed, rules checked).
+type Msg = { role: "user" | "assistant"; content: string; filter?: { sql: string; source: string; count: number } }
 
 function linkify(text: string, onBridge: (bdept: string) => void, known: Set<string>): ReactNode[] {
   const out: ReactNode[] = []
@@ -69,12 +71,18 @@ export function FtChat({
   onSelect,
   open,
   onOpenChange,
+  towns = [],
+  filter = null,
+  onFilter,
 }: {
   bridges: BridgeView[]
   selected: BridgeView | undefined
   onSelect: (structureNumber: string) => void
   open: boolean
   onOpenChange: (o: boolean) => void
+  towns?: readonly string[]
+  filter?: AskQuery | null
+  onFilter?: (q: AskQuery | null) => void
 }) {
   const [messages, setMessages] = useState<Msg[]>([])
   const [input, setInput] = useState("")
@@ -89,7 +97,12 @@ export function FtChat({
 
   const suggestions = selected
     ? [`What's wrong with ${selected.bridge.bdept}, in simple terms?`, "Why is this bridge labelled the way it is?", "What would you fix first here?"]
-    : ["Which bridges need a call today?", "Which problems have waited the longest for a repair?", "Which poor bridges are not in the state plan?"]
+    : [
+        "Which bridges need a call today?",
+        "P0 or P1 bridges that are not in the state plan",
+        "Which problems have waited the longest for a repair?",
+        "Which closed or shored bridges have no inspection report here?",
+      ]
 
   async function ask(q: string) {
     const question = q.trim()
@@ -98,6 +111,23 @@ export function FtChat({
     setMessages([...next, { role: "assistant", content: "" }])
     setInput("")
     setBusy(true)
+    // Same question, second job: try it as a queue filter. Claude proposes a typed plan,
+    // validatePlan() decides; only READY plans filter the queue and map.
+    let attached: Msg["filter"] = undefined
+    const filterJob = onFilter
+      ? fetch(withBasePath("/api/ask"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ask: question }) })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d: { source: string; plan: unknown; checked: Checked } | null) => {
+            if (!d) return
+            const checked = validatePlan(d.plan, towns)
+            if (checked.verdict !== "READY") return
+            const q = compile(question, checked, d.source)
+            onFilter(q)
+            attached = { sql: q.sql, source: d.source, count: bridges.filter(q.match).length }
+            setMessages((ms) => ms.map((m, i) => (i === ms.length - 1 && m.role === "assistant" ? { ...m, filter: attached } : m)))
+          })
+          .catch(() => undefined)
+      : Promise.resolve()
     try {
       const res = await fetch(withBasePath("/api/chat"), {
         method: "POST",
@@ -116,11 +146,12 @@ export function FtChat({
         const { done, value } = await reader.read()
         if (done) break
         acc += dec.decode(value, { stream: true })
-        setMessages([...next, { role: "assistant", content: acc }])
+        setMessages([...next, { role: "assistant", content: acc, filter: attached }])
       }
     } catch {
       setMessages([...next, { role: "assistant", content: "Couldn't reach the assistant. Check the connection and try again." }])
     } finally {
+      await filterJob
       setBusy(false)
     }
   }
@@ -180,7 +211,24 @@ export function FtChat({
                 >
                   {m.role === "assistant" ? (
                     m.content ? (
-                      <Answer text={m.content} known={known} onBridge={(b) => byBdept[b] && onSelect(byBdept[b])} />
+                      <>
+                        <Answer text={m.content} known={known} onBridge={(b) => byBdept[b] && onSelect(byBdept[b])} />
+                        {m.filter ? (
+                          <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-foreground/[0.05] px-2 py-1.5 text-[0.6875rem] text-muted-foreground">
+                            <FilterIcon className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
+                            <span className="min-w-0 flex-1">
+                              Showing {m.filter.count} bridges in the list: <span className="font-mono text-foreground">{m.filter.sql}</span>
+                              <br />
+                              {m.filter.source} proposed the filter · checked by rules
+                            </span>
+                            {filter?.sql === m.filter.sql && onFilter ? (
+                              <Button variant="ghost" size="sm" className="h-auto px-1.5 py-0.5 text-[0.6875rem]" onClick={() => onFilter(null)}>
+                                Clear
+                              </Button>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </>
                     ) : (
                       <span className="flex gap-1 py-1" aria-label="Thinking">
                         <span className="size-1.5 animate-pulse rounded-full bg-muted-foreground" />

@@ -4,7 +4,7 @@ import { ArrowRightIcon, BanknoteIcon, CalendarIcon, CheckIcon, ClockIcon, FileT
 import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts"
 
 import { AiNote } from "@/components/app/audit-trail"
-import { SourceLink, StatusBadge } from "@/components/app/ft-bits"
+import { SourceLink, StatusBadge, TierChip } from "@/components/app/ft-bits"
 import { FtHindsight } from "@/components/app/ft-hindsight"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -303,6 +303,18 @@ export function FtDetail({
             <h1 className="text-3xl leading-tight font-semibold tracking-tight md:text-4xl">{p?.name}</h1>
             {p && p.name !== p.official_name ? <p className="text-sm text-muted-foreground">{p.official_name}</p> : null}
             {aka.length ? <p className="text-sm text-muted-foreground">Also known as {aka.join(", ")}</p> : null}
+            {(() => {
+              const pr = v.extra?.priority as { tier?: string; reason?: string; rank?: number; route?: string } | undefined
+              return pr?.tier ? (
+                <p className="mt-1 text-[0.8125rem]">
+                  <TierChip priority={pr} />{" "}
+                  <span className="text-muted-foreground">
+                    Rank {pr.rank ?? "—"} · {pr.tier} because {pr.reason}
+                    {pr.route ? ` · next: ${pr.route.replaceAll("_", " ").toLowerCase()}` : ""}
+                  </span>
+                </p>
+              ) : null
+            })()}
             <p className="text-sm text-muted-foreground">
               {v.bridge.town} · Bridge {v.bridge.bdept} · {p?.facts.join(" · ")}
             </p>

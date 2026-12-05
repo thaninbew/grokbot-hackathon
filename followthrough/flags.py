@@ -52,7 +52,8 @@ def _rating_word(value: Optional[str]) -> str:
 def flags_for(reports: List[Report], findings: Dict[str, Finding], comparisons: List[Comparison],
               history: List[RatingHistoryPoint], unmapped: List[Finding]) -> List[Flag]:
     out: List[Flag] = []
-    current_ids = {c.current_finding_id for c in comparisons if c.current_finding_id}
+    # dict.fromkeys keeps report order; a set made the flag and next-step order change between builds
+    current_ids = list(dict.fromkeys(c.current_finding_id for c in comparisons if c.current_finding_id))
     rep_by_id = {r.report_id: r for r in reports}
     for fid in current_ids:
         f = findings[fid]

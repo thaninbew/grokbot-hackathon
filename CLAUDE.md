@@ -38,6 +38,7 @@ uv venv --python 3.12 && uv pip install "pypdf<7" openpyxl anthropic   # once; p
 .venv/bin/python -m followthrough photos                      # (re)fetch missing bridge photos only
 FT_TODAY=2026-12-05 .venv/bin/python -m followthrough build   # parse 90 reports -> dataset.json (+ web copy)
 .venv/bin/python -m followthrough check                       # print the headline numbers
+.venv/bin/python -m followthrough spans                       # OSM bridge spans for the 3D map (reads data/external/osm/)
 .venv/bin/python -m unittest discover tests -v                # contract + pipeline + llm tests
 .venv/bin/python scripts/llm_smoke.py                         # one real Claude call (Haiku, low), prints seconds and cost
 cd web && pnpm install && pnpm dev                            # http://localhost:3000/bridges (chat needs a key in web/.env.local)
@@ -85,6 +86,7 @@ written_by = f"llm:{default_model()}" if out else "template"
 - [x] Priority model: `followthrough/priority.py` writes `extra.priority` (tier P0-P3, score, route, why) on each bridge and finding; queue order = tier, then score. Rules in words: `skills/bridge-priority/SKILL.md`. Tests: `tests/test_priority.py`. Add it to an existing build without re-parsing: `FT_TODAY=2026-12-05 .venv/bin/python -m followthrough.priority`.
 - [x] Ask the queue (`/bridges`, under the search box): `web/components/app/ft-ask.tsx` + `web/app/api/ask/route.ts` + `web/lib/ask.ts`. Claude proposes a typed filter plan; `validatePlan()` decides (READY / NEEDS_DETAIL / BLOCKED); only READY plans filter. After an answer: KPI tiles and an analyst note (`web/lib/analysis.ts` computes the facts; `web/app/api/analyze/route.ts` lets Claude reword them and rejects any text with a number not in the facts, template fallback). Tier chip on queue rows and a why line in the detail header (`TierChip` in `ft-bits.tsx`). Uses the same server-side key as the chat route.
 - [x] Contract, fixture, pipeline: parse, compare, flags, funding, prices, crews, drafts and next steps.
+- [x] 3D map on `/bridges` (`web/components/app/city-map.tsx`): deck.gl columns colored by attention on the MapLibre map, 2D/3D switch, rotate and center buttons; selecting a bridge highlights its OSM span (`bridge_spans.json`, 41 of 60). A span is drawn only when an OSM vehicle bridge way within 30 m matches the route or street name (ramps must match OSM `*_link` ways), water or rail named in FEATURE_INTERSECTED is found under it, and no other bridge claims the same way; it is trimmed to NBI item 49 length. Every other bridge keeps its dot.
 - [x] Web `/bridges` screen, v1: queue, map, detail tabs, draft sheet with Approve + Undo, approvals log with CSV export.
 - [x] v2 (`feat/simpler-ui`): text panel on the left (queue → detail with Back), map on the right, plain-language summary, satellite photos, contract 0.2.0 (`URGENCY_SEVERITY_MISMATCH`).
 - [x] v4 (`feat/fullscreen-detail`): full-screen bridge page with a map card, "What needs fixing" first, named approvals, everyday bridge names (OSM), team wording rules (Not in STIP = funding unconfirmed; contract work = district contract or competitive bid).

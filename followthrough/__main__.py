@@ -1,4 +1,4 @@
-"""CLI: python -m followthrough [fetch|photos|names|build|check|all]"""
+"""CLI: python -m followthrough [fetch|photos|names|build|check|spans|all]"""
 
 from __future__ import annotations
 
@@ -39,6 +39,10 @@ def main(argv=None) -> None:
         from followthrough.pipeline import build, write
         write(build())
         print(f"wrote {PROCESSED / 'dataset.json'} and web/public/data/dataset.json")
+    if cmd == "spans":
+        from followthrough.spans import write_spans
+        n = len(write_spans()["spans"])
+        print(f"wrote web/public/data/bridge_spans.json ({n} bridges with an OSM span)")
     if cmd in ("check", "build", "all"):
         _check()
 

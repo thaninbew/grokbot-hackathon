@@ -12,6 +12,7 @@ import { FtChat } from "@/components/app/ft-chat"
 import { FtDetail } from "@/components/app/ft-detail"
 import { FtDraftSheet } from "@/components/app/ft-draft-sheet"
 import { FtQueue, matchesFilter, type QueueFilter } from "@/components/app/ft-queue"
+import { AllSpans, BridgeSpan, CityLayers, loadSpans, PITCH, ViewControls, type BridgeSpans, type ViewMode } from "@/components/app/map-3d"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -87,7 +88,7 @@ function useViewport() {
 
 /** Resizes the map once after a layout change and jumps to the target while the map is faded out;
  * picking another bridge with the layout unchanged flies there instead. */
-function MapFollow({ view, layoutKey }: { view: BridgeView | undefined; layoutKey: string }) {
+function MapFollow({ view, layoutKey, mode, spanned }: { view: BridgeView | undefined; layoutKey: string; mode: ViewMode; spanned: boolean }) {
   const { map } = useMap()
   const lon = view?.bridge.lon
   const lat = view?.bridge.lat
@@ -98,12 +99,16 @@ function MapFollow({ view, layoutKey }: { view: BridgeView | undefined; layoutKe
     prev.current = layoutKey
     const raf = requestAnimationFrame(() => {
       map.resize()
-      const target = lon != null && lat != null ? { center: [lon, lat] as [number, number], zoom: 15.5 } : { center: HOME, zoom: 7.6 }
+      const pitch = mode === "3d" ? (lon != null ? 55 : PITCH["3d"]) : 0
+      const target =
+        lon != null && lat != null
+          ? { center: [lon, lat] as [number, number], zoom: spanned ? 17.5 : 15.5, pitch }
+          : { center: HOME, zoom: 7.6, pitch, bearing: 0 }
       if (changed) map.jumpTo(target)
       else map.flyTo({ ...target, duration: 700 })
     })
     return () => cancelAnimationFrame(raf)
-  }, [map, lon, lat, layoutKey])
+  }, [map, lon, lat, layoutKey, mode, spanned])
   return null
 }
 
@@ -128,12 +133,17 @@ export function FtScreen() {
   const [slot, setSlot] = useState<DOMRect | null>(null)
   const [closing, setClosing] = useState(false)
   const [mapShown, setMapShown] = useState(true)
+  const [mapView, setMapView] = useState<ViewMode>("2d")
+  const [spans, setSpans] = useState<BridgeSpans>({})
   const { log, save } = useApprovals()
 
   useEffect(() => {
     loadDataset()
       .then(setData)
       .catch((e) => setError(String(e)))
+    loadSpans()
+      .then(setSpans)
+      .catch(() => setSpans({}))
   }, [])
 
   const all = useMemo(() => data?.bridges ?? [], [data])
@@ -357,8 +367,19 @@ export function FtScreen() {
           EASE
         )}
       >
-        <Map center={HOME} zoom={7.6} theme="light">
-          {all.map((v) =>
+        <Map center={HOME} zoom={7.6} maxPitch={75} theme="light">
+          {mapView === "3d" ? (
+            <CityLayers
+              bridges={all}
+              spans={spans}
+              mode={mapView}
+              selected={selected}
+              onSelect={select}
+              dimmed={(v) => !open && !visible.has(v.bridge.structure_number)}
+              label={(v) => `${nameOf(v)}\n${plainOf(v)?.headline ?? ""}`}
+            />
+          ) : null}
+          {mapView === "2d" && all.map((v) =>
             v.bridge.lon != null && v.bridge.lat != null ? (
               <MapMarker key={v.bridge.structure_number} longitude={v.bridge.lon} latitude={v.bridge.lat} onClick={() => select(v.bridge.structure_number)}>
                 <MarkerContent className={visible.has(v.bridge.structure_number) || open ? "" : "opacity-25"}>
@@ -372,8 +393,11 @@ export function FtScreen() {
               </MapMarker>
             ) : null
           )}
-          <MapFollow view={view} layoutKey={layoutKey} />
+          <AllSpans bridges={all} spans={spans} />
+          <BridgeSpan lines={selected ? spans[selected]?.lines : undefined} attention={view ? (view.attention ?? "NONE") : null} />
+          <MapFollow view={view} layoutKey={layoutKey} mode={mapView} spanned={!!(selected && spans[selected])} />
           {mapMode === "card" ? null : <MapControls position="top-right" showZoom />}
+          {mapMode === "full" ? <ViewControls mode={mapView} onMode={setMapView} bridges={all} /> : null}
         </Map>
         {mapMode === "full" ? (
           <div className="glass absolute top-3 right-14 z-10 hidden items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium lg:flex">

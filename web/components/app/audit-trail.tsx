@@ -18,14 +18,14 @@ import {
   DECISION_LABEL, decisionFor, loadAudit, modelName, seconds, summaryLine, usd, when, type EffectiveDecision,
 } from "@/lib/audit"
 import type { LlmAuditLog, LlmAuditRecord, LlmDecision } from "@/lib/contract"
-import { readApprovalLog, sourceHref, type LogEntry } from "@/lib/ft"
+import { latestDecisions, readApprovalLog, sourceHref, type LogEntry } from "@/lib/ft"
 import { cn } from "@/lib/utils"
 
 type AuditCtx = {
   log: LlmAuditLog | null
   error: string | null
   byId: Map<string, LlmAuditRecord>
-  approvedAt: Map<string, string>
+  decisions: Map<string, LogEntry>
   open: (id: string) => void
 }
 
@@ -53,24 +53,17 @@ export function AuditProvider({ children }: { children: React.ReactNode }) {
     setOpenId(id)
   }, [])
 
-  const approvedAt = useMemo(() => {
-    const m = new Map<string, string>()
-    for (const e of approvals) {
-      if (e.action === "APPROVED_NOT_SENT") m.set(e.draft_id, e.at)
-      else m.delete(e.draft_id)
-    }
-    return m
-  }, [approvals])
+  const decisions = useMemo(() => latestDecisions(approvals), [approvals])
   const byId = useMemo(() => new Map((log?.records ?? []).map((r) => [r.record_id, r])), [log])
   const record = openId ? byId.get(openId) ?? null : null
 
   return (
-    <Ctx.Provider value={{ log, error, byId, approvedAt, open }}>
+    <Ctx.Provider value={{ log, error, byId, decisions, open }}>
       {children}
       <Sheet open={!!openId} onOpenChange={(o) => !o && setOpenId(null)}>
         <SheetContent className="flex w-full flex-col gap-0 sm:max-w-xl">
           {record ? (
-            <AuditRecordBody key={record.record_id} r={record} d={decisionFor(record, approvedAt)} />
+            <AuditRecordBody key={record.record_id} r={record} d={decisionFor(record, decisions)} />
           ) : (
             <SheetHeader>
               <SheetTitle>AI Audit</SheetTitle>

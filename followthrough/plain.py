@@ -218,8 +218,8 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
                    "text": "A planned project on the same road and town might cover this bridge. Someone needs to check.",
                    "detail": p.description}
     else:
-        funding = {"status": "not_in_plan", "label": "Not funded", "project_id": None,
-                   "text": "This bridge is not in the state's 5-year funding plan for repairs.", "detail": None}
+        funding = {"status": "not_in_plan", "label": "Not in plan", "project_id": None,
+                   "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.", "detail": None}
 
     # ---- summary --------------------------------------------------------------------------------
     n_open = len(problems)

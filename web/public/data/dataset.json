@@ -1797,7 +1797,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -1815,7 +1815,7 @@
           "summary": [
             "The July flood washed away soil under one end of the bridge. An engineer should look at it today.",
             "The August 7, 2026 inspection lists 5 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -2024,7 +2024,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -2112,9 +2112,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -4023,7 +4023,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -4041,7 +4041,7 @@
           "summary": [
             "The bridge's bearings are stuck and tilted, and their steel plates are rusting. An engineer should look at it today.",
             "The September 9, 2023 inspection lists 5 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -4258,7 +4258,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -4373,9 +4373,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -6785,7 +6785,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -6803,7 +6803,7 @@
           "summary": [
             "Bolts holding the cross-braces between beams have rusted through. An engineer should look at it today.",
             "The February 7, 2025 inspection lists 9 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -7173,7 +7173,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -7314,9 +7314,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -9434,7 +9434,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -9452,7 +9452,7 @@
           "summary": [
             "A main steel beam has rusted through near a support. An engineer should look at it today.",
             "The March 20, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since April 2022: no repair logged in 4 years 7 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -9699,7 +9699,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -9793,9 +9793,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -10835,7 +10835,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -10853,7 +10853,7 @@
           "summary": [
             "The bottom of the culvert pipe has rusted through, and holes are forming in the ground under the road. An engineer should look at it today.",
             "The November 13, 2023 inspection lists 3 problems. 2 of them were already in the 2021 report and are still there. There has been no follow-through on 2 of them since November 2021: no repair logged in 5 years. 1 got worse.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -11002,7 +11002,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -11052,9 +11052,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -13627,7 +13627,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -13644,7 +13644,7 @@
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The July 1, 2024 inspection lists 10 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 3 of them since June 2022: no repair logged in 4 years 5 months. 3 got worse.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -14087,7 +14087,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -14270,9 +14270,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -15866,7 +15866,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -15883,7 +15883,7 @@
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The October 11, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 3 of them since October 2022: no repair logged in 4 years 1 month. 3 got worse.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -16113,7 +16113,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -16226,9 +16226,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -18010,7 +18010,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -18027,7 +18027,7 @@
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The July 25, 2023 inspection lists 6 problems. 3 of them were already in the 2021 report and are still there. There has been no follow-through on 3 of them since August 2021: no repair logged in 5 years 3 months. 3 got worse.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -18288,7 +18288,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -18405,9 +18405,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -20479,7 +20479,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -20496,7 +20496,7 @@
           "headline": "2 problems not fixed since 2021",
           "summary": [
             "The July 8, 2023 inspection lists 6 problems. 3 of them were already in the 2021 report and are still there. There has been no follow-through on 2 of them since June 2021: no repair logged in 5 years 5 months. 1 got worse.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -20806,7 +20806,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -20942,9 +20942,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -22253,7 +22253,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -22270,7 +22270,7 @@
           "headline": "1 problem not fixed since 2023",
           "summary": [
             "The January 18, 2025 inspection lists 1 problem. 1 of them was already in the 2023 report and is still there. There has been no follow-through on 1 of them since January 2023: no repair logged in 3 years 10 months. 1 got worse.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -22325,7 +22325,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -22353,9 +22353,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -24564,7 +24564,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -24581,7 +24581,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The July 16, 2024 inspection lists 7 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since August 2022: no repair logged in 4 years 3 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -24893,7 +24893,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -25013,9 +25013,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -27304,7 +27304,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -27321,7 +27321,7 @@
           "headline": "2 problems not fixed since 2019",
           "summary": [
             "The November 6, 2021 inspection lists 6 problems. 2 of them were already in the 2019 report and are still there. There has been no follow-through on 2 of them since November 2019: no repair logged in 7 years.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -27591,7 +27591,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -27690,9 +27690,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -30063,7 +30063,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -30080,7 +30080,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The June 3, 2024 inspection lists 8 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since May 2022: no repair logged in 4 years 6 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -30454,7 +30454,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -30613,9 +30613,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -32691,7 +32691,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -32708,7 +32708,7 @@
           "headline": "2 problems not fixed since 2018",
           "summary": [
             "The April 18, 2020 inspection lists 5 problems. 2 of them were already in the 2018 report and are still there. There has been no follow-through on 2 of them since May 2018: no repair logged in 8 years 6 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -32938,7 +32938,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -33032,9 +33032,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -35134,7 +35134,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -35151,7 +35151,7 @@
           "headline": "1 problem not fixed since 2019",
           "summary": [
             "The November 23, 2021 inspection lists 7 problems. 1 of them was already in the 2019 report and is still there. There has been no follow-through on 1 of them since November 2019: no repair logged in 7 years.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -35492,7 +35492,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -35612,9 +35612,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -44105,7 +44105,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -44122,7 +44122,7 @@
           "headline": "2 problems not fixed since 2019",
           "summary": [
             "The November 1, 2021 inspection lists 6 problems. 3 of them were already in the 2019 report and are still there. There has been no follow-through on 2 of them since November 2019: no repair logged in 7 years.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -44399,7 +44399,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -44520,9 +44520,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -46522,7 +46522,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -46539,7 +46539,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The May 11, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since June 2022: no repair logged in 4 years 5 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -46790,7 +46790,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -46881,9 +46881,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -48719,7 +48719,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -48736,7 +48736,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The September 18, 2024 inspection lists 6 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since September 2022: no repair logged in 4 years 2 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -49006,7 +49006,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -49102,9 +49102,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -50931,7 +50931,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -50948,7 +50948,7 @@
           "headline": "3 problems not fixed since 2021",
           "summary": [
             "The October 17, 2023 inspection lists 4 problems. 3 of them were already in the 2021 report and are still there. There has been no follow-through on 3 of them since November 2021: no repair logged in 5 years.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -51147,7 +51147,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -51216,9 +51216,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -53028,7 +53028,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -53045,7 +53045,7 @@
           "headline": "1 problem not fixed since 2021",
           "summary": [
             "The November 12, 2023 inspection lists 6 problems. 3 of them were already in the 2021 report and are still there. There has been no follow-through on 1 of them since October 2021: no repair logged in 5 years 1 month.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -53324,7 +53324,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -53414,9 +53414,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -55237,7 +55237,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -55254,7 +55254,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The August 14, 2024 inspection lists 5 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since August 2022: no repair logged in 4 years 3 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -55489,7 +55489,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -55577,9 +55577,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -57363,7 +57363,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -57380,7 +57380,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The February 21, 2024 inspection lists 3 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since February 2022: no repair logged in 4 years 9 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -57538,7 +57538,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -57604,9 +57604,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -59016,7 +59016,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -59033,7 +59033,7 @@
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The May 25, 2024 inspection lists 3 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 3 of them since May 2022: no repair logged in 4 years 6 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -59182,7 +59182,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -59248,9 +59248,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -60995,7 +60995,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -61012,7 +61012,7 @@
           "headline": "2 problems not fixed since 2020",
           "summary": [
             "The September 17, 2022 inspection lists 3 problems. 3 of them were already in the 2020 report and are still there. There has been no follow-through on 2 of them since August 2020: no repair logged in 6 years 3 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -61187,7 +61187,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -61253,9 +61253,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -62515,7 +62515,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -62532,7 +62532,7 @@
           "headline": "2 problems not fixed since 2021",
           "summary": [
             "The February 16, 2023 inspection lists 3 problems. 3 of them were already in the 2021 report and are still there. There has been no follow-through on 2 of them since February 2021: no repair logged in 5 years 9 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -62695,7 +62695,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -62766,9 +62766,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -64430,7 +64430,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -64447,7 +64447,7 @@
           "headline": "2 problems not fixed since 2020",
           "summary": [
             "The September 20, 2022 inspection lists 3 problems. 3 of them were already in the 2020 report and are still there. There has been no follow-through on 2 of them since October 2020: no repair logged in 6 years 1 month.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -64625,7 +64625,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -64691,9 +64691,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -65628,7 +65628,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -65645,7 +65645,7 @@
           "headline": "2 problems not fixed since 2022",
           "summary": [
             "The June 15, 2024 inspection lists 2 problems. 2 of them were already in the 2022 report and are still there. There has been no follow-through on 2 of them since June 2022: no repair logged in 4 years 5 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -65747,7 +65747,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -65794,9 +65794,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -67524,7 +67524,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -67541,7 +67541,7 @@
           "headline": "2 problems not fixed since 2020",
           "summary": [
             "The September 18, 2022 inspection lists 3 problems. 3 of them were already in the 2020 report and are still there. There has been no follow-through on 2 of them since August 2020: no repair logged in 6 years 3 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -67721,7 +67721,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -67793,9 +67793,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -69411,7 +69411,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -69428,7 +69428,7 @@
           "headline": "3 problems not fixed since 2022",
           "summary": [
             "The February 13, 2024 inspection lists 4 problems. 3 of them were already in the 2022 report and are still there. There has been no follow-through on 3 of them since January 2022: no repair logged in 4 years 10 months.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -69625,7 +69625,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -69710,9 +69710,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -71046,7 +71046,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -71062,7 +71062,7 @@
           "headline": "1 problem to schedule",
           "summary": [
             "The March 13, 2023 inspection lists 4 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -71231,7 +71231,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -71323,9 +71323,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -73487,7 +73487,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -73504,7 +73504,7 @@
           "headline": "7 problems to schedule",
           "summary": [
             "The May 13, 2022 inspection lists 7 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -73846,7 +73846,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -73968,9 +73968,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -76700,7 +76700,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -76717,7 +76717,7 @@
           "headline": "9 problems to schedule",
           "summary": [
             "The August 3, 2024 inspection lists 9 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -77117,7 +77117,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -77260,9 +77260,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -79569,7 +79569,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -79586,7 +79586,7 @@
           "headline": "8 problems to schedule",
           "summary": [
             "The December 5, 2024 inspection lists 8 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -79948,7 +79948,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -80070,9 +80070,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -82658,7 +82658,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -82675,7 +82675,7 @@
           "headline": "8 problems to schedule",
           "summary": [
             "The February 7, 2025 inspection lists 8 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -83026,7 +83026,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -83187,9 +83187,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -85296,7 +85296,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -85313,7 +85313,7 @@
           "headline": "7 problems to schedule",
           "summary": [
             "The May 20, 2024 inspection lists 7 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -85644,7 +85644,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -85785,9 +85785,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -88162,7 +88162,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -88179,7 +88179,7 @@
           "headline": "8 problems to schedule",
           "summary": [
             "The November 12, 2021 inspection lists 8 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -88541,7 +88541,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -88664,9 +88664,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -90500,7 +90500,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -90517,7 +90517,7 @@
           "headline": "3 problems to schedule",
           "summary": [
             "The October 25, 2021 inspection lists 5 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -90722,7 +90722,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -90791,9 +90791,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -93001,7 +93001,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -93018,7 +93018,7 @@
           "headline": "5 problems to schedule",
           "summary": [
             "The October 15, 2023 inspection lists 6 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -93293,7 +93293,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -93407,9 +93407,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -95431,7 +95431,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -95448,7 +95448,7 @@
           "headline": "7 problems to schedule",
           "summary": [
             "The August 15, 2024 inspection lists 8 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -95804,7 +95804,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -95962,9 +95962,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -97922,7 +97922,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -97939,7 +97939,7 @@
           "headline": "5 problems to schedule",
           "summary": [
             "The April 5, 2023 inspection lists 7 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -98277,7 +98277,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -98433,9 +98433,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -100533,7 +100533,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -100550,7 +100550,7 @@
           "headline": "7 problems to schedule",
           "summary": [
             "The June 13, 2024 inspection lists 8 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -100896,7 +100896,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -101075,9 +101075,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -102954,7 +102954,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -102971,7 +102971,7 @@
           "headline": "4 problems to schedule",
           "summary": [
             "The November 21, 2023 inspection lists 5 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -103192,7 +103192,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -103288,9 +103288,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -105051,7 +105051,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -105068,7 +105068,7 @@
           "headline": "2 problems to schedule",
           "summary": [
             "The May 21, 2024 inspection lists 5 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -105280,7 +105280,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -105367,9 +105367,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -106848,7 +106848,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -106865,7 +106865,7 @@
           "headline": "2 problems to schedule",
           "summary": [
             "The April 11, 2023 inspection lists 4 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -107025,7 +107025,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -107094,9 +107094,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -108770,7 +108770,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -108787,7 +108787,7 @@
           "headline": "2 problems to schedule",
           "summary": [
             "The December 4, 2024 inspection lists 4 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -108982,7 +108982,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -109076,9 +109076,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -110706,7 +110706,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -110723,7 +110723,7 @@
           "headline": "2 problems to schedule",
           "summary": [
             "The May 19, 2024 inspection lists 5 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -110919,7 +110919,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -111007,9 +111007,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -112511,7 +112511,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -112528,7 +112528,7 @@
           "headline": "2 problems to schedule",
           "summary": [
             "The November 12, 2022 inspection lists 4 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -112697,7 +112697,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -112765,9 +112765,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -114268,7 +114268,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -114285,7 +114285,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The December 14, 2024 inspection lists 3 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -114413,7 +114413,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -114484,9 +114484,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -115963,7 +115963,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -115980,7 +115980,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The November 23, 2024 inspection lists 3 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -116096,7 +116096,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -116160,9 +116160,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -117224,7 +117224,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -117241,7 +117241,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The September 25, 2023 inspection lists 3 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -117366,7 +117366,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -117431,9 +117431,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -119031,7 +119031,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -119048,7 +119048,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The May 9, 2024 inspection lists 3 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -119173,7 +119173,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -119239,9 +119239,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -120327,7 +120327,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -120344,7 +120344,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The September 9, 2023 inspection lists 3 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -120469,7 +120469,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -120534,9 +120534,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -121726,7 +121726,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -121743,7 +121743,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The October 17, 2022 inspection lists 3 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -121878,7 +121878,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -121950,9 +121950,9 @@
           },
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -123501,7 +123501,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -123518,7 +123518,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The March 24, 2022 inspection lists 3 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -123648,7 +123648,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -123714,9 +123714,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {
@@ -129130,7 +129130,7 @@
             },
             {
               "icon": "banknote",
-              "value": "Not funded",
+              "value": "Not in plan",
               "label": "no project in the state's 5-year plan",
               "tone": "critical"
             }
@@ -129146,7 +129146,7 @@
           "headline": "Only minor upkeep",
           "summary": [
             "The February 6, 2023 inspection lists 3 problems.",
-            "This bridge is not in the state's 5-year funding plan for repairs."
+            "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it."
           ],
           "problems": [
             {
@@ -129281,7 +129281,7 @@
             {
               "when": "This month",
               "text": "Find money for the bigger repairs.",
-              "why": "This bridge is not in the state's 5-year funding plan for repairs.",
+              "why": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
               "draft_ids": []
             }
           ],
@@ -129347,9 +129347,9 @@
           "plan_total": null,
           "funding": {
             "status": "not_in_plan",
-            "label": "Not funded",
+            "label": "Not in plan",
             "project_id": null,
-            "text": "This bridge is not in the state's 5-year funding plan for repairs.",
+            "text": "No project in the state's 5-year plan names this bridge. Town aid or maintenance money may still cover it.",
             "detail": null
           },
           "counts": {

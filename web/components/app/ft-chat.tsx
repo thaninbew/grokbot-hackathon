@@ -89,7 +89,7 @@ export function FtChat({
 
   const suggestions = selected
     ? [`What's wrong with ${selected.bridge.bdept}, in simple terms?`, "Why is this bridge labelled the way it is?", "What would you fix first here?"]
-    : ["Which bridges need a call today?", "Which problems have waited the longest for a repair?", "Which poor bridges have no funding?"]
+    : ["Which bridges need a call today?", "Which problems have waited the longest for a repair?", "Which poor bridges are not in the state plan?"]
 
   async function ask(q: string) {
     const question = q.trim()

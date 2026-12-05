@@ -1,20 +1,6 @@
 "use client"
 
-import {
-  ArrowRightIcon,
-  BanknoteIcon,
-  CalendarIcon,
-  CheckIcon,
-  ClockIcon,
-  FileTextIcon,
-  HardHatIcon,
-  HistoryIcon,
-  MinusIcon,
-  SearchCheckIcon,
-  TriangleAlertIcon,
-  WrenchIcon,
-  XIcon,
-} from "lucide-react"
+import { ArrowRightIcon, BanknoteIcon, CalendarIcon, CheckIcon, ClockIcon, FileTextIcon, HardHatIcon, HistoryIcon, MinusIcon, SearchCheckIcon, TriangleAlertIcon, WrenchIcon, XIcon } from "lucide-react"
 import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts"
 
 import { AiNote } from "@/components/app/audit-trail"
@@ -35,6 +21,7 @@ import {
   plainOf,
   sourceHref,
   type PlainProblem,
+  type LogEntry,
   type PlainStat,
 } from "@/lib/ft"
 import { cn } from "@/lib/utils"
@@ -268,12 +255,12 @@ function ComparisonRow({ c, idx, wos, prevDate, curDate }: { c: Comparison; idx:
 
 export function FtDetail({
   view: v,
-  approved,
+  decisions,
   onOpenDraft,
   onClose,
 }: {
   view: BridgeView
-  approved: Set<string>
+  decisions: Map<string, LogEntry>
   onOpenDraft: (d: Draft) => void
   onClose: () => void
 }) {
@@ -368,8 +355,18 @@ export function FtDetail({
                         {s.draft_ids.map((id) =>
                           draftById[id] ? (
                             <Button key={id} variant="outline" size="sm" onClick={() => onOpenDraft(draftById[id])}>
-                              {approved.has(id) ? <CheckIcon aria-hidden="true" /> : <FileTextIcon aria-hidden="true" />}
-                              {approved.has(id) ? `${DRAFT_KIND[draftById[id].kind]} approved` : DRAFT_ACTION[draftById[id].kind]}
+                              {decisions.get(id)?.action === "REJECTED" ? (
+                                <XIcon aria-hidden="true" />
+                              ) : decisions.has(id) ? (
+                                <CheckIcon aria-hidden="true" />
+                              ) : (
+                                <FileTextIcon aria-hidden="true" />
+                              )}
+                              {decisions.get(id)?.action === "REJECTED"
+                                ? `${DRAFT_KIND[draftById[id].kind]} rejected`
+                                : decisions.has(id)
+                                  ? `${DRAFT_KIND[draftById[id].kind]} approved`
+                                  : DRAFT_ACTION[draftById[id].kind]}
                             </Button>
                           ) : null
                         )}

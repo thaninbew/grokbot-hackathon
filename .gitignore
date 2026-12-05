@@ -12,3 +12,6 @@ data/raw/
 data/processed/
 data/cache/
 data/app/
+
+# uv venv for the pipeline
+.venv/

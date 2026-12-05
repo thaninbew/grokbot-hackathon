@@ -296,9 +296,8 @@ def build_plain(v: BridgeView, findings: Dict[str, Finding], work_types: Dict[st
     steps: List[dict] = []
     if urgent:
         fid = urgent[0]["finding_id"]
-        steps.append({"when": "Today", "text": "Tell the district bridge engineer about the urgent problem.",
-                      "why": "Rules require possible critical problems to be reported right away, so an engineer can "
-                             "decide whether to limit traffic.",
+        steps.append({"when": "Today", "text": "Decide how to keep traffic safe while the urgent problem is checked.",
+                      "why": "Possible critical findings must be acted on right away; the critical paperwork is drafted below.",
                       "draft_ids": [d for d in drafts_by_finding.get(fid, []) if "-CDL-" in d or "-FHWA-" in d]})
     for row in plan:
         if len(steps) >= 3:
